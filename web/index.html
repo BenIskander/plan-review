@@ -20,6 +20,8 @@
     <link rel="stylesheet" href="./issues.css" />
     <link rel="stylesheet" href="./issue-forms.css" />
     <link rel="stylesheet" href="./control.css" />
+    <link rel="stylesheet" href="./symbols.css" />
+    <link rel="stylesheet" href="./symbol-canvas.css" />
     <script type="module" src="./main.js"></script>
   </head>
   <body>
@@ -311,12 +313,155 @@
           autocomplete="off"
       /></label>
       <div class="commandBar">
+        <button id="symbols" title="Find repeated drawing symbols (V)" class="primary">
+          Visual search
+        </button>
         <button id="stars" aria-pressed="false">Bookmarks</button>
         <button id="ocr">OCR current page</button>
         <button id="registerOut">Export register</button>
       </div>
       <p id="readNote" role="status"></p>
       <div id="hits"></div>
+    </dialog>
+    <dialog id="symbolDialog" aria-labelledby="symTitle">
+      <div class="symHead">
+        <h2 id="symTitle">Visual search</h2>
+        <select id="symSheet" aria-label="Drawing to view"></select>
+        <span class="stretch"></span>
+        <button id="symClose">Done</button>
+      </div>
+      <div class="symGrid">
+        <div class="symViewer">
+          <div class="symBar">
+            <button id="symDraw" aria-pressed="true" title="Draw a box around a repeated symbol">
+              Select sample
+            </button>
+            <button id="symPan" aria-pressed="false">Pan</button>
+            <button id="symReview" aria-pressed="false">Review</button>
+            <span class="stretch"></span>
+            <button id="symMinus" aria-label="Zoom out">−</button>
+            <button id="symFit" title="Fit drawing">Fit</button>
+            <span id="symZoom"></span>
+            <button id="symPlus" aria-label="Zoom in">+</button>
+          </div>
+          <div
+            id="symCanvas"
+            tabindex="0"
+            aria-label="Visual search drawing"
+            aria-describedby="symHelp"
+          ></div>
+          <div class="symNote" id="symHelp">
+            Drag around one symbol with a small margin. Keyboard users can position each corner with
+            arrows and Enter.
+          </div>
+        </div>
+        <section id="symPanel" aria-label="Search and review">
+          <button id="symOptions" hidden aria-controls="symSettings" aria-expanded="true">
+            Match settings
+          </button>
+          <fieldset id="symSettings">
+            <legend>Match settings</legend>
+            <button id="symSource" title="Return to sample" disabled>
+              <span id="symThumb"></span><span id="symWhere">Select a symbol on the drawing</span>
+            </button>
+            <label
+              >Look in<select id="symScope">
+                <option value="page">Sample page</option>
+                <option value="file" selected>Sample PDF</option>
+                <option value="all">All open PDFs</option>
+              </select></label
+            >
+            <div class="symLine">
+              <label for="symSimilarity">Minimum similarity</label>
+              <output id="symPct" for="symSimilarity">87%</output>
+            </div>
+            <input
+              id="symSimilarity"
+              aria-label="Minimum similarity"
+              type="range"
+              min="65"
+              max="100"
+              value="87"
+            />
+            <div class="symPair">
+              <label
+                >Rotation<select id="symRotation">
+                  <option value="0">As drawn</option>
+                  <option value="90">90° steps</option>
+                  <option value="45">45° steps</option>
+                </select></label
+              >
+              <label
+                >Scale range<select id="symSize">
+                  <option value="0">Same size</option>
+                  <option value="10">90–110%</option>
+                  <option value="25">75–125%</option>
+                </select></label
+              >
+            </div>
+            <button class="primary" id="symRun" disabled>Search drawings</button>
+            <p class="symExamples">
+              Download sample PDFs to open together ·
+              <a href="./samples/symbols-a.pdf" download>Set A</a> and
+              <a href="./samples/symbols-b.pdf" download>Set B</a>
+            </p>
+          </fieldset>
+          <div id="symStatusBox">
+            <p id="symStatus" role="status" aria-live="polite">
+              Matches are suggestions. Check each sheet before counting.
+            </p>
+            <button id="symStop" hidden>Cancel</button>
+          </div>
+          <div id="symResults" hidden>
+            <div class="symLine">
+              <h3 id="symTotal">Results</h3>
+              <select id="symFilter" aria-label="Filter results">
+                <option value="all">All results</option>
+                <option value="pending">Pending</option>
+                <option value="accepted">Accepted</option>
+                <option value="rejected">Rejected</option>
+                <option value="counted">Counted</option>
+              </select>
+            </div>
+            <div id="symTotals"></div>
+            <div class="symLine symDecisions">
+              <button id="symYes" title="Accept this match (A)">Accept</button>
+              <button id="symNo" title="Reject this match (R)">Reject</button>
+              <button id="symAll" title="Accept every pending match across all pages">
+                Accept pending
+              </button>
+            </div>
+            <div id="symList" aria-label="Matches"></div>
+            <div class="symLine" id="symPagination">
+              <button id="symPrevious">Previous</button><span id="symRange"></span
+              ><button id="symNext">Next</button>
+            </div>
+            <div class="symLine">
+              <button id="symGo">Open sheet</button>
+              <button id="symExport" title="All results and review decisions">Export CSV</button>
+            </div>
+          </div>
+          <fieldset id="symCounts" hidden>
+            <legend>Count accepted matches</legend>
+            <label
+              >Count name<input
+                id="symName"
+                maxlength="70"
+                placeholder="e.g. Duplex receptacle"
+                autocomplete="off"
+            /></label>
+            <label
+              >Add to<select id="symDestination">
+                <option value="markup">Mark up · count circles</option>
+                <option value="estimate">Measure · count items</option>
+                <option value="both">Both · separate copies</option>
+              </select></label
+            >
+            <button id="symConvert" class="primary" disabled>Add counts</button>
+            <p>Undo separately on each sheet in Mark up or Measure. Save the project to keep counts.</p>
+          </fieldset>
+        </section>
+      </div>
     </dialog>
     <dialog id="dc" aria-labelledby="dcTitle">
       <div class="dcHead">

@@ -5,6 +5,8 @@ from pypdf import PdfWriter, PdfReader
 from pypdf.annotations import Link
 from pypdf.generic import ArrayObject, DecodedStreamObject, DictionaryObject, NameObject, RectangleObject, TextStringObject
 
+from symbol_drawings import generate as generate_symbol_drawings
+
 OUT = Path(__file__).with_name("fixtures")
 OUT.mkdir(exist_ok=True)
 
@@ -153,3 +155,5 @@ for incoming in (False, True):
     if not incoming:
         scans.add_page(scan)
     scans.write(OUT / ("scans-next.pdf" if incoming else "scans-base.pdf"))
+
+generate_symbol_drawings(OUT)

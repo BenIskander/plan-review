@@ -206,6 +206,26 @@ Score each of these 17 requirements once. Apply the [project gates](RELEASE_CHEC
 | D16 | Compare incoming sheets in a batch. | Open Compare with all pages selected. Verify skipped duplicate entries and actual comparison output in the existing comparison suite. |
 | D17 | Generate an automatic drawing index. | Check the selectable preview and CSV against actual sheet order, revisions, mark transfers and link totals. |
 
+## Phase 7 acceptance
+
+Count each row once. Use the original [drawing generator](tests/symbol_drawings.py), [accuracy suite](tests/symbol-accuracy.spec.mjs), [field checks](tests/symbol-field.spec.mjs), [session checks](tests/symbol-session.spec.mjs) [index checks](tests/symbol-index.spec.mjs) and [register checks](tests/symbol-register.spec.mjs). Use all four upright pages from the two exercise PDFs, including the rotated last sheet.
+
+| ID | Workflow | Pass condition |
+| --- | --- | --- |
+| V01 | Sample a region | Drag or use keys, preview the sample, reject blank or malformed input and cancel cleanly. Confirm an exact hatch region. |
+| V02 | Set similarity | Change threshold independently. At 70% review the similar valve. Check 100% on identical copies. |
+| V03 | Rotate | Separate unchanged, quarter-turn and 45° matches. Check tile boundaries and paper edges. |
+| V04 | Scale | Distinguish fixed from variable sizes, through 75–125%. Repeat with an off-center sample. |
+| V05 | Choose scope | Limit to a page, PDF or all open PDFs. Identify the original and incoming when names repeat. |
+| V06 | Inspect highlights | Highlight the right page and region after zoom, filtering and cross-sheet navigation. Prevent decisions on unloaded or unseen targets. |
+| V07 | Count suggestions | Return 12 of each tested type at the controlled settings, with no double count across tiles or poses. |
+| V08 | Convert counts | Only accepted matches produce circles, takeoff items or both. Verify lock refusal, nearby repeats, independent undo and redo, stable issued IDs after counting on earlier pages, project recovery and editable PDF appearance. |
+| V09 | Reject lookalikes | Reject the wrong valve. Confirm three remain in Mark up, Issues and Measure. Check confirmation, canceled scans and worker failure. |
+| V10 | Export | Verify the CSV includes all decisions, group, scope, geometry and source roles. Check spreadsheet protection. |
+| V11 | Check drawing accuracy | At 87%, quarter turns and 75–125% scales, locate all 60 doors, fixtures, receptacles, valves and equipment symbols and exclude all 20 alternatives. Compare centers against known coordinates. |
+
+For the count benchmark, use a single synthetic page with 5,000 accepted 12 × 12 point hits, centers 30 pt apart. Time preparation and application to both destinations with the name Duplex receptacle, repeat with fresh accepted inputs on the populated page and check 10,000 skips. Compare three runs on the same browser. For a longer search, alternate the two Set A pages 50 times. Use a 52 × 48 pt sample at (114, 428), 87%, as drawn, same size. Expect progress for 100 pages and 150 suggestions. Keep these measurements separate from initial rendering.
+
 ## Field checks
 
 - **Superintendent, morning addendum.** Open Alder Court A-101. Confirm incoming page 2 against original page 5. Align at grid intersections A/1 and A/5 and verify D/1. Inspect the red and blue partition and door between Commons 102 and Storage 103 with Swipe and Changes. Compare another unchanged corner. Confirm that paper-point tolerance conveys no building scale or approval.

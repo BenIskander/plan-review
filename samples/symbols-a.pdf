@@ -1,0 +1,364 @@
+%PDF-1.3
+%‚„œ”
+1 0 obj
+<<
+/Producer (pypdf)
+>>
+endobj
+2 0 obj
+<<
+/Type /Pages
+/Count 2
+/Kids [ 4 0 R 6 0 R ]
+>>
+endobj
+3 0 obj
+<<
+/Type /Catalog
+/Pages 2 0 R
+>>
+endobj
+4 0 obj
+<<
+/Type /Page
+/Resources <<
+/Font <<
+/R <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica
+>>
+/B <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica-Bold
+>>
+>>
+>>
+/MediaBox [ 0.0 0.0 1200 840 ]
+/Parent 2 0 R
+/Contents 5 0 R
+>>
+endobj
+5 0 obj
+<<
+/Length 8832
+>>
+stream
+1 0 0 -1 0 840 cm
+0.12 0.19 0.25 rg 0.12 0.19 0.25 RG 1.2 w 20 20 1160 800 re S
+990 20 m 990 820 l S 20 82 m 990 82 l S 20 748 m 990 748 l S
+BT /B 10 Tf 1 0 0 -1 40 47 Tm (01   /   COORDINATION PLAN) Tj ET
+BT /B 17 Tf 1 0 0 -1 40 69 Tm (WET LAB COORDINATION) Tj ET
+BT /R 11 Tf 1 0 0 -1 735 64 Tm (MECHANICAL   /   ELECTRICAL   /   PLUMBING) Tj ET
+990 110 m 1180 110 l 990 240 m 1180 240 l 990 565 m 1180 565 l 990 708 m 1180 708 l S
+BT /B 20 Tf 1 0 0 -1 1006 54 Tm (ALDER COURT) Tj ET
+BT /R 12 Tf 1 0 0 -1 1006 73 Tm (LEARNING CENTER) Tj ET
+BT /R 9 Tf 1 0 0 -1 1006 94 Tm (CAMPUS IMPROVEMENTS) Tj ET
+BT /B 9 Tf 1 0 0 -1 1006 134 Tm (KEY PLAN) Tj ET
+0.9 g 1008 150 145 64 re f 0.12 0.19 0.25 rg
+1022 159 43 23 re 1094 160 44 42 re 1022 191 63 11 re S
+0.12 0.36 0.46 rg 1022 159 43 23 re f 0.12 0.19 0.25 rg
+BT /R 8 Tf 1 0 0 -1 1006 230 Tm (SCIENCE WING   /   LEVEL 01) Tj ET
+BT /B 10 Tf 1 0 0 -1 1006 266 Tm (GENERAL NOTES) Tj ET
+BT /R 10 Tf 1 0 0 -1 1006 291 Tm (1. Confirm equipment access) Tj ET
+BT /R 10 Tf 1 0 0 -1 1017 306 Tm (and door clearances.) Tj ET
+BT /R 10 Tf 1 0 0 -1 1006 331 Tm (2. Route isolation valves above) Tj ET
+BT /R 10 Tf 1 0 0 -1 1017 346 Tm (the service counter.) Tj ET
+BT /R 10 Tf 1 0 0 -1 1006 371 Tm (3. Check outlet locations with) Tj ET
+BT /R 10 Tf 1 0 0 -1 1017 386 Tm (the casework supplier.) Tj ET
+BT /R 10 Tf 1 0 0 -1 1006 412 Tm (4. Verify basin connections) Tj ET
+BT /R 10 Tf 1 0 0 -1 1017 427 Tm (before rough-in.) Tj ET
+0.6 w 1006 452 m 1164 452 l S
+BT /B 9 Tf 1 0 0 -1 1006 473 Tm (DRAWING ISSUE) Tj ET
+BT /R 10 Tf 1 0 0 -1 1006 498 Tm (01    Coordination review) Tj ET
+BT /R 9 Tf 1 0 0 -1 1006 516 Tm (16 DEC 2026) Tj ET
+BT /B 9 Tf 1 0 0 -1 1006 587 Tm (SHEET TITLE) Tj ET
+BT /B 13 Tf 1 0 0 -1 1006 613 Tm (Wet lab coordination) Tj ET
+BT /R 10 Tf 1 0 0 -1 1006 660 Tm (SCALE   /   DIAGRAMMATIC) Tj ET
+BT /B 10 Tf 1 0 0 -1 1006 687 Tm (REVISION 1) Tj ET
+BT /R 10 Tf 1 0 0 -1 1006 740 Tm (SHEET ID MEP-301) Tj ET
+BT /B 31 Tf 1 0 0 -1 1006 788 Tm (MEP-301) Tj ET
+BT /B 10 Tf 1 0 0 -1 40 775 Tm (DRAWING REFERENCES) Tj ET
+BT /R 11 Tf 1 0 0 -1 40 795 Tm (See MEP-301 for typical layout.    Refer to MEP-302, MEP-303 and MEP-304 for individual service bays.) Tj ET
+BT /B 11 Tf 1 0 0 -1 733 779 Tm (FICTIONAL PROJECT) Tj ET
+BT /R 10 Tf 1 0 0 -1 733 797 Tm (NOT FOR CONSTRUCTION) Tj ET
+q 0.49 G 0.2 g 0.65 w
+90 165 m 946 165 l S 90 132 m 946 132 l S
+48 214 m 48 558 l S 41 214 m 87 214 l 41 470 m 87 470 l 41 558 m 87 558 l S
+0.86 g 90 214 856 40 re f 0.96 g 90 470 856 88 re f
+0.25 G 2 w 90 214 856 40 re S 90 558 m 946 558 l S
+0.4 G 0.7 w 90 228 m 790 228 l 90 238 m 790 238 l S
+0.12 g
+BT /B 10 Tf 1 0 0 -1 805 237 Tm (SERVICE CHASE) Tj ET
+BT /B 13 Tf 1 0 0 -1 429 519 Tm (CIRCULATION   /   100) Tj ET
+BT /R 10 Tf 1 0 0 -1 502 126 Tm (56'-0") Tj ET
+BT /R 9 Tf 1 0 0 -1 53 329 Tm (16'-9") Tj ET
+BT /R 9 Tf 1 0 0 -1 53 520 Tm (5'-9") Tj ET
+0.6 w 0.48 G
+[8 3 2 3] 0 d 90 116 m 90 605 l S [] 0 d
+86 169 m 94 161 l 86 136 m 94 128 l S
+1 g 80 597 20 20 re B 0.12 g
+BT /B 11 Tf 1 0 0 -1 86 611 Tm (A) Tj ET
+BT /R 10 Tf 1 0 0 -1 181 159 Tm (14'-0") Tj ET
+[8 3 2 3] 0 d 304 116 m 304 605 l S [] 0 d
+300 169 m 308 161 l 300 136 m 308 128 l S
+1 g 294 597 20 20 re B 0.12 g
+BT /B 11 Tf 1 0 0 -1 300 611 Tm (B) Tj ET
+BT /R 10 Tf 1 0 0 -1 395 159 Tm (14'-0") Tj ET
+[8 3 2 3] 0 d 518 116 m 518 605 l S [] 0 d
+514 169 m 522 161 l 514 136 m 522 128 l S
+1 g 508 597 20 20 re B 0.12 g
+BT /B 11 Tf 1 0 0 -1 514 611 Tm (C) Tj ET
+BT /R 10 Tf 1 0 0 -1 609 159 Tm (14'-0") Tj ET
+[8 3 2 3] 0 d 732 116 m 732 605 l S [] 0 d
+728 169 m 736 161 l 728 136 m 736 128 l S
+1 g 722 597 20 20 re B 0.12 g
+BT /B 11 Tf 1 0 0 -1 728 611 Tm (D) Tj ET
+BT /R 10 Tf 1 0 0 -1 823 159 Tm (14'-0") Tj ET
+[8 3 2 3] 0 d 946 116 m 946 605 l S [] 0 d
+942 169 m 950 161 l 942 136 m 950 128 l S
+1 g 936 597 20 20 re B 0.12 g
+BT /B 11 Tf 1 0 0 -1 942 611 Tm (E) Tj ET
+Q
+0.85 w 40 648 m 970 648 l S
+BT /B 10 Tf 1 0 0 -1 40 672 Tm (FIELD COORDINATION) Tj ET
+BT /R 11 Tf 1 0 0 -1 40 694 Tm (Check hand of each door against the room schedule. Verify the storage room outlet type separately.) Tj ET
+BT /R 11 Tf 1 0 0 -1 40 714 Tm (Maintain service access to fan units and confirm drain locations with the plumbing drawings.) Tj ET
+q 1 0 0 1 197 362 cm 1 0 0 1 -107 -108 cm
+0.92 g 5 6 103 52 re f 5 74 23 83 re f
+0.35 G 0.8 w 5 6 103 52 re 5 74 23 83 re S
+5 101 m 28 101 l 5 129 m 28 129 l 5 153 m 28 153 l S
+0.18 0.37 0.43 RG 1 w 108 36 m 139 36 l 177 36 m 194 36 l 194 5 l S
+0.4 G 1 w 209 108 m 214 108 l S
+0.19 G 4 w 28 216 m 0 216 l 0 0 l 214 0 l 214 216 l 72 216 l S
+0.12 G 0.12 g 1.7 w 1 J 1 j
+q 1 0 0 1 50 198 cm -22 16 4 4 re 18 16 4 4 re S -18 16 2 -36 re S -18 -20 m 1.88 -20 18 -3.88 18 16 c S Q
+q 1 0 0 1 54 32 cm -22 -15 44 30 re S -18 -6 36 17 re S -6 -11 m 6 -11 l 0 -11 m 0 -3 l S -2 1 4 4 re S Q
+q 1 0 0 1 190 108 cm 12 0 m 12 16 -12 16 -12 0 c -12 -16 12 -16 12 0 c S -4 -15 m -4 15 l 4 -15 m 4 15 l 12 0 m 19 0 l S Q
+q 1 0 0 1 158 32 cm -14 -6 m 14 14 l 14 -6 l -14 14 l h S 0 4 m 0 -14 l -8 -14 m 8 -14 l S -19 4 m -14 4 l 14 4 m 19 4 l S Q
+q 1 0 0 1 150 176 cm -24 -19 48 38 re S -7 -14 m 12 -14 12 14 -7 14 c -26 14 -26 -14 -7 -14 c S -7 0 m -16 -4 l -13 -8 l h -7 0 m 2 -4 l 2 1 l h -7 0 m -6 11 l -11 9 l h f 12 -19 m 12 19 l 15 -10 m 21 -10 l 15 -3 m 21 -3 l 15 4 m 21 4 l 15 11 m 21 11 l S Q
+Q
+BT /B 11 Tf 1 0 0 -1 165 357 Tm (WET LAB) Tj ET
+0.65 w 176 365 30 16 re S
+BT /R 11 Tf 1 0 0 -1 182 377 Tm (101) Tj ET
+q 1 0 0 1 411 362 cm 1 0 0 1 -107 -108 cm
+0.92 g 5 6 103 52 re f 5 74 23 83 re f
+0.35 G 0.8 w 5 6 103 52 re 5 74 23 83 re S
+5 101 m 28 101 l 5 129 m 28 129 l 5 153 m 28 153 l S
+0.18 0.37 0.43 RG 1 w 108 36 m 139 36 l 177 36 m 194 36 l 194 5 l S
+0.4 G 1 w 209 108 m 214 108 l S
+0.19 G 4 w 28 216 m 0 216 l 0 0 l 214 0 l 214 216 l 72 216 l S
+0.12 G 0.12 g 1.7 w 1 J 1 j
+q 1 0 0 1 50 198 cm -22 16 4 4 re 18 16 4 4 re S -18 16 2 -36 re S -18 -20 m 1.88 -20 18 -3.88 18 16 c S Q
+q 1 0 0 1 54 32 cm -22 -15 44 30 re S -18 -6 36 17 re S -6 -11 m 6 -11 l 0 -11 m 0 -3 l S -2 1 4 4 re S Q
+q 1 0 0 1 190 108 cm 12 0 m 12 16 -12 16 -12 0 c -12 -16 12 -16 12 0 c S -4 -15 m -4 15 l 4 -15 m 4 15 l 12 0 m 19 0 l S Q
+q 1 0 0 1 158 32 cm -14 -6 m 14 14 l 14 -6 l -14 14 l h S 0 4 m 0 -14 l -8 -14 m 8 -14 l S -19 4 m -14 4 l 14 4 m 19 4 l S Q
+q 1 0 0 1 150 176 cm -24 -19 48 38 re S -7 -14 m 12 -14 12 14 -7 14 c -26 14 -26 -14 -7 -14 c S -7 0 m -16 -4 l -13 -8 l h -7 0 m 2 -4 l 2 1 l h -7 0 m -6 11 l -11 9 l h f 12 -19 m 12 19 l 15 -10 m 21 -10 l 15 -3 m 21 -3 l 15 4 m 21 4 l 15 11 m 21 11 l S Q
+Q
+BT /B 11 Tf 1 0 0 -1 379 357 Tm (PREP LAB) Tj ET
+0.65 w 390 365 30 16 re S
+BT /R 11 Tf 1 0 0 -1 396 377 Tm (102) Tj ET
+q 1 0 0 1 625 362 cm 1 0 0 1 -107 -108 cm
+0.92 g 5 6 103 52 re f 5 74 23 83 re f
+0.35 G 0.8 w 5 6 103 52 re 5 74 23 83 re S
+5 101 m 28 101 l 5 129 m 28 129 l 5 153 m 28 153 l S
+0.18 0.37 0.43 RG 1 w 108 36 m 139 36 l 177 36 m 194 36 l 194 5 l S
+0.4 G 1 w 209 108 m 214 108 l S
+0.19 G 4 w 28 216 m 0 216 l 0 0 l 214 0 l 214 216 l 72 216 l S
+0.12 G 0.12 g 1.7 w 1 J 1 j
+q 1 0 0 1 50 198 cm -22 16 4 4 re 18 16 4 4 re S -18 16 2 -36 re S -18 -20 m 1.88 -20 18 -3.88 18 16 c S Q
+q 1 0 0 1 54 32 cm -22 -15 44 30 re S -18 -6 36 17 re S -6 -11 m 6 -11 l 0 -11 m 0 -3 l S -2 1 4 4 re S Q
+q 1 0 0 1 190 108 cm 12 0 m 12 16 -12 16 -12 0 c -12 -16 12 -16 12 0 c S -4 -15 m -4 15 l 4 -15 m 4 15 l 12 0 m 19 0 l S Q
+q 1 0 0 1 158 32 cm -14 -6 m 14 14 l 14 -6 l -14 14 l h S 0 4 m 0 -14 l -8 -14 m 8 -14 l S -19 4 m -14 4 l 14 4 m 19 4 l S Q
+q 1 0 0 1 150 176 cm -24 -19 48 38 re S -7 -14 m 12 -14 12 14 -7 14 c -26 14 -26 -14 -7 -14 c S -7 0 m -16 -4 l -13 -8 l h -7 0 m 2 -4 l 2 1 l h -7 0 m -6 11 l -11 9 l h f 12 -19 m 12 19 l 15 -10 m 21 -10 l 15 -3 m 21 -3 l 15 4 m 21 4 l 15 11 m 21 11 l S Q
+Q
+BT /B 11 Tf 1 0 0 -1 593 357 Tm (BIO LAB) Tj ET
+0.65 w 604 365 30 16 re S
+BT /R 11 Tf 1 0 0 -1 610 377 Tm (103) Tj ET
+q 1 0 0 1 839 362 cm 1 0 0 1 -107 -108 cm
+0.92 g 5 6 103 52 re f 5 74 23 83 re f
+0.35 G 0.8 w 5 6 103 52 re 5 74 23 83 re S
+5 101 m 28 101 l 5 129 m 28 129 l 5 153 m 28 153 l S
+0.18 0.37 0.43 RG 1 w 108 36 m 139 36 l 177 36 m 194 36 l 194 5 l S
+0.4 G 1 w 209 108 m 214 108 l S
+0.19 G 4 w 28 216 m 0 216 l 0 0 l 214 0 l 214 216 l 72 216 l S
+0.12 G 0.12 g 1.7 w 1 J 1 j
+q 1 0 0 1 50 198 cm -22 16 4 4 re 18 16 4 4 re S 18 16 -2 -36 re S 18 -20 m -1.88 -20 -18 -3.88 -18 16 c S Q
+q 1 0 0 1 54 32 cm -22 -15 44 30 re S -19 -6 16 17 re 3 -6 16 17 re S 0 -11 m -5 -11 l -5 -4 l S Q
+q 1 0 0 1 190 108 cm 12 0 m 12 16 -12 16 -12 0 c -12 -16 12 -16 12 0 c S 0 -15 m 0 15 l 12 0 m 19 0 l S Q
+q 1 0 0 1 158 32 cm -14 -6 m 14 14 l 14 -6 l -14 14 l h S 0 4 m 0 -9 l S -8 -15 16 7 re f -19 4 m -14 4 l 14 4 m 19 4 l S Q
+q 1 0 0 1 150 176 cm -24 -19 48 38 re S -24 -19 m 24 19 l -24 19 m 24 -19 l S Q
+Q
+BT /B 11 Tf 1 0 0 -1 807 357 Tm (STORAGE) Tj ET
+0.65 w 818 365 30 16 re S
+BT /R 11 Tf 1 0 0 -1 824 377 Tm (104) Tj ET
+endstream
+endobj
+6 0 obj
+<<
+/Type /Page
+/Resources <<
+/Font <<
+/R <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica
+>>
+/B <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica-Bold
+>>
+>>
+>>
+/MediaBox [ 0.0 0.0 1200 840 ]
+/Parent 2 0 R
+/Contents 7 0 R
+>>
+endobj
+7 0 obj
+<<
+/Length 7583
+>>
+stream
+1 0 0 -1 0 840 cm
+0.12 0.19 0.25 rg 0.12 0.19 0.25 RG 1.2 w 20 20 1160 800 re S
+990 20 m 990 820 l S 20 82 m 990 82 l S 20 748 m 990 748 l S
+BT /B 10 Tf 1 0 0 -1 40 47 Tm (02   /   MODULE DETAILS) Tj ET
+BT /B 17 Tf 1 0 0 -1 40 69 Tm (NORTH WING BAYS) Tj ET
+BT /R 11 Tf 1 0 0 -1 735 64 Tm (MECHANICAL   /   ELECTRICAL   /   PLUMBING) Tj ET
+990 110 m 1180 110 l 990 240 m 1180 240 l 990 565 m 1180 565 l 990 708 m 1180 708 l S
+BT /B 20 Tf 1 0 0 -1 1006 54 Tm (ALDER COURT) Tj ET
+BT /R 12 Tf 1 0 0 -1 1006 73 Tm (LEARNING CENTER) Tj ET
+BT /R 9 Tf 1 0 0 -1 1006 94 Tm (CAMPUS IMPROVEMENTS) Tj ET
+BT /B 9 Tf 1 0 0 -1 1006 134 Tm (KEY PLAN) Tj ET
+0.9 g 1008 150 145 64 re f 0.12 0.19 0.25 rg
+1022 159 43 23 re 1094 160 44 42 re 1022 191 63 11 re S
+0.12 0.36 0.46 rg 1022 159 43 23 re f 0.12 0.19 0.25 rg
+BT /R 8 Tf 1 0 0 -1 1006 230 Tm (SCIENCE WING   /   LEVEL 01) Tj ET
+BT /B 10 Tf 1 0 0 -1 1006 266 Tm (GENERAL NOTES) Tj ET
+BT /R 10 Tf 1 0 0 -1 1006 291 Tm (1. Confirm equipment access) Tj ET
+BT /R 10 Tf 1 0 0 -1 1017 306 Tm (and door clearances.) Tj ET
+BT /R 10 Tf 1 0 0 -1 1006 331 Tm (2. Route isolation valves above) Tj ET
+BT /R 10 Tf 1 0 0 -1 1017 346 Tm (the service counter.) Tj ET
+BT /R 10 Tf 1 0 0 -1 1006 371 Tm (3. Check outlet locations with) Tj ET
+BT /R 10 Tf 1 0 0 -1 1017 386 Tm (the casework supplier.) Tj ET
+BT /R 10 Tf 1 0 0 -1 1006 412 Tm (4. Verify basin connections) Tj ET
+BT /R 10 Tf 1 0 0 -1 1017 427 Tm (before rough-in.) Tj ET
+0.6 w 1006 452 m 1164 452 l S
+BT /B 9 Tf 1 0 0 -1 1006 473 Tm (DRAWING ISSUE) Tj ET
+BT /R 10 Tf 1 0 0 -1 1006 498 Tm (01    Coordination review) Tj ET
+BT /R 9 Tf 1 0 0 -1 1006 516 Tm (16 DEC 2026) Tj ET
+BT /B 9 Tf 1 0 0 -1 1006 587 Tm (SHEET TITLE) Tj ET
+BT /B 13 Tf 1 0 0 -1 1006 613 Tm (North wing bays) Tj ET
+BT /R 10 Tf 1 0 0 -1 1006 660 Tm (SCALE   /   DIAGRAMMATIC) Tj ET
+BT /B 10 Tf 1 0 0 -1 1006 687 Tm (REVISION 1) Tj ET
+BT /R 10 Tf 1 0 0 -1 1006 740 Tm (SHEET ID MEP-302) Tj ET
+BT /B 31 Tf 1 0 0 -1 1006 788 Tm (MEP-302) Tj ET
+BT /B 10 Tf 1 0 0 -1 40 775 Tm (DRAWING REFERENCES) Tj ET
+BT /R 11 Tf 1 0 0 -1 40 795 Tm (See MEP-301 for typical layout.    Refer to MEP-302, MEP-303 and MEP-304 for individual service bays.) Tj ET
+BT /B 11 Tf 1 0 0 -1 733 779 Tm (FICTIONAL PROJECT) Tj ET
+BT /R 10 Tf 1 0 0 -1 733 797 Tm (NOT FOR CONSTRUCTION) Tj ET
+0.45 G 0.7 w 505 82 m 505 748 l 20 415 m 990 415 l S
+q 0 1 -1 0 304 248 cm 1 0 0 1 -107 -108 cm
+0.92 g 5 6 103 52 re f 5 74 23 83 re f
+0.35 G 0.8 w 5 6 103 52 re 5 74 23 83 re S
+5 101 m 28 101 l 5 129 m 28 129 l 5 153 m 28 153 l S
+0.18 0.37 0.43 RG 1 w 108 36 m 139 36 l 177 36 m 194 36 l 194 5 l S
+0.4 G 1 w 209 108 m 214 108 l S
+0.19 G 4 w 28 216 m 0 216 l 0 0 l 214 0 l 214 216 l 72 216 l S
+0.12 G 0.12 g 1.7 w 1 J 1 j
+q 1 0 0 1 50 198 cm -22 16 4 4 re 18 16 4 4 re S -18 16 2 -36 re S -18 -20 m 1.88 -20 18 -3.88 18 16 c S Q
+q 1 0 0 1 54 32 cm -22 -15 44 30 re S -18 -6 36 17 re S -6 -11 m 6 -11 l 0 -11 m 0 -3 l S -2 1 4 4 re S Q
+q 1 0 0 1 190 108 cm 12 0 m 12 16 -12 16 -12 0 c -12 -16 12 -16 12 0 c S -4 -15 m -4 15 l 4 -15 m 4 15 l 12 0 m 19 0 l S Q
+q 1 0 0 1 158 32 cm -14 -6 m 14 14 l 14 -6 l -14 14 l h S 0 4 m 0 -14 l -8 -14 m 8 -14 l S -19 4 m -14 4 l 14 4 m 19 4 l S Q
+q 1 0 0 1 150 176 cm -24 -19 48 38 re S -7 -14 m 12 -14 12 14 -7 14 c -26 14 -26 -14 -7 -14 c S -7 0 m -16 -4 l -13 -8 l h -7 0 m 2 -4 l 2 1 l h -7 0 m -6 11 l -11 9 l h f 12 -19 m 12 19 l 15 -10 m 21 -10 l 15 -3 m 21 -3 l 15 4 m 21 4 l 15 11 m 21 11 l S Q
+Q
+BT /B 23 Tf 1 0 0 -1 40 148 Tm (01) Tj ET
+40 158 m 144 158 l S
+BT /B 12 Tf 1 0 0 -1 40 180 Tm (WET LAB) Tj ET
+BT /R 10 Tf 1 0 0 -1 40 198 Tm (SERVICE BAY) Tj ET
+BT /R 9 Tf 1 0 0 -1 40 353 Tm (TYPICAL LAYOUT) Tj ET
+BT /R 9 Tf 1 0 0 -1 40 367 Tm (SEE MEP-301) Tj ET
+q -1 0 0 -1 789 248 cm 1 0 0 1 -107 -108 cm
+0.92 g 5 6 103 52 re f 5 74 23 83 re f
+0.35 G 0.8 w 5 6 103 52 re 5 74 23 83 re S
+5 101 m 28 101 l 5 129 m 28 129 l 5 153 m 28 153 l S
+0.18 0.37 0.43 RG 1 w 108 36 m 139 36 l 177 36 m 194 36 l 194 5 l S
+0.4 G 1 w 209 108 m 214 108 l S
+0.19 G 4 w 28 216 m 0 216 l 0 0 l 214 0 l 214 216 l 72 216 l S
+0.12 G 0.12 g 1.7 w 1 J 1 j
+q 1 0 0 1 50 198 cm -22 16 4 4 re 18 16 4 4 re S -18 16 2 -36 re S -18 -20 m 1.88 -20 18 -3.88 18 16 c S Q
+q 1 0 0 1 54 32 cm -22 -15 44 30 re S -18 -6 36 17 re S -6 -11 m 6 -11 l 0 -11 m 0 -3 l S -2 1 4 4 re S Q
+q 1 0 0 1 190 108 cm 12 0 m 12 16 -12 16 -12 0 c -12 -16 12 -16 12 0 c S -4 -15 m -4 15 l 4 -15 m 4 15 l 12 0 m 19 0 l S Q
+q 1 0 0 1 158 32 cm -14 -6 m 14 14 l 14 -6 l -14 14 l h S 0 4 m 0 -14 l -8 -14 m 8 -14 l S -19 4 m -14 4 l 14 4 m 19 4 l S Q
+q 1 0 0 1 150 176 cm -24 -19 48 38 re S -7 -14 m 12 -14 12 14 -7 14 c -26 14 -26 -14 -7 -14 c S -7 0 m -16 -4 l -13 -8 l h -7 0 m 2 -4 l 2 1 l h -7 0 m -6 11 l -11 9 l h f 12 -19 m 12 19 l 15 -10 m 21 -10 l 15 -3 m 21 -3 l 15 4 m 21 4 l 15 11 m 21 11 l S Q
+Q
+BT /B 23 Tf 1 0 0 -1 525 148 Tm (02) Tj ET
+525 158 m 629 158 l S
+BT /B 12 Tf 1 0 0 -1 525 180 Tm (PREP LAB) Tj ET
+BT /R 10 Tf 1 0 0 -1 525 198 Tm (SERVICE BAY) Tj ET
+BT /R 9 Tf 1 0 0 -1 525 353 Tm (TYPICAL LAYOUT) Tj ET
+BT /R 9 Tf 1 0 0 -1 525 367 Tm (SEE MEP-301) Tj ET
+q 0 -1 1 0 304 581 cm 1 0 0 1 -107 -108 cm
+0.92 g 5 6 103 52 re f 5 74 23 83 re f
+0.35 G 0.8 w 5 6 103 52 re 5 74 23 83 re S
+5 101 m 28 101 l 5 129 m 28 129 l 5 153 m 28 153 l S
+0.18 0.37 0.43 RG 1 w 108 36 m 139 36 l 177 36 m 194 36 l 194 5 l S
+0.4 G 1 w 209 108 m 214 108 l S
+0.19 G 4 w 28 216 m 0 216 l 0 0 l 214 0 l 214 216 l 72 216 l S
+0.12 G 0.12 g 1.7 w 1 J 1 j
+q 1 0 0 1 50 198 cm -22 16 4 4 re 18 16 4 4 re S -18 16 2 -36 re S -18 -20 m 1.88 -20 18 -3.88 18 16 c S Q
+q 1 0 0 1 54 32 cm -22 -15 44 30 re S -18 -6 36 17 re S -6 -11 m 6 -11 l 0 -11 m 0 -3 l S -2 1 4 4 re S Q
+q 1 0 0 1 190 108 cm 12 0 m 12 16 -12 16 -12 0 c -12 -16 12 -16 12 0 c S -4 -15 m -4 15 l 4 -15 m 4 15 l 12 0 m 19 0 l S Q
+q 1 0 0 1 158 32 cm -14 -6 m 14 14 l 14 -6 l -14 14 l h S 0 4 m 0 -14 l -8 -14 m 8 -14 l S -19 4 m -14 4 l 14 4 m 19 4 l S Q
+q 1 0 0 1 150 176 cm -24 -19 48 38 re S -7 -14 m 12 -14 12 14 -7 14 c -26 14 -26 -14 -7 -14 c S -7 0 m -16 -4 l -13 -8 l h -7 0 m 2 -4 l 2 1 l h -7 0 m -6 11 l -11 9 l h f 12 -19 m 12 19 l 15 -10 m 21 -10 l 15 -3 m 21 -3 l 15 4 m 21 4 l 15 11 m 21 11 l S Q
+Q
+BT /B 23 Tf 1 0 0 -1 40 481 Tm (03) Tj ET
+40 491 m 144 491 l S
+BT /B 12 Tf 1 0 0 -1 40 513 Tm (BIO LAB) Tj ET
+BT /R 10 Tf 1 0 0 -1 40 531 Tm (SERVICE BAY) Tj ET
+BT /R 9 Tf 1 0 0 -1 40 686 Tm (TYPICAL LAYOUT) Tj ET
+BT /R 9 Tf 1 0 0 -1 40 700 Tm (SEE MEP-301) Tj ET
+q 0 1 -1 0 789 581 cm 1 0 0 1 -107 -108 cm
+0.92 g 5 6 103 52 re f 5 74 23 83 re f
+0.35 G 0.8 w 5 6 103 52 re 5 74 23 83 re S
+5 101 m 28 101 l 5 129 m 28 129 l 5 153 m 28 153 l S
+0.18 0.37 0.43 RG 1 w 108 36 m 139 36 l 177 36 m 194 36 l 194 5 l S
+0.4 G 1 w 209 108 m 214 108 l S
+0.19 G 4 w 28 216 m 0 216 l 0 0 l 214 0 l 214 216 l 72 216 l S
+0.12 G 0.12 g 1.7 w 1 J 1 j
+q 1 0 0 1 50 198 cm -22 16 4 4 re 18 16 4 4 re S 18 16 -2 -36 re S 18 -20 m -1.88 -20 -18 -3.88 -18 16 c S Q
+q 1 0 0 1 54 32 cm -22 -15 44 30 re S -19 -6 16 17 re 3 -6 16 17 re S 0 -11 m -5 -11 l -5 -4 l S Q
+q 1 0 0 1 190 108 cm 12 0 m 12 16 -12 16 -12 0 c -12 -16 12 -16 12 0 c S 0 -15 m 0 15 l 12 0 m 19 0 l S Q
+q 1 0 0 1 158 32 cm -14 -6 m 14 14 l 14 -6 l -14 14 l h S 0 4 m 0 -9 l S -8 -15 16 7 re f -19 4 m -14 4 l 14 4 m 19 4 l S Q
+q 1 0 0 1 150 176 cm -24 -19 48 38 re S -24 -19 m 24 19 l -24 19 m 24 -19 l S Q
+Q
+BT /B 23 Tf 1 0 0 -1 525 481 Tm (04) Tj ET
+525 491 m 629 491 l S
+BT /B 12 Tf 1 0 0 -1 525 513 Tm (STORAGE) Tj ET
+BT /R 10 Tf 1 0 0 -1 525 531 Tm (SERVICE BAY) Tj ET
+BT /R 9 Tf 1 0 0 -1 525 686 Tm (TYPICAL LAYOUT) Tj ET
+BT /R 9 Tf 1 0 0 -1 525 700 Tm (SEE MEP-301) Tj ET
+endstream
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000015 00000 n 
+0000000054 00000 n 
+0000000119 00000 n 
+0000000168 00000 n 
+0000000412 00000 n 
+0000009296 00000 n 
+0000009540 00000 n 
+trailer
+<<
+/Size 8
+/Root 3 0 R
+/Info 1 0 R
+>>
+startxref
+17175
+%%EOF

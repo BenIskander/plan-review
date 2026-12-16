@@ -14,6 +14,7 @@ import {
   type IssuedIndex,
   type Tab,
 } from "./session.js";
+import { symbols } from "./symbols.js";
 import { control } from "./control.js";
 import { find } from "./find.js";
 import { split } from "./split.js";
@@ -107,7 +108,7 @@ btn("full").onclick = async () => {
 btn("help").onclick = () =>
   note(
     "Drawing controls",
-    "Drag to pan. Scroll or pinch to zoom. Double-click to enlarge or fit.\n\n← / →    Previous / next sheet\n+ / −    Zoom in / out\nF    Fit sheet\nW    Fit width\nT    Rotate clockwise\nA    Align a pair (two references plus one independent check)\nR    Zoom to revision or select area\nM    Mark up\nQ    Measure and estimate\nD    Document control\nI    Toggle index\nEsc    Close or fit\n\nAlign with widely spaced fixed landmarks. In either pane, click or press Enter at center, then use arrows to adjust by 0.1 pt (Shift for 1 pt).\n\nChanges compares pixels on aligned pages. Review each difference against the issued dimensions, notes and revision history.",
+    "Drag to pan. Scroll or pinch to zoom. Double-click to enlarge or fit.\n\n← / →    Previous / next sheet\n+ / −    Zoom in / out\nF    Fit sheet\nW    Fit width\nT    Rotate clockwise\nA    Align a pair (two references plus one independent check)\nR    Zoom to revision or select area\nM    Mark up\nQ    Measure and estimate\nD    Document control\nV    Visual search\nI    Toggle index\nEsc    Close or fit\n\nAlign with widely spaced fixed landmarks. In either pane, click or press Enter at center, then use arrows to adjust by 0.1 pt (Shift for 1 pt).\n\nChanges compares pixels on aligned pages. Review each difference against the issued dimensions, notes and revision history.",
   );
 for (const button of document.querySelectorAll<HTMLElement>("[data-close]")) {
   button.onclick = () => {
@@ -612,6 +613,22 @@ window.ondrop = (e) => {
   input.files = files.files;
   el("importMessage").textContent = "Ready to open " + files.files.length + " file(s).";
 };
+btn("symbols").onclick = () => {
+  if (!data || loading) return;
+  dialog("finder").close();
+  const pair = showingBase ? selected : selectedBase(rows()[selected], decisions.get(selected));
+  const source = activeMode() === "original" && pair !== null ? data.original[pair] : pages()[selected];
+  symbols(
+    allBooks(),
+    source,
+    () => {
+      refreshMarks();
+      describe();
+      void record();
+    },
+    navigate,
+  );
+};
 btn("find").onclick = () => {
   if (data) {
     const owner = data;
@@ -915,6 +932,7 @@ document.addEventListener("keydown", (e) => {
     m: () => btn("markup").click(),
     q: () => btn("takeoff").click(),
     d: () => btn("control").click(),
+    v: () => btn("symbols").click(),
     i: () => btn("drawer").click(),
     r: () => btn("focus").click(),
     "?": () => btn("help").click(),

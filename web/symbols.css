@@ -1,0 +1,415 @@
+#symbolDialog[open] {
+  width: min(1590px, 98vw);
+  max-width: 100vw;
+  height: min(1040px, 96dvh);
+  max-height: 100dvh;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  padding: 0;
+  background: #f2f6fa;
+  color: #19324c;
+  font-size: 13px;
+  overflow: hidden;
+}
+.symHead,
+.symLine,
+.symBar,
+#symStatusBox {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+.symHead {
+  background: var(--navy);
+  padding: 9px 14px;
+  gap: 14px;
+  color: white;
+}
+#symbolDialog h2,
+#symbolDialog h3,
+#symbolDialog p,
+#symbolDialog label,
+#symbolDialog input,
+#symbolDialog select {
+  margin: 0;
+}
+#symbolDialog h2 {
+  font-size: 16px;
+  white-space: nowrap;
+}
+#symbolDialog input,
+#symbolDialog select {
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 400;
+  height: 31px;
+  border: 1px solid #becbd9;
+  background: white;
+  color: #203855;
+  padding: 4px 6px;
+  border-radius: 4px;
+}
+#symbolDialog #symSheet {
+  background: #273f59;
+  color: white;
+  border-color: #496480;
+  width: min(540px, 58vw);
+}
+#symbolDialog button:not(.primary) {
+  border-color: #ccd7e2;
+}
+#symbolDialog button[aria-pressed="true"] {
+  background: #deedff;
+  color: #104f97;
+  border-color: #92b9e5;
+}
+#symbolDialog #symClose {
+  border-color: #526479;
+}
+#symClose:hover {
+  background: #364961;
+}
+.symGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  min-height: 0;
+}
+.symViewer {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  min-width: 0;
+  min-height: 0;
+}
+.symBar {
+  padding: 6px 10px;
+  background: white;
+  overflow: auto;
+}
+.symNote {
+  font-size: 12px;
+  background: #202e42;
+  color: #dceaff;
+  padding: 7px 12px;
+}
+#symZoom {
+  font: 12px var(--mono);
+  min-width: 36px;
+  text-align: center;
+}
+#symPanel {
+  min-height: 0;
+  min-width: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: white;
+  border-left: 1px solid #c0ccda;
+  display: flex;
+  flex-direction: column;
+}
+#symPanel > * {
+  flex-shrink: 0;
+}
+#symPanel fieldset {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  margin: 0;
+  border: none;
+  gap: 8px;
+  padding: 10px 14px;
+}
+#symPanel legend {
+  float: left;
+  font-weight: 700;
+  font-size: 14px;
+  padding: 0;
+}
+#symPanel label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  color: #394d66;
+}
+#symPanel label :is(select, input) {
+  width: 70%;
+}
+#symPanel input[type="range"] {
+  height: 14px;
+  padding: 0;
+  cursor: pointer;
+  accent-color: var(--blue);
+}
+#symPanel input:focus,
+#symbolDialog select:focus {
+  outline: 2px solid var(--blue);
+}
+#symPanel .symPair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+#symPanel .symPair label {
+  display: block;
+}
+#symPanel .symPair select {
+  display: block;
+  width: 100%;
+  margin-top: 3px;
+}
+#symPanel .symLine {
+  justify-content: space-between;
+}
+#symPanel #symSource {
+  justify-content: flex-start;
+  background: #f4f8fc;
+  text-align: left;
+  min-height: 44px;
+  height: auto;
+  padding: 4px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  font-size: 12px;
+  line-height: 1.3;
+}
+#symSource:disabled {
+  opacity: 0.85;
+}
+#symThumb {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 52px;
+  height: 40px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+}
+#symThumb:empty {
+  border: 1px dashed #7e96b4;
+}
+#symThumb canvas {
+  max-height: 36px;
+  max-width: 48px;
+}
+#symPct {
+  font: 600 13px var(--mono);
+  color: var(--blue);
+}
+#symPanel p {
+  font-size: 12px;
+  line-height: 1.4;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+#symStatusBox {
+  padding: 9px 14px;
+  background: #edf4fc;
+  border-block: 1px solid #d0ddea;
+}
+#symStatus {
+  flex: 1;
+  color: #274767;
+}
+#symStatus[data-error="true"] {
+  color: #982515;
+  font-weight: 600;
+}
+#symPanel #symResults {
+  padding: 10px 14px;
+  display: grid;
+  gap: 8px;
+  flex: 1 0 auto;
+  grid-template-rows: auto auto auto minmax(132px, 1fr) auto auto;
+  min-height: 274px;
+}
+#symResults h3 {
+  font-size: 14px;
+}
+#symPanel #symFilter {
+  width: auto;
+  height: 28px;
+  font-size: 12px;
+}
+#symTotals,
+#symRange {
+  font-size: 12px;
+  color: var(--muted);
+}
+#symPanel .symLine button {
+  padding: 0 8px;
+  font-size: 12px;
+  flex: 1;
+}
+#symPanel #symAll {
+  flex: 1.8;
+}
+#symPanel #symYes {
+  color: #076146;
+  background: #edf9f3;
+  border-color: #addecd;
+}
+#symPanel #symNo {
+  color: #9b342c;
+}
+#symPanel #symList {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  overflow-y: auto;
+  height: 0;
+  max-height: 350px;
+  align-self: stretch;
+  min-height: 100%;
+  border-block: 1px solid var(--line);
+}
+#symPanel #symList button {
+  flex: none;
+  height: auto;
+  border: 0;
+  border-radius: 2px;
+  border-left: 3px solid #c69026;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  text-align: left;
+  gap: 2px 6px;
+  padding: 6px 8px;
+  font-size: 12px;
+}
+#symList span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#symList span:nth-child(n + 3) {
+  font-weight: 400;
+  color: #445975;
+}
+#symList span:nth-child(even) {
+  text-align: right;
+}
+#symPanel #symList [data-state="accepted"] {
+  border-color: #167654;
+}
+#symPanel #symList [data-state="rejected"] {
+  border-color: #ac453c;
+}
+#symPanel #symList [data-state="counted"] {
+  border-color: #1968c6;
+}
+#symList [aria-current="true"] {
+  background: #e3efff;
+  color: #0d498d;
+}
+#symPanel #symCounts {
+  border-top: 1px solid var(--line);
+  background: #f5f8fc;
+}
+#symPanel #symOptions {
+  font-size: 12px;
+  white-space: normal;
+  min-height: 36px;
+  height: auto;
+  text-align: left;
+  justify-content: space-between;
+  border-radius: 0;
+  border: 0;
+  color: #115693;
+  background: #eaf3fe;
+}
+#symPanel #symOptions[aria-expanded="false"]::after {
+  content: "＋";
+  font-size: 16px;
+}
+#symPanel #symOptions[aria-expanded="true"]::after {
+  content: "−";
+  font-size: 16px;
+}
+@media (max-height: 830px) and (min-width: 801px) {
+  #symPanel #symResults {
+    gap: 5px;
+    padding-block: 7px;
+  }
+  #symPanel fieldset {
+    gap: 5px;
+    padding-block: 8px;
+  }
+}
+@media (max-width: 800px) {
+  #symbolDialog[open] {
+    width: 100vw;
+    height: 100dvh;
+    border-radius: 0;
+  }
+  .symHead {
+    padding: 6px;
+    gap: 6px;
+  }
+  #symbolDialog h2 {
+    font-size: 14px;
+  }
+  .symGrid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 55fr) minmax(0, 45fr);
+  }
+  #symPanel {
+    border-left: none;
+  }
+  #symPanel #symResults {
+    min-height: 304px;
+  }
+  .symNote {
+    font-size: 11px;
+    padding: 4px 7px;
+  }
+  .symBar {
+    gap: 4px;
+    padding: 4px 5px;
+  }
+  .symBar button {
+    font-size: 12px;
+    padding: 0 6px;
+  }
+  #symZoom {
+    min-width: 32px;
+    font-size: 11px;
+  }
+}
+@media (max-height: 480px) and (min-width: 620px) {
+  .symGrid {
+    grid-template-columns: minmax(0, 1fr) 290px;
+    grid-template-rows: minmax(0, 1fr);
+  }
+  .symNote {
+    display: none;
+  }
+  .symBar button {
+    padding-inline: 5px;
+  }
+}
+
+#symbolDialog button.primary:disabled {
+  background: #e3e9f0;
+  color: #52637b;
+  opacity: 1;
+}
+#symbolDialog button:focus-visible {
+  outline-color: #1676d3;
+}
+
+#symPanel #symStatus {
+  overflow-wrap: anywhere;
+}
+#symPanel #symList {
+  position: relative;
+}
+@media (max-width: 380px) {
+  #symPanel .symLine button {
+    padding: 0 4px;
+  }
+  #symPanel .symLine {
+    gap: 4px;
+  }
+}

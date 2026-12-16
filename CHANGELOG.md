@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.8.0](https://github.com/BenIskander/plan-review/releases/tag/v0.8.0) · Visual search and symbol recognition
+
+- Select a symbol or detail and search a page, PDF or open set locally. Adjust similarity, rotation and scale. Try two original Alder Court practice PDFs with five types of building symbols.
+- Inspect suggested locations, filter results, reject lookalikes and export the full decision log as CSV. Review original and incoming revisions separately.
+- Turn accepted symbols into named count circles, Measure items or both, with per-sheet undo and saved-project support. Check locks before changing any sheet and skip nearby same-name duplicates.
+- Protect review targets during zoom and sheet changes. Retain decisions when a search fails or is canceled. Index count centers to speed up large conversions. Keep previously issued numbers stable when adding counts on earlier pages.
+
 ## [0.7.0](https://github.com/BenIskander/plan-review/releases/tag/v0.7.0) · Batch processing and document control
 
 - Review higher revisions, resolve ambiguous sheets and issue a new set with a separate stamped archive. Transfer visible markups using a verified fit or deliberate equal-paper placement.

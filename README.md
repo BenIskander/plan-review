@@ -2,7 +2,7 @@
 
 **Compare construction drawings before distributing an addendum.** Open the original set and the incoming PDF, find a revised sheet, then follow a moved wall or door across both versions. Keep a record of every incoming page, including duplicates and scans that still need a person to identify them.
 
-[Open the live viewer](https://beniskander.github.io/plan-review/) · [Download the offline build](https://github.com/BenIskander/plan-review/releases/tag/v0.7.0) · [Windows instructions](OFFLINE.md)
+[Open the live viewer](https://beniskander.github.io/plan-review/) · [Download the offline build](https://github.com/BenIskander/plan-review/releases/tag/v0.8.0) · [Windows instructions](OFFLINE.md)
 
 ![A-101 Changes view showing the previous partition in red and the revised partition in blue between Commons 102 and Storage 103](docs/a101-comparison.png)
 
@@ -106,6 +106,20 @@ Press **Q** or choose **Measure**. The page picker stays within the source PDF, 
 
 A page supports up to 64 separate viewports and 5,000 items. A single path supports 500 picks, with up to 512 vertices per item including cutouts. Dense labels can overlap. Zoom in or use the legend. Formulas allow 200 characters and bounded arithmetic. Large workbooks exceeding the Excel XML row limit require CSV. Validate estimated quantities independently before procurement.
 
+## Find and count repeated symbols
+
+Press **V** or choose **Find → Visual search**. To practice, download the fictional Alder Court [Set A](samples/symbols-a.pdf) and [Set B](samples/symbols-b.pdf) and open both as incoming files. Each has two sheets. Start on MEP-301.
+
+1. Drag a rectangle around one door, including its swing and a small border. Avoid room text. Zoom first for small symbols. With the canvas focused, use the arrow keys, Shift for larger steps and Enter at each corner.
+2. Choose **All open PDFs**, 87% similarity, **90° steps** and **75–125%**. Search drawings. A tight sample around the first door can find 12 doors in this exercise. Try the other symbols or narrow the scope to the sample PDF or page.
+3. Select a result to inspect its location. In Review, arrows cycle through filtered rows. **A** accepts and **R** rejects. Use **Open sheet** to leave search and visit a result. Choose Incoming or Original to see its count circles outside comparison modes. Check the drawing role, page, legend and revision before accepting. A count across originals and revisions can include the same work twice.
+4. Name the accepted group, then add circles to **Mark up**, individual counts to **Measure**, or both. Review the confirmation. Conversion includes every accepted match, even those outside the filter. When adding both, edit and undo the copies separately, per sheet. Use **Projects** to keep the converted items.
+5. **Export CSV** saves all suggestions, decisions, filenames, sheet IDs, settings, group names and positions in upright paper points from the top left. Treat this file as project data. Export before leaving. The search itself and unconverted decisions live only in the dialog.
+
+![Reviewing repeated door swings in the Alder Court exercise](docs/visual-search.png)
+
+**Review quantities before estimating.** Scores describe resemblance. The search uses grayscale appearance, discrete 45° or 90° steps and 5% scale increments within the chosen range. Dense lines, poor scans, altered symbols or a loose sample can hide or add matches. Check for missed symbols as well as lookalikes. The 5,000-result limit and pixel and work budgets can require a larger sample or narrower scope. Near an existing same-name count on the same page the app skips that destination. Check closely spaced symbols and differently named groups yourself. Drawing scale is unnecessary for an item count.
+
 ## Issue revised drawings
 
 ![Alder Court controlled drawing set with sheet links, a coordination stamp and the revision index](docs/control.png)
@@ -139,7 +153,7 @@ A page supports up to 64 separate viewports and 5,000 items. A single path suppo
 
 ## Run offline on Windows
 
-Install Node.js 24 LTS or newer once. Download the release ZIP named **plan-review-v0.7.0.zip**, extract the whole folder and double-click **Start.cmd**. Keep the console open. The launcher starts a loopback server on port 48737 by default and opens the viewer. Close it with Ctrl+C. The downloaded build includes the application, PDF.js worker, supporting resources, drawings and notices. No package installation or account is required for the extracted build.
+Install Node.js 24 LTS or newer once. Download the release ZIP named **plan-review-v0.8.0.zip**, extract the whole folder and double-click **Start.cmd**. Keep the console open. The launcher starts a loopback server on port 48737 by default and opens the viewer. Close it with Ctrl+C. The downloaded build includes the application, PDF.js worker, supporting resources, drawings and notices. No package installation or account is required for the extracted build.
 
 ## What happens to your files
 
@@ -186,16 +200,16 @@ npx playwright install chromium --only-shell
 npm test
 ```
 
-The [five reference tests](samples/test_check_set.py) cover the supplied set and validation rules. The [browser tests](tests/review.spec.mjs) run at the server root and under `/plan-review/`. They check the exported fields, visible changes, a second synthetic package, manual pairing, blocked network access, bad imports, original file hashes and narrow screens. They also exercise a known transform, touch input, local OCR, session recovery, linked views and a generated 240-sheet set. The suite reopens generated PDFs with pypdf and the viewer. [Markup tests](tests/markup-session.spec.mjs) check placement, project recovery and PDF round trips. The [comparison tests](tests/comparison.spec.mjs) check classification, report totals, filters, cancellation and skipped pages. Reopened PDF image pixels must match the preview. [Takeoff tests](tests/takeoff-field.spec.mjs) verify pricing and parse the exported spreadsheet files independently. [Issue tests](tests/issues-session.spec.mjs) check project recovery, numbering, navigation and report cancellation. [Control tests](tests/control-pdf.spec.mjs) inspect reference destinations, stamps, labels, sheet isolation and revisions. CI deploys the tested static output from main.
+The [five reference tests](samples/test_check_set.py) cover the supplied set and validation rules. The [browser tests](tests/review.spec.mjs) run at the server root and under `/plan-review/`. They check the exported fields, visible changes, a second synthetic package, manual pairing, blocked network access, bad imports, original file hashes and narrow screens. They also exercise a known transform, touch input, local OCR, session recovery, linked views and a generated 240-sheet set. The suite reopens generated PDFs with pypdf and the viewer. [Markup tests](tests/markup-session.spec.mjs) check placement, project recovery and PDF round trips. The [comparison tests](tests/comparison.spec.mjs) check classification, report totals, filters, cancellation and skipped pages. Reopened PDF image pixels must match the preview. [Takeoff tests](tests/takeoff-field.spec.mjs) verify pricing and parse the exported spreadsheet files independently. [Issue tests](tests/issues-session.spec.mjs) check project recovery, numbering, navigation and report cancellation. [Control tests](tests/control-pdf.spec.mjs) inspect reference destinations, stamps, labels, sheet isolation and revisions. [Visual search tests](tests/symbol-accuracy.spec.mjs) check known positions and lookalikes. CI deploys the tested static output from main.
 
 ## Roadmap
 
-The next phase covers visual search and symbol recognition. See the [phase roadmap](ROADMAP.md), [changelog](CHANGELOG.md) and [development record](PROGRESS.md) for remaining work and release requirements.
+The next phase covers workspace customization, accessibility and performance. See the [phase roadmap](ROADMAP.md), [changelog](CHANGELOG.md) and [development record](PROGRESS.md) for remaining work and release requirements.
 
 Developers can start with the [architecture](ARCHITECTURE.md), [test guide](TESTING.md) and [release checklist](RELEASE_CHECKLIST.md).
 
 ## Maintainer and credits
 
-**[Ben Iskander](https://github.com/BenIskander)** maintains Plan Review and supplied the Alder Court examples and original checker. The implementation, added tests and documentation include AI-generated contributions. Original project code is [MIT licensed](LICENSE). [Third-party notices](THIRD-PARTY.md) cover Mozilla PDF.js, pdf-lib, Tesseract.js and their resources. This is an independent project.
+**[Ben Iskander](https://github.com/BenIskander)** maintains Plan Review and supplied the Alder Court examples and original checker. The supplemental symbol exercise drawings, implementation, added tests and documentation include AI-generated contributions. Original project code is [MIT licensed](LICENSE). [Third-party notices](THIRD-PARTY.md) cover Mozilla PDF.js, pdf-lib, Tesseract.js and their resources. This is an independent project.
 
 Related work · [Drawing Register Check](https://github.com/BenIskander/engineering-lab/tree/main/drawing-register) compares CSV inventories when a PDF is unavailable.

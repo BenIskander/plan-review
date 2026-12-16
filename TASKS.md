@@ -94,3 +94,22 @@ Published v0.7.0 after all 17 criteria and 12 release gates passed. One writer p
 ### Phase 6 verification
 
 Separate contributors delivered [planning](src/control-plan.ts), [PDF output](src/control-pdf.ts) and [reference detection](src/control-links.ts). The lead integrated the planner, OCR, session format, recorded files, comparison handoff and interactive preview. Independent testers authored the [geometry](tests/control-plan.spec.mjs), [construction](tests/control-field.spec.mjs) and [output](tests/control-pdf.spec.mjs) suites. Separate privacy and interaction reviewers verified corrections to labels, visibility, matching, canceled workers, focus, mobile navigation and lifecycle issues. The lead added [session tests](tests/control-session.spec.mjs).
+
+## Phase 7 · Visual search
+
+Active on development/visual-search after v0.7.0. Use [upright paper coordinates](src/symbol-types.ts) for navigation and takeoff. Exclusively owned files in one checkout. No publication by specialists.
+
+| Owner | Scope | Dependencies and acceptance |
+| --- | --- | --- |
+| Lead | Shared types, raster and worker orchestration, result review and CSV, count conversion and undo, project recovery, UI, documentation and publication | Search across open sources. Isolate private drawings. Require human decisions, avoid duplicates, preserve existing takeoffs. |
+| Performance engineer | src/symbol-counts.ts after initial integration, tests/symbol-index.spec.mjs | Keep per-sheet tolerance and atomicity while indexing duplicate lookups. Require independent timings and verification. |
+| Pattern matching specialist | src/symbol-match.ts | Pure grayscale matcher. Score normalized similarity, respect rotation and scale settings, deduplicate overlaps and bound the computation. |
+| Viewport specialist | src/symbol-canvas.ts and web/symbol-canvas.css | Render native PDF crops and match highlights. Support region selection, pan, zoom, keyboard and touch. |
+| Construction fixture specialist | tests/symbol_drawings.py and tests/fixtures.py | Generate original controlled drawings, known centers and distractors independent of the algorithm. |
+| Independent QA and reviewers | Own test files and assessments after integration | Verify recall and false positives across symbol categories, search settings, quantity accuracy, report safety, recovery, interaction, efficiency and release. |
+
+### Phase 7 verification
+
+The lead integrated the pattern matcher, viewport and fictional construction fixtures. Separate QA engineers own [geometry and accuracy](tests/symbol-accuracy.spec.mjs) and [field tests](tests/symbol-field.spec.mjs). Independent code, privacy and performance review measured the [indexed conversion](src/symbol-counts.ts), checked it against a brute-force reference and repeated worker startup and disposal tests. Independent UX review exercised zoom, touch, keyboard traversal, filtered pagination and identical filenames. Regression coverage includes [session and export checks](tests/symbol-session.spec.mjs) and [index equivalence](tests/symbol-index.spec.mjs).
+
+The release reviewer identified a numbering risk when adding earlier sheets to an existing register. The lead owns atomic register updates in src/symbol-counts.ts. An independent issue QA engineer owns tests/symbol-register.spec.mjs for sequential exports and project recovery.

@@ -1,3 +1,4 @@
+import { histories, type History } from "./editor-history.js";
 import { issueRegister } from "./issues.js";
 import { rotatedBounds } from "./mark-render.js";
 import type { Book } from "./session.js";
@@ -24,8 +25,6 @@ const button = (key: string) => btn("m" + key);
 const uid = () => crypto.randomUUID();
 const small = () => matchMedia("(max-width:760px)").matches;
 type ToolChoice = EditorState["tool"];
-type History = { past: PageMarks[]; future: PageMarks[] };
-const histories = new WeakMap<object, History>();
 
 let disposePrior: (() => void) | undefined;
 export function openMarkups(book: Book, initial: number, changed: () => void) {

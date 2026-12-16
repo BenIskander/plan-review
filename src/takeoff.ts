@@ -1,3 +1,4 @@
+import { historyBySheet } from "./editor-history.js";
 import { el, btn } from "./viewer.js";
 import type { Book } from "./session.js";
 import { TakeEditor, takeColor } from "./takeoff-editor.js";
@@ -84,7 +85,6 @@ const tools: Partial<Record<Mode, [string, string, string]>> = {
   calibrate: ["Calibrate", "Pick both ends of the known dimension in the chosen scale region.", ""],
   deduct: ["Cutout", "Trace a deduction strictly inside the selected boundary. Finish to close.", ""],
 };
-const historyBySheet = new WeakMap<object, { undo: TakePage[]; redo: TakePage[] }>();
 const label = (r: Row) => amount(r.measure.value, r.measure.unit);
 const total = (rows: Row[]) => money(rows.reduce((s, r) => s + Math.round(r.cost * 100), 0) / 100);
 // Restore clean controls on close. The previous session must not hold a

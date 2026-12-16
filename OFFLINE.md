@@ -8,6 +8,9 @@ On other systems, run `node serve.mjs` from this folder and open the displayed U
 Use **Open PDFs** or drop PDFs onto the viewer. Additional files open as tabs.
 Use **Align** for two references and a third independent check. **Find** includes
 on-device English OCR and a register export. **Pages** creates new static PDFs.
+Press **V** for Visual search. Open both samples/symbols-a.pdf and samples/symbols-b.pdf as incoming PDFs to try it.
+Drag around one symbol, search all open PDFs, review and name the accepted counts. Check for duplicate revisions before adding.
+Export the result CSV before leaving. Save a project for the converted circles and Measure items.
 **Auto align** suggests landmarks for compatible vector sheets. Check each one.
 **Compare** creates a filtered overlay, change list and downloadable CSV or PDF.
 Check page identities, any skips and the fit across the sheet. Download before

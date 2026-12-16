@@ -1,0 +1,122 @@
+#symCanvas {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  min-width: 0;
+  min-height: 0;
+  background: #354354;
+  user-select: none;
+  touch-action: none;
+  overscroll-behavior: contain;
+  cursor: grab;
+  outline-offset: -3px;
+}
+#symCanvas[data-mode="select"] {
+  cursor: crosshair;
+}
+#symCanvas[data-panning="true"] {
+  cursor: grabbing;
+}
+#symCanvas[data-ready="false"] {
+  cursor: progress;
+}
+#symCanvas .symPaper {
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 3px 16px #0b152650;
+}
+#symCanvas .symPaper canvas,
+#symCanvas .symBoxes,
+#symCanvas .symDraft,
+#symCanvas .symCross,
+#symCanvas .symMarker,
+#symCanvas .symSample {
+  position: absolute;
+  pointer-events: none;
+}
+#symCanvas .symBoxes {
+  inset: 0;
+}
+#symCanvas .symDraft,
+#symCanvas .symMarker,
+#symCanvas .symSample {
+  --ink: #125cbe;
+  outline: 2px dashed var(--ink);
+  box-shadow: 0 0 0 3px #fffe;
+  background: #1773dd18;
+}
+#symCanvas .symDraft {
+  outline-style: solid;
+}
+#symCanvas .symMarker {
+  outline-style: solid;
+  --ink: #975400;
+  background: #ffbf303b;
+}
+#symCanvas[data-mode="review"]:not([data-panning]) .symMarker {
+  pointer-events: auto;
+  cursor: pointer;
+}
+#symCanvas .symMarker[data-state="accepted"] {
+  --ink: #047056;
+  background: #30b78131;
+}
+#symCanvas .symMarker[data-state="rejected"] {
+  --ink: #b2253d;
+  background: #c91f3016;
+  outline-style: dashed;
+}
+#symCanvas .symMarker[data-state="counted"] {
+  --ink: #115bad;
+  background: #246fff26;
+  outline: 3px double var(--ink);
+}
+#symCanvas .symMarker[data-active="true"] {
+  z-index: 1;
+  box-shadow:
+    0 0 0 3px #fff,
+    0 0 0 5px #132c49;
+}
+#symCanvas .symMarker[data-active="true"]::before {
+  position: absolute;
+  content: attr(data-state);
+  left: -4px;
+  bottom: calc(100% + 5px);
+  background: var(--ink);
+  color: #fff;
+  padding: 2px 5px;
+  font:
+    600 11px/1.35 "Segoe UI",
+    Arial,
+    sans-serif;
+  text-transform: capitalize;
+  white-space: nowrap;
+  border-radius: 3px 3px 0 0;
+  pointer-events: none;
+}
+#symCanvas .symBelow[data-active="true"]::before {
+  top: calc(100% + 5px);
+  bottom: auto;
+  border-radius: 0 0 3px 3px;
+}
+#symCanvas .symRight[data-active="true"]::before {
+  right: -4px;
+  left: auto;
+}
+#symCanvas .symCross::before,
+#symCanvas .symCross::after {
+  content: "";
+  position: absolute;
+  width: 21px;
+  height: 2px;
+  left: -10px;
+  top: -1px;
+  background: #0d579d;
+  box-shadow: 0 0 0 1px white;
+}
+#symCanvas .symCross::after {
+  transform: rotate(90deg);
+}

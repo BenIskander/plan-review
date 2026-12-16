@@ -41,7 +41,8 @@ for (const pkg of [
   for (const name of readdirSync(src).filter((f) => /^licen[cs]e/i.test(f)))
     copy(src + "/" + name, "vendor/notices/" + pkg.replace("/", "-").replace("@", "") + "-" + name);
 }
-for (const file of ["original.pdf", "addendum.pdf", "register.csv"]) copy("samples/" + file);
+for (const file of ["original.pdf", "addendum.pdf", "register.csv", "symbols-a.pdf", "symbols-b.pdf"])
+  copy("samples/" + file);
 for (const file of ["LICENSE", "THIRD-PARTY.md", "serve.mjs", "Start.cmd", "OFFLINE.md"]) copy(file);
 const lib = "node_modules/pdfjs-dist/";
 for (const file of ["pdf.min.mjs", "pdf.worker.min.mjs"]) copy(lib + "build/" + file, "vendor/" + file);
