@@ -148,7 +148,7 @@ The lead integrated the project index, live room workflow, shared handoff and [i
 
 ## Phase 10 · Construction document intelligence
 
-Active on development/document-intelligence after v0.10.0. Work on copies of indexed PDF and optional OCR text only. Every finding includes one or more literal source lines using the shared Line contract. References keep a zero-based book index, one-based page and line, print or OCR origin, extracted sheet, revision, section and detail when available. Distinguish retrieved text, suggestions and human decisions. No remote inference or document transfer.
+Published v0.11.0 after all 16 criteria and 12 release gates passed. Work on copies of indexed PDF and optional OCR text only. Every finding includes one or more literal source lines using the shared Line contract. References keep a zero-based book index, one-based page and line, print or OCR origin, extracted sheet, revision, section and detail when available. Distinguish retrieved text, suggestions and human decisions. No remote inference or document transfer.
 
 | Owner | Exclusive paths | Interface and exit conditions |
 | --- | --- | --- |
