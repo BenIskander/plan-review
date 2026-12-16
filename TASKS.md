@@ -81,7 +81,7 @@ The issue model, spreadsheet panel and report writers delivered their modules. T
 
 ## Phase 6 · Document control
 
-Active on development/document-control. Keep v0.6.0 live during development. One writer per file. All row and link indexes are zero-based in the [contracts](src/control-types.ts). PDF coordinates use the raw PDF page space. No specialist publishes.
+Published v0.7.0 after all 17 criteria and 12 release gates passed. One writer per file. All row and link indexes are zero-based in the [contracts](src/control-types.ts). PDF coordinates use the raw PDF page space. No specialist publishes.
 
 | Owner | Scope | Dependency and acceptance |
 | --- | --- | --- |

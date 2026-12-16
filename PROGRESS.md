@@ -106,9 +106,9 @@ All [22 Phase 5 criteria](TESTING.md) have passing local evidence. Three impleme
 - The extracted candidate passed 73 browser checks in each of Chromium, Chrome and Edge. The [live app](https://beniskander.github.io/plan-review/) matched all 101 files after normalizing text line endings and passed 73 signed-out browser tests.
 - The anonymous [ZIP download](https://github.com/BenIskander/plan-review/releases/download/v0.6.0/plan-review-v0.6.0.zip) matched the published checksum `bb7d33bff4f48dee0353a611978f1d6e8c0f221b2ce74790da428e829cabeea2` and all 101 files. The downloaded build passed the same 73 tests. Both Windows launcher paths passed with a test browser receiving the generated loopback URL. Physical tablets and desktop Excel were not tested. Use CSV or XML when exact searchable non-Latin text is needed. Reports include all fields and comments of matching rows.
 
-## Phase 6 · v0.7.0 candidate
+## Phase 6 · v0.7.0 published
 
-The previous stable build is v0.6.0. This candidate implements all 17 [document control checks](TESTING.md) on the development/document-control branch. See the [defect register](BUGS.md) for corrections and [tasks](TASKS.md) for responsibilities.
+This release follows v0.6.0 and implements all 17 [document control checks](TESTING.md) on the development/document-control branch. See the [defect register](BUGS.md) for corrections and [tasks](TASKS.md) for responsibilities.
 
 ### Engineering and inspection
 
@@ -122,6 +122,12 @@ The previous stable build is v0.6.0. This candidate implements all 17 [document 
 
 All 17 acceptance rows passed locally. The clean Windows build passed installation with lifecycle scripts disabled, five Python reference checks, lint, strict type checks, fixture generation and 180 Chromium executions (90 scenarios at both paths). The 248-page fixture reached its first frame in 443 and 432 ms. The production dependency audit reported no known vulnerabilities. No new runtime packages were introduced. The output audit checked 119 tracked files and 110 build files including worker, license and sample hashes.
 
-### Resume · distribution
+### Published verification
 
-Verify the extracted ZIP on Chromium, Chrome and Edge, then follow gates 9–12. Do not start the next phase before verifying the deployment and anonymous download.
+- [v0.7.0](https://github.com/BenIskander/plan-review/releases/tag/v0.7.0) points to [2233728](https://github.com/BenIskander/plan-review/commit/223372817acfd8666af3592201becf183eeddef2). All 17 Phase 6 acceptance criteria and 12 release gates passed. The [Linux workflow](https://github.com/BenIskander/plan-review/actions/runs/49767983933) passed all five Python checks, install, lint, strict types, build and 180 Chromium runs. The 248-page fixture reached first frame in 848 and 853 ms.
+- The extracted candidate passed 90 scenarios in each of Chromium, Chrome and Edge. Pages deployment 8595927026 matched all 110 files after normalizing text line endings. The [live app](https://beniskander.github.io/plan-review/) passed 90 signed-out tests. A separate visual check of the hosted 13-sheet Alder Court issue followed the index link to A-101 and found 109 links with no unresolved references in that selection.
+- The anonymous [public download](https://github.com/BenIskander/plan-review/releases/download/v0.7.0/plan-review-v0.7.0.zip) matched SHA-256 `6618dd332d7c2fe5076e326f046b9a552746078e4b528b169cb202c623cfd84c` and all 110 extracted files. It passed 90 Chromium scenarios. Both Windows launcher paths passed with the loopback URL handed to a test browser. Physical tablets, printing and the default desktop browser handoff remain unverified.
+
+## Resume · Phase 7
+
+Begin v0.8.0 visual search on development/visual-search. Read the [records](AGENTS.md), recheck releases, CI, repository status and public demo, then document ownership. Start with a coordinate contract in upright PDF paper points. Create independent, original fixtures for doors, fixtures, receptacles, valves and equipment. Calibrate score thresholds against rotated, scaled and similar-looking alternatives. Results require review and rejection before conversion into count markups. Preserve the release gates and leave v0.7.0 available until the complete next phase is verified.
