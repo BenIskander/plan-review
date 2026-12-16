@@ -49,7 +49,7 @@ Published v0.4.0 after all 28 acceptance criteria and 12 release gates passed. T
 
 ## Phase 4 · Advanced measurements and takeoffs
 
-Active on development/measurements-takeoffs. Public v0.4.0 stays available. The lead owns [contracts](src/takeoff-types.ts) and integration. All collaborators share one checkout with exclusive file ownership. No publication by specialists.
+Published v0.5.0 after all 24 acceptance criteria and 12 release gates passed. The lead owns [contracts](src/takeoff-types.ts) and integration. All collaborators share one checkout with exclusive file ownership. No publication by specialists.
 
 | Owner | Scope | Dependencies and acceptance |
 | --- | --- | --- |

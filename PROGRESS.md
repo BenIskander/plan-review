@@ -75,7 +75,7 @@ All 28 acceptance rows have passing evidence. A clean install, lint, strict type
 - [The live viewer](https://beniskander.github.io/plan-review/) passed 49 signed-out tests. All 84 deployed files matched after text line ending normalization. The [public ZIP](https://github.com/BenIskander/plan-review/releases/download/v0.4.0/plan-review-v0.4.0.zip) and checksum were downloaded anonymously. SHA-256 `fbbeaa3b0b1d682bc61cb732365a8f76912677518c35fb0ba4ee328056b9577f`. All 84 extracted files matched and 49 tests passed again.
 - The earlier project format remains readable. Save through Projects for recovery. Dimensions remain paper values or manual text, without takeoff calibration. The PDF organizer requires a reopened flattened copy to include Plan Review marks. Physical prints and hardware tablet verification remain manual field checks.
 
-## Phase 4 · v0.5.0 candidate
+## Phase 4 · v0.5.0 published
 
 All [24 Phase 4 acceptance checks](TESTING.md) have passing local evidence. Eight specialists worked in three concurrent slots across implementation and independent verification. The lead integrated the editor, project versioning, quantity workflows and release.
 
@@ -85,6 +85,12 @@ All [24 Phase 4 acceptance checks](TESTING.md) have passing local evidence. Eigh
 - Nine screen sizes, five touch workflows and 12 integrated rotation and zoom combinations passed. Maximum known 10 ft line discrepancy was 0.0000068 ft. In one E-201 sample, 500 count placements took 11.606 s. Median pointer handler time rose from 3.9 ms for the first hundred to 23.5 ms for the last hundred. Dense labels and redraws warrant future work. Hardware tablets and physical print accuracy still need field checks.
 - Both earlier payloads opened and saved with takeoffs. The v0.4.0 build refused the newer format. Stale writers stopped without altering saved quantities. Four malformed records failed safely. Fresh local contexts found no unexpected transmissions or estimate content in the two exported markup PDFs. Closed controls released private form contents and references.
 
-### Resume
+### Published verification
 
-Verify the extracted ZIP, Windows launcher, protected deployment, signed-out demo and public release download. Keep v0.4.0 available until completion. Advance to v0.6.0 only after recording all release gates.
+- [v0.5.0](https://github.com/BenIskander/plan-review/releases/tag/v0.5.0) points to [41cba13](https://github.com/BenIskander/plan-review/commit/41cba131219520f6624d8b770445807525a8d70e). All 24 Phase 4 checks and 12 release gates passed. [Linux CI](https://github.com/BenIskander/plan-review/actions/runs/49753122020) passed the Python reference, install, lint, types, build and 122 Chromium executions. The 248-page first frames took 1,067 and 989 ms on that runner.
+- The extracted candidate passed 61 browser tests in each of Chromium, Chrome and Edge. All 92 [deployed files](https://beniskander.github.io/plan-review/) matched after normalizing text line endings. An initial signed-out test timed out waiting for the drawing at startup. Three new sessions loaded A-101 in 1,451–1,462 ms. A full two-worker rerun passed 61 of 61 without changes to the application, assertions or timeouts. The initial timeout’s cause is unconfirmed.
+- Anonymous HTTPS [download](https://github.com/BenIskander/plan-review/releases/download/v0.5.0/plan-review-v0.5.0.zip) and checksum matched SHA-256 `26123a7d29c48d149f38ded9a996630119d38380b027e324431eafdc350f1fec`. All 92 extracted files matched, and all 61 browser tests passed again. Both Windows launcher paths delivered working loopback URLs via an automated browser standing in for the desktop handoff. The estimates stay separate from exported drawing PDFs. Review material quantities, field dimensions, rates and precision warnings before ordering.
+
+## Resume · Phase 5
+
+Begin v0.6.0 on development/markup-issues with per-mark issue metadata, custom fields, status semantics, persistent IDs and page-space associations. Preserve v0.5.0 takeoffs and earlier payloads. Keep the live release available until every gate passes.
