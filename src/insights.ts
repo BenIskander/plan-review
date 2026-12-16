@@ -301,8 +301,7 @@ export function insights(books: Book[], navigate: (book: Book, index: number) =>
             );
           caveat.textContent = warnings.join(" ");
           reset();
-          if (document.activeElement === document.body || document.activeElement === dialog)
-            query.focus();
+          if (document.activeElement !== done) query.focus();
         } else {
           results = data.findings;
           say(
@@ -311,7 +310,9 @@ export function insights(books: Book[], navigate: (book: Book, index: number) =>
               : "Ranked excerpts from local text. Save an excerpt to draft an RFI.",
           );
           show();
-          if (document.activeElement === document.body || document.activeElement === dialog)
+          // A fast worker can reply before the browser blurs the inert search
+          // field. Only Done remains interactive while the request is pending.
+          if (document.activeElement !== done)
             (list.querySelector<HTMLButtonElement>(".diRow") ?? query).focus();
         }
       };

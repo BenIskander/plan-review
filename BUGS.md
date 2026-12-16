@@ -73,6 +73,7 @@ Critical and high defects block release. A correction remains open until an inde
 | PR-67 | Medium | A second assignment on the first sheet could be missed when a value on the next sheet agreed with the first assignment alone. | Retain a second distinct value as an alternative for later pages and check exact citations. An independent retest found one conflict and no equivalent-unit errors. Closed. |
 | PR-68 | Medium | Opening insights or choosing a queue item by keyboard could drop focus on the page body. | Restore the search input or selected row after replacing controls. Independent keyboard checks found the search field, selected item and next item in order. Closed. |
 | PR-69 | Medium | The browser could block a review download after the application cleared its unsaved state. | Keep the loss warning until the user confirms receipt or explicitly discards the edits. Two independent tests blocked the transfer and retained the draft through Done and Escape. A successful save and reopen kept the edited question. Closed. |
+| PR-70 | Medium | Installed Chrome could retain search focus on a fast answer. Edge then consumed Escape by clearing the search field instead of closing insights. | Focus the new result explicitly after enabling the tools, except when the user moved to Done. Stress 12 repeated answers and a final Escape. Independent Chrome and Edge retests passed 100 repeated searches, 24 OCR and Escape cycles and 32 keyboard workflows. Closed. |
 
 ## Scope limits
 

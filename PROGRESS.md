@@ -207,7 +207,9 @@ A local Chromium profile opened the 240-page fixture with the five coordination 
 
 ### Candidate verification
 
-All 16 criteria passed locally. The clean Windows run passed installation with lifecycle scripts disabled, five Python reference cases, lint, strict types, production build, fixture generation, both optional host checks and 324 automated executions (162 scenarios at each of two paths). First frame on the 248-page fixture took 416 and 439 ms. The production dependency audit reported no known vulnerabilities.
+The first package from 31c5985 passed 324 Windows executions but failed the Chrome and Edge keyboard preflight. It was withheld from deployment. A fast worker response sometimes arrived before the inert input lost focus. PR-70 corrects that race and adds a repeated search regression. Independent retests passed in both affected browsers.
+
+All 16 criteria passed locally. The clean Windows run passed installation with lifecycle scripts disabled, five Python reference cases, lint, strict types, production build, fixture generation, both optional host checks and 326 automated executions (163 scenarios at each of two paths). First frame on the 248-page fixture took 385 and 442 ms. The production dependency audit reported no known vulnerabilities.
 
 ### Resume · distribution
 

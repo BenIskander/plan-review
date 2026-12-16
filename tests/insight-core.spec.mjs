@@ -140,6 +140,20 @@ test("Intelligence · Open source leaves comparison modes and displays only the 
   }
 });
 
+test("Intelligence · immediate repeat answers keep Escape on the review dialog", async ({ page: p }) => {
+  await p.goto("./");
+  await p.waitForSelector("#stage[data-ready=true]");
+  await p.keyboard.press("n");
+  await expect(p.locator("#diQuery")).toBeFocused();
+  for (let i = 0; i < 12; i++) {
+    await p.fill("#diQuery", i % 2 ? "A-101" : "Commons");
+    await p.keyboard.press("Enter");
+    await expect(p.locator(".diRow").first()).toBeFocused();
+  }
+  await p.keyboard.press("Escape");
+  await expect(p.locator("#insightDialog")).toHaveCount(0);
+});
+
 test("Intelligence · local reviewer examples prioritize related unreviewed work without replacing evidence", async ({
   page: p,
   context,
