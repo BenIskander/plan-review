@@ -2,7 +2,7 @@
 
 **Compare construction drawings before distributing an addendum.** Open the original set and the incoming PDF, find a revised sheet, then follow a moved wall or door across both versions. Keep a record of every incoming page, including duplicates and scans that still need a person to identify them.
 
-[Open the live viewer](https://beniskander.github.io/plan-review/) · [Download the offline build](https://github.com/BenIskander/plan-review/releases/tag/v0.10.0) · [Windows instructions](OFFLINE.md)
+[Open the live viewer](https://beniskander.github.io/plan-review/) · [Download the offline build](https://github.com/BenIskander/plan-review/releases/tag/v0.11.0) · [Windows instructions](OFFLINE.md)
 
 ![A-101 Changes view showing the previous partition in red and the revised partition in blue between Commons 102 and Storage 103](docs/a101-comparison.png)
 
@@ -15,6 +15,27 @@ The viewer starts on **A-101**, incoming page 2 of 5, paired with original page 
 3. In **Changes**, red marks removed ink, blue marks added ink and gray shows shared linework. Check the issued dimensions and notes before interpreting the overlay.
 4. Review both copies of C-101. They remain on hold. E-201 appears new. The last page is an image, so the detected ID stays blank even though a person can read P-101.
 5. Select **Export CSV**. Without edits, the result matches the [reference review](samples/example-review.csv). Every incoming page gets a row.
+
+## Check drawings against specifications
+
+Choose **Open PDFs → Use coordination example → Open set**. This opens two original practice documents, [coordination drawings](samples/coordination.pdf) and [requirements](samples/requirements.pdf). Press **N** or choose **Find → Document insights**. The tool looks across all open PDFs, including the originals of paired files. It reads indexed text and any OCR you already ran.
+
+![Two conflicting access panel widths with source locations and a draft question](docs/document-insights.png)
+
+1. **Investigate AP-17.** Select the width discrepancy. The A-601 ceiling plan says 24 inches. The mechanical sheet M-401 says 30 inches. Select each excerpt to see its page. Zoom the preview or choose **Open source** to leave insights and inspect the drawing itself. AP-18 has matching values. Ask the design team which requirement applies before fabrication.
+2. **Look up a responsibility.** Search for “Who installs DO-3?” The contract excerpt in Section 08 71 00 splits owner supply from contractor installation. Search for “What is the lead time for EF-7?” to locate the stated 12 weeks after approval. Search ranks literal excerpts. Select **Save excerpt to queue** to turn a result into a review item.
+3. **Review the work.** **All findings** returns to the full queue. Filter by References to check resolved, missing and ambiguous drawing or specification links. Review Scope gaps, Constructability and Coordination to identify interfaces. Filter Submittals, Procurement, Long lead, Responsibilities and Owner furnished to prepare registers. Inspect Cost and Schedule for possible effects and Drawing notes for numbered or keyed text. No budget or critical path is inferred.
+4. **Record a decision.** Suggestions start as **Unreviewed**. Mark **Follow up**, **Source checked** or **Dismissed**. Only you make that decision. Source checked records your inspection of the text. It confers no approval. Use **Learn priorities** after at least two Follow up and two Dismissed examples. A small on-device model sorts unreviewed items by similarity to your examples. Select it again to return to the standard order. It never decides or edits an item.
+5. **Prepare an RFI.** Edit the proposed question and choose **Download RFI draft**. The text file includes the exact source locations and excerpts. Check the issue, contract language and recipients yourself. The app never sends the request.
+6. **Save the review separately.** Choose **Save review**, verify the JSON download and select **File received**. Reopen the same PDFs in the same order and roles with the same OCR, then choose **Open review**. A mismatched set is rejected. Saving a project alone does not retain the insights queue. Import only trusted review files. Anyone with a file can change its decisions.
+7. **Export a register.** **Export CSV** includes all results matching current filters or the current search, one row per citation. Group rows by review_id within this exact ordered set. IDs refer to category, document, page, text origin and line, with an additional qualifier for references. Documents with identical names have separate numbers. Keep all exports private. Citation lines count extracted PDF text or OCR lines, including blanks, and can differ from printed numbering.
+
+### Interpretation and limits
+
+- These tools run locally without a service, account, paid model or document upload. English text matching and explicit construction cues can miss paraphrases and produce false positives. A suggested issue is a question for a reviewer. There is no computer vision clash check or contractual interpretation. Check the current issued revision and verify OCR against the image. Use **Find → OCR current page** or **Control** for batch recognition, then reopen insights.
+- References use common sheet identifiers such as M-401, explicit detail labels and six-digit specification sections. Missing means the target could not be located in the indexed text. Repeated labels, including two revisions, can produce ambiguous links. Printed dimensions in linework, schedules split over columns and multi-page paragraphs can be missed.
+- Discrepancies compare simple tagged assignments on different pages, such as `AP-17 WIDTH = 24 in`. The checker accounts for common decimal length units, W/kW and hours/minutes. It does not resolve fractional feet and inches, tolerances, mixed airflow units or repeated tags at different locations. Confirm that both labels describe the same installation. Long-lead flags require explicit language. Ordinary order and delivery notes remain in Procurement.
+- A run examines up to 5,000 pages, 8 million text characters and 80,000 nonblank lines. Lines over 4,096 characters are skipped. Caps are 400 discrepancy findings, 800 references, 1,800 other cues, 100 hits per search and 500 saved excerpts. Split large sets when the app reports limits. Review files can be up to 80 MiB. Edited questions, excerpt references and decision keys can reveal project information. No drawing bytes are included.
 
 ## Organize projects and coordinate a drawing
 
@@ -185,7 +206,7 @@ Press **V** or choose **Find → Visual search**. To practice, download the fict
 
 ## Run offline on Windows
 
-Install Node.js 24 LTS or newer once. Download the release ZIP named **plan-review-v0.10.0.zip**, extract the whole folder and double-click **Start.cmd**. Keep the console open. The launcher starts a loopback server on port 48737 by default and opens the viewer. Close it with Ctrl+C. The downloaded build includes the application, PDF.js worker, supporting resources, drawings and notices. No package installation or account is required for the extracted build.
+Install Node.js 24 LTS or newer once. Download the release ZIP named **plan-review-v0.11.0.zip**, extract the whole folder and double-click **Start.cmd**. Keep the console open. The launcher starts a loopback server on port 48737 by default and opens the viewer. Close it with Ctrl+C. The downloaded build includes the application, PDF.js worker, supporting resources, drawings and notices. No package installation or account is required for the extracted build.
 
 ## What happens to your files
 

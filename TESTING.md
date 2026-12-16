@@ -274,6 +274,31 @@ Verify [canvas identity and boundaries](tests/viewer-cache.spec.mjs), [preferenc
 
 [Reducer cases](tests/team-model.spec.mjs) exercise untrusted inputs, roles and limits. Run [geometry](tests/team-board.spec.mjs), [multi-user](tests/team-session.spec.mjs), [project and issue handoffs](tests/team-field.spec.mjs) and [offline review](tests/team-offline.spec.mjs) at both paths. Use two browser profiles with the separate Node host. Both verification scripts accept an extracted application directory as their optional first argument. Inspect room requests using fictional data. Keep role codes out of URLs, logs and screenshots.
 
+## Phase 10 acceptance
+
+| ID | Capability | Required demonstration |
+| --- | --- | --- |
+| I01 | Natural-language search | Ask English questions across drawings and specifications. Rank relevant excerpts, preserve exact identifiers and reject an unrelated query. |
+| I02 | References | Link a drawing to a specification and to a sheet or detail. Show both source and target. Flag missing and ambiguous references. |
+| I03 | Draft RFI | Draft a specific question from a selected finding. Include source locations in the output. Edit the question and export without sending. |
+| I04 | Scope | Flag an exclusion, by-others note or unassigned interface for human review. Cite its qualifying language. |
+| I05 | Constructability | Surface explicit installation, access or clearance risks with a practical check and source. Do not certify compliance. |
+| I06 | Coordination | Identify a documented trade interface and direct a reviewer to the supporting sheet or clause. |
+| I07 | Discrepancies | Compare the same explicitly identified item or requirement across pages. Cite conflicting values together and avoid treating identical values as a discrepancy. |
+| I08 | Costs and schedule | Separate cost cues from dates, delays and sequencing. Preserve mentioned values and prompt review of possible effects without fabricating rates or deadlines. |
+| I09 | Submittals | Extract product data, samples and shop drawing requirements into an exportable register. |
+| I10 | Procurement | Identify procurement obligations and lead times, preserve units, distinguish explicit long-lead items from normal order notes. |
+| I11 | Responsibility | Identify stated trade obligations and separate owner-furnished from owner-installed work. Preserve split responsibilities. |
+| I12 | Drawing notes | Extract numbered or keyed notes with sheet references. Review a scan with earlier OCR and flag the origin. |
+| I13 | Evidence | Check every result and export against the corresponding source document, page, sheet, revision and literal line. Keep section or detail references when present. Distinguish suggestions from user decisions. |
+| I14 | Local intelligence | Analyze without connectivity or credentials. Verify an optional device-only relevance model with reviewer examples. Leave evidence unchanged. |
+| I15 | Recovery and export | Save and restore reviews, reject mismatched input, verify safe spreadsheet export and distinguish source evidence from draft questions. |
+| I16 | Resilience | Check unsupported input, no text, interrupted work, history-free close, keyboard, touch, dark mode and large documents. Measure review latency and retrieval against known answers. |
+
+Check the [drawing and specification oracle](tests/coordination-fixture.spec.mjs), [retrieval](tests/insight-search.spec.mjs), [extraction](tests/insight-rules.spec.mjs), [comparison and prioritization](tests/insight-core.spec.mjs) and [field workflows](tests/insight-field.spec.mjs). Use the fictional 24 vs 30 inch AP-17 conflict and the agreeing AP-18 control. Confirm ten references including two missing details and separately exercise duplicate issues. The twenty retrieval cases are a development regression set. They cannot predict recall on a different project.
+
+For latency measurements in Chromium at 1440 × 900 load large.pdf, coordination.pdf and requirements.pdf together. Measure from N to the first source canvas. Search “Which submittals are required under Section 08 71 00?” and measure through the first result preview. Repeat five times, check the returned section and report medians. Confirm the worker count returns to baseline on close.
+
 ## Field checks
 
 - **Superintendent, morning addendum.** Open Alder Court A-101. Confirm incoming page 2 against original page 5. Align at grid intersections A/1 and A/5 and verify D/1. Inspect the red and blue partition and door between Commons 102 and Storage 103 with Swipe and Changes. Compare another unchanged corner. Confirm that paper-point tolerance conveys no building scale or approval.

@@ -42,7 +42,15 @@ for (const pkg of [
   for (const name of readdirSync(src).filter((f) => /^licen[cs]e/i.test(f)))
     copy(src + "/" + name, "vendor/notices/" + pkg.replace("/", "-").replace("@", "") + "-" + name);
 }
-for (const file of ["original.pdf", "addendum.pdf", "register.csv", "symbols-a.pdf", "symbols-b.pdf"])
+for (const file of [
+  "original.pdf",
+  "addendum.pdf",
+  "register.csv",
+  "symbols-a.pdf",
+  "symbols-b.pdf",
+  "coordination.pdf",
+  "requirements.pdf",
+])
   copy("samples/" + file);
 for (const file of [
   "LICENSE",

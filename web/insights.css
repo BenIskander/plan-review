@@ -1,0 +1,296 @@
+#insightDialog {
+  width: 97vw;
+  max-width: 100vw;
+  height: 96dvh;
+  max-height: 100dvh;
+  padding: 0;
+  background: var(--ws-surface);
+  color: var(--ws-text);
+  --divider: 1px solid var(--ws-line);
+}
+#insightDialog[open] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto auto auto minmax(0, 1fr) auto;
+}
+#practiceFiles {
+  color: var(--ws-accent);
+  border-color: var(--ws-line);
+}
+.diHeader,
+.diTools,
+.diActions,
+.diView,
+.diState {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.diHeader,
+.diTools,
+.diState,
+.diWarning,
+.diFooter {
+  padding: 9px 14px;
+  border-bottom: var(--divider);
+}
+.diHeader > div {
+  flex: 1;
+  min-width: 190px;
+}
+.diHeader span,
+.diFooter,
+.diCaption {
+  color: var(--ws-muted);
+  font-size: 12px;
+}
+#insightDialog button:not(.primary) {
+  border-color: var(--ws-line);
+}
+#insightDialog button[aria-pressed="true"] {
+  color: var(--ws-accent);
+  background: var(--ws-selected);
+  border-color: var(--ws-accent);
+}
+#insightDialog :is(input, select, textarea) {
+  margin: 0;
+  padding: 6px 9px;
+  border-color: var(--ws-outline);
+}
+.diTools {
+  background: var(--ws-panel);
+}
+.diTools #diQuery {
+  flex: 1;
+  min-width: 220px;
+}
+.diTools select,
+.diView select {
+  min-width: 0;
+  width: auto;
+  max-width: 100%;
+}
+.diState {
+  color: var(--ws-muted);
+  font-size: 12px;
+  padding-block: 5px;
+}
+.diState span[role="status"] {
+  color: var(--ws-accent);
+  font-weight: 600;
+  margin-left: auto;
+}
+.diWarning {
+  padding-block: 5px;
+  color: var(--ws-caution, #7a4104);
+  background: var(--ws-panel);
+}
+.diWarning:empty {
+  border: 0;
+  padding: 0;
+}
+.diArea {
+  display: grid;
+  grid-template-columns: minmax(235px, 23%) minmax(318px, 32%) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  min-height: 0;
+}
+.diRail,
+.diPaper {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+}
+.diPaper {
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+.diRail,
+.diReview {
+  border-right: var(--divider);
+}
+.diRail > strong,
+.diView {
+  padding: 7px 12px;
+  min-height: 47px;
+  border-bottom: var(--divider);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.diView span {
+  flex: 1;
+  font-weight: 600;
+}
+.diReview,
+.diList,
+.diBoard {
+  overflow: auto;
+  min-height: 0;
+}
+.diReview {
+  padding: 14px 16px 22px;
+  overflow-wrap: anywhere;
+}
+.diReview h3 {
+  font-size: 17px;
+  margin: 6px 0;
+  line-height: 1.3;
+}
+.diReview h4 {
+  margin: 14px 0 6px;
+  font-size: 12px;
+  color: var(--ws-muted);
+}
+.diCue {
+  color: inherit;
+  margin: 6px 0;
+}
+.diList {
+  padding: 6px;
+}
+.diList p {
+  padding: 0 8px;
+}
+.diList .diRow,
+.diSources button {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
+  height: auto;
+  min-height: 36px;
+  padding: 9px 10px;
+  gap: 5px;
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  margin-bottom: 5px;
+}
+#insightDialog .diRow:not([aria-pressed="true"]) {
+  border-color: transparent;
+  border-bottom-color: var(--line);
+}
+.diBadge,
+.diRow div {
+  color: var(--ws-accent);
+  font-size: 12px;
+  font-weight: 600;
+}
+.diRow span {
+  color: var(--ws-muted);
+  font-size: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 400;
+}
+.diRow strong {
+  font-size: 13px;
+  line-height: 1.35;
+}
+.diSources {
+  margin-bottom: 10px;
+}
+.diSources button strong {
+  font-size: 12px;
+  color: var(--ws-accent);
+}
+.diSources button span {
+  color: var(--ws-text);
+  font-weight: 400;
+  white-space: pre-wrap;
+}
+.diSources button em {
+  font-size: 12px;
+  color: var(--ws-caution, #804500);
+}
+.diForm {
+  border-top: var(--divider);
+  margin-top: 16px;
+}
+.diForm p {
+  font-size: 12px;
+}
+.diForm label {
+  display: grid;
+  gap: 6px;
+}
+.diBoard {
+  background: #334154;
+  padding: 10px;
+  color: #fff;
+}
+.diBoard canvas {
+  object-fit: contain;
+  display: block;
+}
+.diCaption {
+  overflow-wrap: anywhere;
+  padding: 7px 10px;
+  max-height: 60px;
+  overflow: auto;
+}
+.diFooter {
+  border-top: var(--divider);
+  border-bottom: 0;
+  padding-block: 6px;
+}
+@media (max-width: 960px) {
+  .diArea {
+    grid-template-columns: minmax(200px, 34%) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 55%) minmax(0, 45%);
+  }
+  .diRail {
+    grid-row: 1/3;
+  }
+  .diPaper {
+    grid-column: 2;
+    grid-row: 2;
+    border-top: var(--divider);
+  }
+  .diReview {
+    border-right: 0;
+  }
+}
+@media (max-width: 680px), (max-height: 560px) {
+  #insightDialog[open] {
+    display: block;
+    width: 100vw;
+    height: 100dvh;
+    border-radius: 0;
+  }
+  .diHeader,
+  .diState,
+  .diTools {
+    padding: 7px;
+  }
+  .diHeader > div {
+    flex-basis: 100%;
+  }
+  .diHeader button,
+  .diTools button {
+    padding: 0 7px;
+  }
+  .diTools #diQuery {
+    min-width: 165px;
+  }
+  .diArea {
+    display: block;
+  }
+  .diList {
+    max-height: 32dvh;
+  }
+  .diReview {
+    border-block: var(--divider);
+  }
+  .diPaper {
+    height: max(420px, 80dvh);
+  }
+  .diRow span {
+    white-space: normal;
+  }
+  .diRail,
+  .diReview {
+    border-right: 0;
+  }
+}

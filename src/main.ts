@@ -15,6 +15,7 @@ import {
   type Tab,
 } from "./session.js";
 import { jobControls } from "./team-projects.js";
+import { insights } from "./insights.js";
 import { openRoom } from "./team.js";
 import { symbols } from "./symbols.js";
 import { control } from "./control.js";
@@ -105,7 +106,7 @@ btn("full").onclick = async () => {
 btn("help").onclick = () =>
   note(
     "Drawing controls",
-    "Drag to pan. Scroll or pinch to zoom. Double-click to enlarge or fit.\n\n← / →    Previous / next sheet\n+ / −    Zoom in / out\nF    Fit sheet\nW    Fit width\nT    Rotate clockwise\nA    Align a pair (two references plus one independent check)\nR    Zoom to revision or select area\nM    Mark up\nQ    Measure and estimate\nD    Document control\nV    Visual search\nJ    Review room\nI    Toggle index\nP    Sheet properties\nShift+W    Workspace settings\nShift+F10    Context menu\nCtrl/Cmd+S    Save project\nEsc    Close or fit\n\nAlign with widely spaced fixed landmarks. In either pane, click or press Enter at center, then use arrows to adjust by 0.1 pt (Shift for 1 pt).\n\nChanges compares pixels on aligned pages. Review each difference against the issued dimensions, notes and revision history.",
+    "Drag to pan. Scroll or pinch to zoom. Double-click to enlarge or fit.\n\n← / →    Previous / next sheet\n+ / −    Zoom in / out\nF    Fit sheet\nW    Fit width\nT    Rotate clockwise\nA    Align a pair (two references plus one independent check)\nR    Zoom to revision or select area\nM    Mark up\nQ    Measure and estimate\nD    Document control\nV    Visual search\nN    Document insights\nJ    Review room\nI    Toggle index\nP    Sheet properties\nShift+W    Workspace settings\nShift+F10    Context menu\nCtrl/Cmd+S    Save project\nEsc    Close or fit\n\nAlign with widely spaced fixed landmarks. In either pane, click or press Enter at center, then use arrows to adjust by 0.1 pt (Shift for 1 pt).\n\nChanges compares pixels on aligned pages. Review each difference against the issued dimensions, notes and revision history.",
   );
 for (const button of document.querySelectorAll<HTMLElement>("[data-close]")) {
   button.onclick = () => {
@@ -681,6 +682,17 @@ btn("symbols").onclick = () => {
     navigate,
   );
 };
+function analyzeDocuments() {
+  if (!data || loading) return;
+  dialog("finder").close();
+  insights(allBooks(), (book, index) => {
+    navigate(book, index);
+    // A source citation should never leave a blended comparison on screen.
+    if (!book.original && activeMode() !== "incoming")
+      document.querySelector<HTMLButtonElement>('button[data-mode="incoming"]')!.click();
+  });
+}
+btn("insights").onclick = analyzeDocuments;
 btn("find").onclick = () => {
   if (data) {
     const owner = data;
@@ -930,6 +942,35 @@ btn("open").onclick = () => {
   importer.showModal();
 };
 btn("example").onclick = () => void open(true);
+let practiceRequest = 0;
+importer.addEventListener("close", () => {
+  practiceRequest++;
+  btn("practiceFiles").disabled = false;
+});
+btn("practiceFiles").onclick = async () => {
+  const fields = ["newFile", "oldFile", "regFile"].map(field);
+  const chosen = () => fields.some((f) => f.files?.length);
+  const id = ++practiceRequest;
+  if (chosen()) {
+    el("importMessage").textContent = "Clear the file selection before using the coordination example.";
+    return;
+  }
+  btn("practiceFiles").disabled = true;
+  try {
+    const files = await Promise.all(["coordination.pdf", "requirements.pdf"].map(sample));
+    if (id !== practiceRequest || !importer.open || loading || chosen()) return;
+    const transfer = new DataTransfer();
+    for (const f of files) transfer.items.add(f);
+    field("newFile").files = transfer.files;
+    el("importMessage").textContent =
+      "Alder Court · drawings and specifications. Choose Open set, then press N for Document insights.";
+  } catch {
+    if (id === practiceRequest && importer.open)
+      el("importMessage").textContent = "Example files unavailable. Try again or select local PDFs.";
+  } finally {
+    if (id === practiceRequest && !loading) btn("practiceFiles").disabled = false;
+  }
+};
 el("importForm").onsubmit = (e) => {
   e.preventDefault();
   const file = (id: string) => field(id).files?.[0];
@@ -1131,6 +1172,7 @@ document.addEventListener("keydown", (e) => {
     d: () => btn("control").click(),
     v: () => btn("symbols").click(),
     j: startRoom,
+    n: analyzeDocuments,
     i: () => btn("drawer").click(),
     r: () => btn("focus").click(),
     "?": () => btn("help").click(),

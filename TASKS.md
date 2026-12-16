@@ -145,3 +145,19 @@ Published v0.10.0 after all 15 criteria and 12 release gates passed. All partici
 ### Phase 9 verification
 
 The lead integrated the project index, live room workflow, shared handoff and [interrupted delivery check](scripts/check-review.mjs). The model, board and transport engineers supplied independent modules and focused checks. A separate field tester covered [personal copies and PDF geometry](tests/team-field.spec.mjs). A concurrency tester exercised [multiple participants](tests/team-session.spec.mjs). An independent privacy and code reviewer reproduced interrupted delivery and creation faults and checked both modes. A UX and performance inspector used two windows on a 240-page set, narrow touch emulation and keyboard navigation. The lead owns the [offline regression](tests/team-offline.spec.mjs), integration and all distribution checks.
+
+## Phase 10 · Construction document intelligence
+
+Active on development/document-intelligence after v0.10.0. Work on copies of indexed PDF and optional OCR text only. Every finding includes one or more literal source lines using the shared Line contract. References keep a zero-based book index, one-based page and line, print or OCR origin, extracted sheet, revision, section and detail when available. Distinguish retrieved text, suggestions and human decisions. No remote inference or document transfer.
+
+| Owner | Exclusive paths | Interface and exit conditions |
+| --- | --- | --- |
+| Lead | src/insight-types.ts, src/insight-worker.ts, src/insight-source.ts, src/insight-review.ts, src/insight-output.ts, src/insight-rank.ts, src/insight-compare.ts, tests/insight-core.spec.mjs, src/insights.ts, src/main.ts, web/index.html, web/insights.css, scripts/build.mjs and integration | Coordinate inputs, worker lifecycle, preview, filters, review decisions, editable RFI, handoff, local exports and verification. |
+| Construction extraction engineer | src/insight-rules.ts and tests/insight-rules.spec.mjs | extract(lines:Line[], limit:number):Suggestion[]. Recognize submittals, procurement, lead times, responsibility, owner items, possible cost and schedule effects, coordination, constructability, scope and notes from actual evidence. |
+| Document intelligence engineer | src/insight-search.ts and tests/insight-search.spec.mjs | search(lines:Line[], query:string, limit:number):Suggestion[] and references(lines:Line[], limit:number):Suggestion[]. Local ranked natural-language queries and drawing, detail and section links. |
+| Construction fixture specialist | tests/coordination_drawings.py and tests/coordination-fixture.spec.mjs | Deterministic original Alder Court drawings and short specification PDF plus independent expected results. Coordinate example syntax with engineers. Lead handles generation and distribution. |
+| Second wave | Separate review and QA tests | Independent discrepancy comparisons, verification of review-trained local prioritization, source audit and engineering workflow checks. Verify all corrections before release. |
+
+### Phase 10 verification
+
+The lead integrated the worker, literal references, tagged comparison, on-device learning, review decisions, exports, user interface and [core checks](tests/insight-core.spec.mjs). Different specialists implemented construction rules, document search and a separate five-page acceptance fixture. Independent inspections covered [field and export workflows](tests/insight-field.spec.mjs), [resilience and usability](tests/insight-resilience.spec.mjs), privacy, code quality, source accuracy, interrupted transfers, local ranking and latency. The lead coordinates all publication work.

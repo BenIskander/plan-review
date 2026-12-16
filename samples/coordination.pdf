@@ -1,0 +1,431 @@
+%PDF-1.3
+%‚„œ”
+1 0 obj
+<<
+/Producer (pypdf)
+>>
+endobj
+2 0 obj
+<<
+/Type /Pages
+/Count 3
+/Kids [ 4 0 R 6 0 R 8 0 R ]
+>>
+endobj
+3 0 obj
+<<
+/Type /Catalog
+/Pages 2 0 R
+>>
+endobj
+4 0 obj
+<<
+/Type /Page
+/Resources <<
+/Font <<
+/R <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica
+>>
+/B <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica-Bold
+>>
+>>
+>>
+/MediaBox [ 0.0 0.0 1224 792 ]
+/Parent 2 0 R
+/Contents 5 0 R
+>>
+endobj
+5 0 obj
+<<
+/Length 5844
+>>
+stream
+1 0 0 -1 0 792 cm 0.10 0.17 0.22 RG
+1.2 w 24 24 1176 744 re S 960 24 m 960 768 l S
+0.65 w 24 79 m 960 79 l 24 505 m 960 505 l S
+960 143 m 1200 143 l 960 343 m 1200 343 l 960 470 m 1200 470 l S
+960 600 m 1200 600 l 960 658 m 1200 658 l S
+0.04 0.32 0.39 rg 24 24 9 55 re f
+q 0.10 0.17 0.22 rg BT /B 16 Tf 1 0 0 -1 50 57 Tm (SHEET TITLE REFLECTED CEILING PLAN) Tj ET Q
+q 0.10 0.17 0.22 rg BT /B 25 Tf 1 0 0 -1 980 69 Tm (ALDER COURT) Tj ET Q
+q 0.10 0.17 0.22 rg BT /R 14 Tf 1 0 0 -1 981 90 Tm (LEARNING CENTER) Tj ET Q
+q 0.10 0.17 0.22 rg BT /B 10 Tf 1 0 0 -1 769 56 Tm (SCIENCE WING   /   LEVEL 01) Tj ET Q
+q 0.04 0.32 0.39 rg BT /B 10 Tf 1 0 0 -1 981 121 Tm (CAMPUS IMPROVEMENTS) Tj ET Q
+q 0.10 0.17 0.22 rg BT /B 10 Tf 1 0 0 -1 980 169 Tm (KEY PLAN) Tj ET Q
+0.93 g 980 185 200 103 re f
+0.4 G 1 w 999 201 54 38 re 1053 223 92 16 re 1087 239 58 32 re S
+0.04 0.32 0.39 rg 999 201 54 38 re f 0.10 0.17 0.22 RG
+q 0.10 0.17 0.22 rg BT /R 10 Tf 1 0 0 -1 980 313 Tm (SCIENCE WING   /   SERVICE BAY) Tj ET Q
+q 0.10 0.17 0.22 rg BT /B 10 Tf 1 0 0 -1 980 369 Tm (DRAWING ISSUE) Tj ET Q
+q 0.10 0.17 0.22 rg BT /R 13 Tf 1 0 0 -1 980 395 Tm (Coordination review) Tj ET Q
+q 0.10 0.17 0.22 rg BT /R 11 Tf 1 0 0 -1 980 417 Tm (16 DEC 2026) Tj ET Q
+q 0.10 0.17 0.22 rg BT /B 11 Tf 1 0 0 -1 980 448 Tm (REVISION 2) Tj ET Q
+q 0.10 0.17 0.22 rg BT /B 10 Tf 1 0 0 -1 980 496 Tm (DISCIPLINE) Tj ET Q
+q 0.04 0.32 0.39 rg BT /B 13 Tf 1 0 0 -1 980 520 Tm (Architectural) Tj ET Q
+q 0.10 0.17 0.22 rg BT /R 11 Tf 1 0 0 -1 980 551 Tm (Scale   /   Diagrammatic) Tj ET Q
+q 0.10 0.17 0.22 rg BT /R 11 Tf 1 0 0 -1 980 574 Tm (Plot size   /   17 x 11 in) Tj ET Q
+q 0.10 0.17 0.22 rg BT /B 10 Tf 1 0 0 -1 980 624 Tm (FICTIONAL PROJECT) Tj ET Q
+q 0.10 0.17 0.22 rg BT /B 11 Tf 1 0 0 -1 980 643 Tm (NOT FOR CONSTRUCTION) Tj ET Q
+q 0.10 0.17 0.22 rg BT /R 10 Tf 1 0 0 -1 980 685 Tm (SHEET ID A-601) Tj ET Q
+q 0.10 0.17 0.22 rg BT /B 40 Tf 1 0 0 -1 980 741 Tm (A-601) Tj ET Q
+q 0.10 0.17 0.22 rg BT /R 10 Tf 1 0 0 -1 1155 705 Tm (1 / 3) Tj ET Q
+q 0.95 g 100 374 780 85 re f 0.68 G 0.45 w
+100 128 780 331 re S 100 134 780 233 re S
+130 134 m 130 367 l S
+160 134 m 160 367 l S
+190 134 m 190 367 l S
+220 134 m 220 367 l S
+250 134 m 250 367 l S
+280 134 m 280 367 l S
+310 134 m 310 367 l S
+340 134 m 340 367 l S
+370 134 m 370 367 l S
+400 134 m 400 367 l S
+430 134 m 430 367 l S
+460 134 m 460 367 l S
+490 134 m 490 367 l S
+520 134 m 520 367 l S
+550 134 m 550 367 l S
+580 134 m 580 367 l S
+610 134 m 610 367 l S
+640 134 m 640 367 l S
+670 134 m 670 367 l S
+700 134 m 700 367 l S
+730 134 m 730 367 l S
+760 134 m 760 367 l S
+790 134 m 790 367 l S
+820 134 m 820 367 l S
+850 134 m 850 367 l S
+100 157 m 880 157 l S
+100 187 m 880 187 l S
+100 217 m 880 217 l S
+100 247 m 880 247 l S
+100 277 m 880 277 l S
+100 307 m 880 307 l S
+100 337 m 880 337 l S
+[9 4 2 4] 0 d 100 116 m 100 483 l S [] 0 d
+90 96 20 20 re S
+q 0.10 0.17 0.22 rg BT /B 11 Tf 1 0 0 -1 96 110 Tm (A) Tj ET Q
+[9 4 2 4] 0 d 360 116 m 360 483 l S [] 0 d
+350 96 20 20 re S
+q 0.10 0.17 0.22 rg BT /B 11 Tf 1 0 0 -1 356 110 Tm (B) Tj ET Q
+[9 4 2 4] 0 d 620 116 m 620 483 l S [] 0 d
+610 96 20 20 re S
+q 0.10 0.17 0.22 rg BT /B 11 Tf 1 0 0 -1 616 110 Tm (C) Tj ET Q
+[9 4 2 4] 0 d 880 116 m 880 483 l S [] 0 d
+870 96 20 20 re S
+q 0.10 0.17 0.22 rg BT /B 11 Tf 1 0 0 -1 876 110 Tm (D) Tj ET Q
+0.22 G 3 w 100 458 m 100 130 l 880 130 l 880 458 l 100 458 l S
+0.3 G 7 w 360 130 m 360 371 l 620 130 m 620 371 l S
+100 370 m 215 370 l 267 370 m 407 370 l 459 370 m 790 370 l 842 370 m 880 370 l S
+1 w
+215 370 m 215 318 l 244 318 267 341 267 370 c S
+407 370 m 407 318 l 436 318 459 341 459 370 c S
+790 370 m 790 318 l 819 318 842 341 842 370 c S
+0.25 G [5 3] 0 d 391 169 76 73 re 536 169 76 73 re S [] 0 d
+1 g 407 187 30 30 re 552 187 30 30 re B
+407 187 m 437 217 l 407 217 m 437 187 l 552 187 m 582 217 l 552 217 m 582 187 l S
+q 0.9 g 134 157 192 30 re 134 187 30 106 re 670 157 171 30 re B Q
+Q
+q 0.10 0.17 0.22 rg BT /B 12 Tf 1 0 0 -1 194 269 Tm (WET LAB   101) Tj ET Q
+q 0.10 0.17 0.22 rg BT /B 12 Tf 1 0 0 -1 431 282 Tm (SERVICE   102) Tj ET Q
+q 0.10 0.17 0.22 rg BT /B 12 Tf 1 0 0 -1 680 268 Tm (PREP LAB   103) Tj ET Q
+q 0.10 0.17 0.22 rg BT /B 11 Tf 1 0 0 -1 440 430 Tm (CIRCULATION   100) Tj ET Q
+q 0.10 0.17 0.22 rg BT /B 10 Tf 1 0 0 -1 409 181 Tm (AP-17) Tj ET Q
+q 0.10 0.17 0.22 rg BT /B 10 Tf 1 0 0 -1 554 181 Tm (AP-18) Tj ET Q
+q 0.04 0.32 0.39 rg BT /B 10 Tf 1 0 0 -1 407 235 Tm (EF-7) Tj ET Q
+q 1.2 w 0.04 0.32 0.39 RG 331 220 18 18 re S 340 229 m 307 207 l 271 207 l S
+770 388 m 818 388 l 818 374 l S Q
+q 0.04 0.32 0.39 rg BT /B 10 Tf 1 0 0 -1 271 202 Tm (B-14) Tj ET Q
+q 0.04 0.32 0.39 rg BT /B 11 Tf 1 0 0 -1 740 392 Tm (DO-3) Tj ET Q
+0.55 w 527 505 m 527 768 l 50 560 m 507 560 l 549 560 m 935 560 l S
+q 0.04 0.32 0.39 rg BT /B 12 Tf 1 0 0 -1 50 545 Tm (CEILING NOTES) Tj ET Q
+q 0.04 0.32 0.39 rg BT /B 12 Tf 1 0 0 -1 549 545 Tm (RELATED DOCUMENTS) Tj ET Q
+q 0.10 0.17 0.22 rg BT /R 11 Tf 1 0 0 -1 50 590 Tm (NOTE 1. Coordinate access panels with mechanical contractor before ceiling closure.) Tj ET Q
+q 0.10 0.17 0.22 rg BT /R 11 Tf 1 0 0 -1 50 623 Tm (NOTE 2. Maintain 36 in clear access in front of EF-7 for motor replacement.) Tj ET Q
+q 0.10 0.17 0.22 rg BT /R 11 Tf 1 0 0 -1 50 656 Tm (NOTE 3. Patching at B-14 is by others. Installer not assigned.) Tj ET Q
+q 0.10 0.17 0.22 rg BT /B 11 Tf 1 0 0 -1 50 689 Tm (AP-17 WIDTH = 24 in) Tj ET Q
+q 0.10 0.17 0.22 rg BT /B 11 Tf 1 0 0 -1 50 722 Tm (AP-18 WIDTH = 24 in) Tj ET Q
+q 0.10 0.17 0.22 rg BT /R 11 Tf 1 0 0 -1 549 590 Tm (See Section 08 71 00 for door operator DO-3.) Tj ET Q
+q 0.10 0.17 0.22 rg BT /R 11 Tf 1 0 0 -1 549 623 Tm (See Detail 3/M-401 for EF-7 mounting.) Tj ET Q
+q 0.10 0.17 0.22 rg BT /R 11 Tf 1 0 0 -1 549 656 Tm (See Sheet E-401 for disconnect location.) Tj ET Q
+q 0.10 0.17 0.22 rg BT /R 11 Tf 1 0 0 -1 549 689 Tm (See Detail 2/S-701 for roof framing.) Tj ET Q
+endstream
+endobj
+6 0 obj
+<<
+/Type /Page
+/Resources <<
+/Font <<
+/R <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica
+>>
+/B <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica-Bold
+>>
+>>
+>>
+/MediaBox [ 0.0 0.0 1224 792 ]
+/Parent 2 0 R
+/Contents 7 0 R
+>>
+endobj
+7 0 obj
+<<
+/Length 5292
+>>
+stream
+1 0 0 -1 0 792 cm 0.10 0.17 0.22 RG
+1.2 w 24 24 1176 744 re S 960 24 m 960 768 l S
+0.65 w 24 79 m 960 79 l 24 505 m 960 505 l S
+960 143 m 1200 143 l 960 343 m 1200 343 l 960 470 m 1200 470 l S
+960 600 m 1200 600 l 960 658 m 1200 658 l S
+0.04 0.32 0.39 rg 24 24 9 55 re f
+q 0.10 0.17 0.22 rg BT /B 16 Tf 1 0 0 -1 50 57 Tm (SHEET TITLE EQUIPMENT ACCESS SECTION) Tj ET Q
+q 0.10 0.17 0.22 rg BT /B 25 Tf 1 0 0 -1 980 69 Tm (ALDER COURT) Tj ET Q
+q 0.10 0.17 0.22 rg BT /R 14 Tf 1 0 0 -1 981 90 Tm (LEARNING CENTER) Tj ET Q
+q 0.10 0.17 0.22 rg BT /B 10 Tf 1 0 0 -1 769 56 Tm (SCIENCE WING   /   LEVEL 01) Tj ET Q
+q 0.04 0.32 0.39 rg BT /B 10 Tf 1 0 0 -1 981 121 Tm (CAMPUS IMPROVEMENTS) Tj ET Q
+q 0.10 0.17 0.22 rg BT /B 10 Tf 1 0 0 -1 980 169 Tm (KEY PLAN) Tj ET Q
+0.93 g 980 185 200 103 re f
+0.4 G 1 w 999 201 54 38 re 1053 223 92 16 re 1087 239 58 32 re S
+0.04 0.32 0.39 rg 999 201 54 38 re f 0.10 0.17 0.22 RG
+q 0.10 0.17 0.22 rg BT /R 10 Tf 1 0 0 -1 980 313 Tm (SCIENCE WING   /   SERVICE BAY) Tj ET Q
+q 0.10 0.17 0.22 rg BT /B 10 Tf 1 0 0 -1 980 369 Tm (DRAWING ISSUE) Tj ET Q
+q 0.10 0.17 0.22 rg BT /R 13 Tf 1 0 0 -1 980 395 Tm (Coordination review) Tj ET Q
+q 0.10 0.17 0.22 rg BT /R 11 Tf 1 0 0 -1 980 417 Tm (16 DEC 2026) Tj ET Q
+q 0.10 0.17 0.22 rg BT /B 11 Tf 1 0 0 -1 980 448 Tm (REVISION 1) Tj ET Q
+q 0.10 0.17 0.22 rg BT /B 10 Tf 1 0 0 -1 980 496 Tm (DISCIPLINE) Tj ET Q
+q 0.04 0.32 0.39 rg BT /B 13 Tf 1 0 0 -1 980 520 Tm (Mechanical) Tj ET Q
+q 0.10 0.17 0.22 rg BT /R 11 Tf 1 0 0 -1 980 551 Tm (Scale   /   Diagrammatic) Tj ET Q
+q 0.10 0.17 0.22 rg BT /R 11 Tf 1 0 0 -1 980 574 Tm (Plot size   /   17 x 11 in) Tj ET Q
+q 0.10 0.17 0.22 rg BT /B 10 Tf 1 0 0 -1 980 624 Tm (FICTIONAL PROJECT) Tj ET Q
+q 0.10 0.17 0.22 rg BT /B 11 Tf 1 0 0 -1 980 643 Tm (NOT FOR CONSTRUCTION) Tj ET Q
+q 0.10 0.17 0.22 rg BT /R 10 Tf 1 0 0 -1 980 685 Tm (SHEET ID M-401) Tj ET Q
+q 0.10 0.17 0.22 rg BT /B 40 Tf 1 0 0 -1 980 741 Tm (M-401) Tj ET Q
+q 0.10 0.17 0.22 rg BT /R 10 Tf 1 0 0 -1 1155 705 Tm (2 / 3) Tj ET Q
+q 0.04 0.32 0.39 rg BT /B 13 Tf 1 0 0 -1 59 116 Tm (DETAIL 3 - EXHAUST FAN MOUNTING) Tj ET Q
+q 0.89 g 105 150 740 20 re f 0.32 G 1 w 105 150 740 20 re S
+105 170 m 125 150 l S
+119 170 m 139 150 l S
+133 170 m 153 150 l S
+147 170 m 167 150 l S
+161 170 m 181 150 l S
+175 170 m 195 150 l S
+189 170 m 209 150 l S
+203 170 m 223 150 l S
+217 170 m 237 150 l S
+231 170 m 251 150 l S
+245 170 m 265 150 l S
+259 170 m 279 150 l S
+273 170 m 293 150 l S
+287 170 m 307 150 l S
+301 170 m 321 150 l S
+315 170 m 335 150 l S
+329 170 m 349 150 l S
+343 170 m 363 150 l S
+357 170 m 377 150 l S
+371 170 m 391 150 l S
+385 170 m 405 150 l S
+399 170 m 419 150 l S
+413 170 m 433 150 l S
+427 170 m 447 150 l S
+441 170 m 461 150 l S
+455 170 m 475 150 l S
+469 170 m 489 150 l S
+483 170 m 503 150 l S
+497 170 m 517 150 l S
+511 170 m 531 150 l S
+525 170 m 545 150 l S
+539 170 m 559 150 l S
+553 170 m 573 150 l S
+567 170 m 587 150 l S
+581 170 m 601 150 l S
+595 170 m 615 150 l S
+609 170 m 629 150 l S
+623 170 m 643 150 l S
+637 170 m 657 150 l S
+651 170 m 671 150 l S
+665 170 m 685 150 l S
+679 170 m 699 150 l S
+693 170 m 713 150 l S
+707 170 m 727 150 l S
+721 170 m 741 150 l S
+735 170 m 755 150 l S
+749 170 m 769 150 l S
+763 170 m 783 150 l S
+777 170 m 797 150 l S
+791 170 m 811 150 l S
+805 170 m 825 150 l S
+819 170 m 839 150 l S
+0.9 G 0.6 w [11 4 2 4] 0 d 390 135 m 390 489 l S [] 0 d
+0.20 G 1.5 w 315 170 m 315 266 l 465 170 m 465 266 l S
+299 170 m 331 170 l 449 170 m 481 170 l S
+1.6 w 315 210 m 307 215 l 323 220 l 307 225 l 323 230 l 315 235 l S
+465 210 m 457 215 l 473 220 l 457 225 l 473 230 l 465 235 l S
+0.97 g 299 266 182 85 re B 305 272 170 73 re S
+1 w 109 283 190 51 re S 481 283 344 51 re S
+287 283 m 287 334 l 493 283 m 493 334 l S
+q 1 g 387 283 m 421 283 421 334 387 334 c 353 334 353 283 387 283 c B Q
+0.8 w 369 291 m 405 326 l 369 326 m 405 291 l S
+119 309 m 231 309 l 219 302 m 231 309 l 219 316 l S
+522 309 m 635 309 l 623 302 m 635 309 l 623 316 l S
+0.28 G 4 w 105 420 m 297 420 l 483 420 m 601 420 l 749 420 m 845 420 l S
+0.04 0.32 0.39 RG 1.4 w 297 414 186 12 re 601 414 148 12 re S
+[5 3] 0 d 297 414 m 297 351 l 483 414 m 483 351 l S [] 0 d
+0.65 w 240 213 m 276 213 l 315 224 l 625 239 m 548 239 l 456 266 l S
+Q
+q 0.10 0.17 0.22 rg BT /B 10 Tf 1 0 0 -1 135 217 Tm (SPRING ISOLATOR) Tj ET Q
+q 0.10 0.17 0.22 rg BT /B 10 Tf 1 0 0 -1 631 242 Tm (EXHAUST FAN  /  EF-7) Tj ET Q
+q 0.04 0.32 0.39 rg BT /B 11 Tf 1 0 0 -1 331 390 Tm (REMOVAL ZONE) Tj ET Q
+q 0.10 0.17 0.22 rg BT /B 12 Tf 1 0 0 -1 374 452 Tm (AP-17) Tj ET Q
+q 0.10 0.17 0.22 rg BT /B 12 Tf 1 0 0 -1 657 452 Tm (AP-18) Tj ET Q
+0.55 w 527 505 m 527 768 l 50 560 m 507 560 l 549 560 m 935 560 l S
+q 0.04 0.32 0.39 rg BT /B 12 Tf 1 0 0 -1 50 545 Tm (MECHANICAL NOTES) Tj ET Q
+q 0.04 0.32 0.39 rg BT /B 12 Tf 1 0 0 -1 549 545 Tm (RELATED DOCUMENTS) Tj ET Q
+q 0.10 0.17 0.22 rg BT /R 11 Tf 1 0 0 -1 50 590 Tm (NOTE 4. Verify field clearance for filter removal before installing EF-7.) Tj ET Q
+q 0.10 0.17 0.22 rg BT /B 11 Tf 1 0 0 -1 50 623 Tm (AP-17 WIDTH = 30 in) Tj ET Q
+q 0.10 0.17 0.22 rg BT /B 11 Tf 1 0 0 -1 50 656 Tm (AP-18 WIDTH = 24 in) Tj ET Q
+q 0.10 0.17 0.22 rg BT /R 11 Tf 1 0 0 -1 549 590 Tm (See Section 23 34 23 for EF-7.) Tj ET Q
+q 0.10 0.17 0.22 rg BT /R 11 Tf 1 0 0 -1 549 623 Tm (See Sheet A-601 for ceiling layout.) Tj ET Q
+endstream
+endobj
+8 0 obj
+<<
+/Type /Page
+/Resources <<
+/Font <<
+/R <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica
+>>
+/B <<
+/Type /Font
+/Subtype /Type1
+/BaseFont /Helvetica-Bold
+>>
+>>
+>>
+/MediaBox [ 0.0 0.0 1224 792 ]
+/Parent 2 0 R
+/Contents 9 0 R
+>>
+endobj
+9 0 obj
+<<
+/Length 5033
+>>
+stream
+1 0 0 -1 0 792 cm 0.10 0.17 0.22 RG
+1.2 w 24 24 1176 744 re S 960 24 m 960 768 l S
+0.65 w 24 79 m 960 79 l 24 505 m 960 505 l S
+960 143 m 1200 143 l 960 343 m 1200 343 l 960 470 m 1200 470 l S
+960 600 m 1200 600 l 960 658 m 1200 658 l S
+0.04 0.32 0.39 rg 24 24 9 55 re f
+q 0.10 0.17 0.22 rg BT /B 16 Tf 1 0 0 -1 50 57 Tm (SHEET TITLE POWER PLAN) Tj ET Q
+q 0.10 0.17 0.22 rg BT /B 25 Tf 1 0 0 -1 980 69 Tm (ALDER COURT) Tj ET Q
+q 0.10 0.17 0.22 rg BT /R 14 Tf 1 0 0 -1 981 90 Tm (LEARNING CENTER) Tj ET Q
+q 0.10 0.17 0.22 rg BT /B 10 Tf 1 0 0 -1 769 56 Tm (SCIENCE WING   /   LEVEL 01) Tj ET Q
+q 0.04 0.32 0.39 rg BT /B 10 Tf 1 0 0 -1 981 121 Tm (CAMPUS IMPROVEMENTS) Tj ET Q
+q 0.10 0.17 0.22 rg BT /B 10 Tf 1 0 0 -1 980 169 Tm (KEY PLAN) Tj ET Q
+0.93 g 980 185 200 103 re f
+0.4 G 1 w 999 201 54 38 re 1053 223 92 16 re 1087 239 58 32 re S
+0.04 0.32 0.39 rg 999 201 54 38 re f 0.10 0.17 0.22 RG
+q 0.10 0.17 0.22 rg BT /R 10 Tf 1 0 0 -1 980 313 Tm (SCIENCE WING   /   SERVICE BAY) Tj ET Q
+q 0.10 0.17 0.22 rg BT /B 10 Tf 1 0 0 -1 980 369 Tm (DRAWING ISSUE) Tj ET Q
+q 0.10 0.17 0.22 rg BT /R 13 Tf 1 0 0 -1 980 395 Tm (Coordination review) Tj ET Q
+q 0.10 0.17 0.22 rg BT /R 11 Tf 1 0 0 -1 980 417 Tm (16 DEC 2026) Tj ET Q
+q 0.10 0.17 0.22 rg BT /B 11 Tf 1 0 0 -1 980 448 Tm (REVISION 1) Tj ET Q
+q 0.10 0.17 0.22 rg BT /B 10 Tf 1 0 0 -1 980 496 Tm (DISCIPLINE) Tj ET Q
+q 0.04 0.32 0.39 rg BT /B 13 Tf 1 0 0 -1 980 520 Tm (Electrical) Tj ET Q
+q 0.10 0.17 0.22 rg BT /R 11 Tf 1 0 0 -1 980 551 Tm (Scale   /   Diagrammatic) Tj ET Q
+q 0.10 0.17 0.22 rg BT /R 11 Tf 1 0 0 -1 980 574 Tm (Plot size   /   17 x 11 in) Tj ET Q
+q 0.10 0.17 0.22 rg BT /B 10 Tf 1 0 0 -1 980 624 Tm (FICTIONAL PROJECT) Tj ET Q
+q 0.10 0.17 0.22 rg BT /B 11 Tf 1 0 0 -1 980 643 Tm (NOT FOR CONSTRUCTION) Tj ET Q
+q 0.10 0.17 0.22 rg BT /R 10 Tf 1 0 0 -1 980 685 Tm (SHEET ID E-401) Tj ET Q
+q 0.10 0.17 0.22 rg BT /B 40 Tf 1 0 0 -1 980 741 Tm (E-401) Tj ET Q
+q 0.10 0.17 0.22 rg BT /R 10 Tf 1 0 0 -1 1155 705 Tm (3 / 3) Tj ET Q
+q 0.95 g 100 374 780 85 re f 0.68 G 0.45 w
+100 128 780 331 re S 100 134 780 233 re S
+[9 4 2 4] 0 d 100 116 m 100 483 l S [] 0 d
+90 96 20 20 re S
+q 0.10 0.17 0.22 rg BT /B 11 Tf 1 0 0 -1 96 110 Tm (A) Tj ET Q
+[9 4 2 4] 0 d 360 116 m 360 483 l S [] 0 d
+350 96 20 20 re S
+q 0.10 0.17 0.22 rg BT /B 11 Tf 1 0 0 -1 356 110 Tm (B) Tj ET Q
+[9 4 2 4] 0 d 620 116 m 620 483 l S [] 0 d
+610 96 20 20 re S
+q 0.10 0.17 0.22 rg BT /B 11 Tf 1 0 0 -1 616 110 Tm (C) Tj ET Q
+[9 4 2 4] 0 d 880 116 m 880 483 l S [] 0 d
+870 96 20 20 re S
+q 0.10 0.17 0.22 rg BT /B 11 Tf 1 0 0 -1 876 110 Tm (D) Tj ET Q
+0.22 G 3 w 100 458 m 100 130 l 880 130 l 880 458 l 100 458 l S
+0.3 G 7 w 360 130 m 360 371 l 620 130 m 620 371 l S
+100 370 m 215 370 l 267 370 m 407 370 l 459 370 m 790 370 l 842 370 m 880 370 l S
+1 w
+215 370 m 215 318 l 244 318 267 341 267 370 c S
+407 370 m 407 318 l 436 318 459 341 459 370 c S
+790 370 m 790 318 l 819 318 842 341 842 370 c S
+0.25 G [5 3] 0 d 391 169 76 73 re 536 169 76 73 re S [] 0 d
+1 g 407 187 30 30 re 552 187 30 30 re B
+407 187 m 437 217 l 407 217 m 437 187 l 552 187 m 582 217 l 552 217 m 582 187 l S
+q 0.9 g 134 157 192 30 re 134 187 30 106 re 670 157 171 30 re B Q
+Q
+q 0.10 0.17 0.22 rg BT /B 12 Tf 1 0 0 -1 194 269 Tm (WET LAB   101) Tj ET Q
+q 0.10 0.17 0.22 rg BT /B 12 Tf 1 0 0 -1 431 282 Tm (SERVICE   102) Tj ET Q
+q 0.10 0.17 0.22 rg BT /B 12 Tf 1 0 0 -1 680 268 Tm (PREP LAB   103) Tj ET Q
+q 0.10 0.17 0.22 rg BT /B 11 Tf 1 0 0 -1 440 430 Tm (CIRCULATION   100) Tj ET Q
+q 0.10 0.17 0.22 rg BT /B 10 Tf 1 0 0 -1 409 181 Tm (AP-17) Tj ET Q
+q 0.10 0.17 0.22 rg BT /B 10 Tf 1 0 0 -1 554 181 Tm (AP-18) Tj ET Q
+q 0.04 0.32 0.39 rg BT /B 10 Tf 1 0 0 -1 407 235 Tm (EF-7) Tj ET Q
+q 1.45 w 0.04 0.32 0.39 RG 0.04 0.32 0.39 rg
+738 145 23 21 re f 462 188 18 18 re S 462 206 m 480 188 l S
+738 155 m 471 155 l 471 188 l 471 197 m 437 197 l S
+750 166 m 750 229 l 806 229 l 806 358 l S
+796 356 41 8 re f Q
+q 0.04 0.32 0.39 rg BT /B 11 Tf 1 0 0 -1 771 155 Tm (PANEL LP1) Tj ET Q
+q 0.04 0.32 0.39 rg BT /B 11 Tf 1 0 0 -1 484 201 Tm (DS-7) Tj ET Q
+q 0.04 0.32 0.39 rg BT /B 11 Tf 1 0 0 -1 843 349 Tm (DO-3) Tj ET Q
+q 0.10 0.17 0.22 rg BT /R 9 Tf 1 0 0 -1 650 148 Tm (LP1 / 32) Tj ET Q
+q 0.10 0.17 0.22 rg BT /R 9 Tf 1 0 0 -1 757 222 Tm (LP1 / 34) Tj ET Q
+0.55 w 527 505 m 527 768 l 50 560 m 507 560 l 549 560 m 935 560 l S
+q 0.04 0.32 0.39 rg BT /B 12 Tf 1 0 0 -1 50 545 Tm (ELECTRICAL NOTES) Tj ET Q
+q 0.04 0.32 0.39 rg BT /B 12 Tf 1 0 0 -1 549 545 Tm (RELATED DOCUMENTS) Tj ET Q
+q 0.10 0.17 0.22 rg BT /R 11 Tf 1 0 0 -1 50 590 Tm (NOTE 5. Coordinate EF-7 disconnect with mechanical contractor.) Tj ET Q
+q 0.10 0.17 0.22 rg BT /R 11 Tf 1 0 0 -1 50 623 Tm (NOTE 6. Route power above the service corridor.) Tj ET Q
+q 0.10 0.17 0.22 rg BT /R 11 Tf 1 0 0 -1 50 656 Tm (NOTE 7. Provide a dedicated feed to the door operator at Prep Lab 103.) Tj ET Q
+q 0.10 0.17 0.22 rg BT /R 11 Tf 1 0 0 -1 549 590 Tm (See Detail 5/A-601 for control locations.) Tj ET Q
+q 0.10 0.17 0.22 rg BT /R 11 Tf 1 0 0 -1 549 623 Tm (See Section 08 71 00 for DO-3.) Tj ET Q
+endstream
+endobj
+xref
+0 10
+0000000000 65535 f 
+0000000015 00000 n 
+0000000054 00000 n 
+0000000125 00000 n 
+0000000174 00000 n 
+0000000418 00000 n 
+0000006314 00000 n 
+0000006558 00000 n 
+0000011902 00000 n 
+0000012146 00000 n 
+trailer
+<<
+/Size 10
+/Root 3 0 R
+/Info 1 0 R
+>>
+startxref
+17231
+%%EOF

@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.11.0](https://github.com/BenIskander/plan-review/releases/tag/v0.11.0) · Construction document intelligence
+
+- Search open PDFs with English questions and follow sheet, detail and specification references. Explore two new fictional Alder Court practice files.
+- Compare tagged values across pages and inspect coordination, access, scope, procurement, lead times, assigned work, submittals, cost, schedule and numbered notes with literal citations.
+- Check the source preview, record a decision, rank suggestions with local reviewer examples, edit an RFI and export a register. Save the review independently from the project and verify source identity when reopening it.
+- Keep all analysis on the device. Suggestions can miss requirements or be wrong. Verify source documents before relying on a result.
+
 ## [0.10.0](https://github.com/BenIskander/plan-review/releases/tag/v0.10.0) · Projects and review rooms
 
 - Organize saved workspaces by job and find projects without loading the PDFs.
