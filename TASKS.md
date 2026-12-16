@@ -97,7 +97,7 @@ Separate contributors delivered [planning](src/control-plan.ts), [PDF output](sr
 
 ## Phase 7 · Visual search
 
-Active on development/visual-search after v0.7.0. Use [upright paper coordinates](src/symbol-types.ts) for navigation and takeoff. Exclusively owned files in one checkout. No publication by specialists.
+Published v0.8.0 after all 11 criteria and 12 release gates passed. Use [upright paper coordinates](src/symbol-types.ts) for navigation and takeoff. Exclusively owned files in one checkout. No publication by specialists.
 
 | Owner | Scope | Dependencies and acceptance |
 | --- | --- | --- |
