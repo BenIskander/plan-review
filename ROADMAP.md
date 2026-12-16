@@ -24,4 +24,4 @@ Each minor version owns the full phase in its row. Fixes and refinements follow 
 
 ## Acceptance
 
-[Acceptance matrices](TESTING.md) define 23 Phase 1 criteria, 17 Phase 2 criteria, 28 Phase 3 criteria, 24 Phase 4 criteria, 22 Phase 5 criteria, 17 Phase 6 criteria, 11 Phase 7 criteria and 15 Phase 8 criteria. Each phase must pass the [release checklist](RELEASE_CHECKLIST.md) before the next one starts. See [current tasks](TASKS.md) for owners, dependencies and handoffs.
+[Acceptance matrices](TESTING.md) define 23 Phase 1 criteria, 17 Phase 2 criteria, 28 Phase 3 criteria, 24 Phase 4 criteria, 22 Phase 5 criteria, 17 Phase 6 criteria, 11 Phase 7 criteria, 15 Phase 8 criteria and 15 Phase 9 criteria. Each phase must pass the [release checklist](RELEASE_CHECKLIST.md) before the next one starts. See [current tasks](TASKS.md) for owners, dependencies and handoffs.

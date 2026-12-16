@@ -11,7 +11,7 @@ permissions:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 23
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -32,6 +32,8 @@ jobs:
       - run: npm run build
       - run: npm run fixtures
       - run: npx playwright install --with-deps chromium --only-shell
+      - run: node scripts/check-team.mjs
+      - run: node scripts/check-review.mjs
       - run: npm test -- --workers=2 --fully-parallel
       - name: Prepare the verified site
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'

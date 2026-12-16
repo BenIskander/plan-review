@@ -171,6 +171,22 @@ The [first Linux run](https://github.com/BenIskander/plan-review/actions/runs/49
 - The extracted candidate passed 123 scenarios in each of Chromium, Chrome and Edge. Pages deployment 8598664624 matched all 127 files after text line ending normalization. The [live demo](https://beniskander.github.io/plan-review/) passed 123 signed-out scenarios. Separate visual checks covered the eight-action drawing menu, compact navigation, dark mode and A-101 properties at 280% zoom. The theme and panel survived a reload. No page errors or requests to other sites occurred.
 - The anonymous [public download](https://github.com/BenIskander/plan-review/releases/download/v0.9.0/plan-review-v0.9.0.zip) matched SHA-256 `19b5b312be034d1cbffa63aa34b8ac59925ff2c43a137ffc227641a774c95c3d` and all 127 extracted files. It passed 123 Chromium scenarios. Both Windows launcher checks passed with a test browser receiving the loopback URL. Actual default-browser handoff, physical touch screens and printed drawings remain unverified. Keep independent backups of all saved projects.
 
-## Resume · Phase 9
+## Phase 9 · v0.10.0 candidate
 
-Begin v0.10.0 project organization and collaboration on development/project-collaboration. Read [AGENTS.md](AGENTS.md) and the eight project records. Inspect GitHub issues, working tree, release, workflows and public demo. Establish explicit opt-in boundaries for sharing, conflict and permissions tests, local project organization, offline use, comments, activity and revision history. Keep the static demo operational and free from automatic connections. Define the shared document identity and compatibility model before assigning independent implementation work. Run all gates before v0.11.0.
+The previous stable build is v0.9.0. This candidate implements the 15 [Phase 9 checks](TESTING.md) on development/project-collaboration. See [ownership](TASKS.md) and [defects](BUGS.md).
+
+- Named projects support job grouping and filtering. Personal projects retain versions 1–5. Review rooms are separate, opt-in and scoped to a single SHA-256 matched PDF. Participants open their own files. The supported shared tools are revision clouds, boxes and arrows with threads, status, activity, conflict resolution and revision restoration. An explicit handoff creates a private editable copy. Rooms never automatically synchronize personal documents, private markups or issue fields.
+- The static site uses only local browser storage for rooms. A separate optional loopback host supports separate profiles and trusted network deployments. Hosted rooms use RAM only. Role codes confer access, names are self-reported and no production HTTPS service was deployed. The proxy contract was tested with synthetic headers on loopback. Preserve owner codes and individual project backups.
+- Independent testing reproduced two problems with the first private handoff. Undo could remove an existing shape and an earlier sheet could take an issued ID. The shared staging path passed both regressions. A 42 × 30 inch exported rectangle matched expected position and dimensions within 0.1 pt in pypdf. Case-insensitive locked layers stopped the copy. An acknowledged room closure now closes the owner's panel once. Unclaimed hosted creates expire after 60 seconds. Simulated lost responses, replay, two-window conflicts, revocation and interrupted delivery passed independent checks.
+
+### Phase 9 observations
+
+A fresh Chromium profile used two 1440 × 900 windows on the same loopback origin. Opening the 240-page fixture alone took 325.5 and 313.2 ms from Open set to first ready frame. Entering the room took 134.5 ms to create and 66.3 ms to join. On E-240 the observer waited 150, 300, 450, 600 and 750 ms after the preceding arrival before sending the next reply. Send to peer discussion updates took 699.3, 699.9, 540.7, 387.2 and 250.7 ms (median 540.7 ms). The 4800% view used 4,666,164 backing pixels across two canvases. Closing both panels released the canvases and produced no room database opens in the next 3.35 s. These are local samples. Network latency varies. Touch tests used emulation.
+
+### Candidate verification
+
+All 15 criteria passed locally. The clean Windows run passed installation with lifecycle scripts disabled, five Python reference cases, lint, strict types, production build, fixture generation, both optional host checks and 274 automated executions (137 scenarios at each of two paths). First frame on the 248-page fixture took 471 and 427 ms. The production dependency audit reported no known vulnerabilities.
+
+### Resume · distribution
+
+Inspect working state, GitHub tags, releases and deployments first. Run the local suite and both host scripts on the same revision. Complete the [release checklist](RELEASE_CHECKLIST.md) starting with the extracted package and preflight at gate 9. Confirm the hosted assets, signed-out review and anonymous package before recording the release and beginning Phase 10.

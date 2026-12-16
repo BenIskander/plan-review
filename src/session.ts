@@ -228,7 +228,7 @@ export async function readTab(
     throw err;
   }
 }
-type Info = Pick<Project, "id" | "name" | "updated" | "revision">;
+type Info = Pick<Project, "id" | "name" | "updated" | "revision"> & { job?: string };
 export class ProjectConflict extends Error {}
 // Pre-token schema 1 records use their timestamp until the first successful edit.
 export const revisionOf = (info: Info) => info.revision ?? info.updated;
@@ -275,18 +275,26 @@ export const recover = async (id: string) => {
 };
 // IndexedDB serializes overlapping read/write transactions across browser tabs.
 // Compare inside the same transaction as the write. Only a new ID expects null.
-async function writeCurrent(id: string, expected: Revision, write: (tx: IDBTransaction) => void) {
+async function writeCurrent(
+  id: string,
+  expected: Revision,
+  write: (tx: IDBTransaction, current?: Info) => void,
+  expectedJob?: string,
+) {
   let conflict = false;
   await access("readwrite", (tx) => {
     const check: IDBRequest<Info | undefined> = tx.objectStore("recent").get(id);
     check.onsuccess = () => {
       const actual = check.result ? revisionOf(check.result) : null;
-      if (actual !== expected) {
+      if (
+        actual !== expected ||
+        (expectedJob !== undefined && (check.result?.job ?? "") !== expectedJob)
+      ) {
         conflict = true;
         return;
       }
       try {
-        write(tx);
+        write(tx, check.result);
       } catch {
         // A synchronous cloning error must roll back both stores as well.
         tx.abort();
@@ -296,11 +304,29 @@ async function writeCurrent(id: string, expected: Revision, write: (tx: IDBTrans
   });
   if (conflict) throw new ProjectConflict();
 }
+// Organization belongs to the small index. A queued content save must retain the
+// latest job even if it was changed in another tab since the project was opened.
+export async function groupProject(item: Info, job: string) {
+  if (job.length > 80 || /[\p{Cc}\p{Cf}]/u.test(job)) throw Error("Invalid job");
+  await writeCurrent(
+    item.id,
+    revisionOf(item),
+    (tx, current) => {
+      tx.objectStore("recent").put({ ...current, job: job.trim() });
+    },
+    item.job ?? "",
+  );
+}
 export const forget = (item: Info) =>
-  writeCurrent(item.id, revisionOf(item), (tx) => {
-    tx.objectStore("recent").delete(item.id);
-    tx.objectStore("projects").delete(item.id);
-  });
+  writeCurrent(
+    item.id,
+    revisionOf(item),
+    (tx) => {
+      tx.objectStore("recent").delete(item.id);
+      tx.objectStore("projects").delete(item.id);
+    },
+    item.job ?? "",
+  );
 export async function save(id: string, name: string, tabs: Tab[], active: Tab, expected: Revision) {
   const updated = Date.now();
   const revision = crypto.randomUUID();
@@ -322,8 +348,8 @@ export async function save(id: string, name: string, tabs: Tab[], active: Tab, e
     active: tabs.indexOf(active),
     tabs: tabs.map(snapshot),
   };
-  await writeCurrent(id, expected, (tx) => {
-    tx.objectStore("recent").put({ id, name, updated, revision });
+  await writeCurrent(id, expected, (tx, current) => {
+    tx.objectStore("recent").put({ id, name, updated, revision, job: current?.job });
     const store = tx.objectStore("projects");
     if (expected === null) store.add(data);
     else store.put(data);

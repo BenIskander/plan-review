@@ -1,7 +1,7 @@
-import { histories, historyBySheet } from "./editor-history.js";
+import { commitMarks, reserveIssues } from "./markup-handoff.js";
+import { historyBySheet } from "./editor-history.js";
 import type { Sheet } from "./pdf.js";
-import { issuePages, type Book } from "./session.js";
-import { syncIssues, validateIssues } from "./issue-model.js";
+import { type Book } from "./session.js";
 import type { Marker, Match, Region } from "./symbol-types.js";
 import { defaultStyle, newPage, type PageMarks } from "./mark-types.js";
 import { validatePage } from "./mark-model.js";
@@ -166,29 +166,10 @@ export function prepareCounts(findings: Finding[], value: string, output: Destin
     }
     if (edit.marks || edit.take) plan.set(sheet, edit);
   }
-  // Assign issue numbers in this batch, even when a later change adds
-  // marks on earlier pages. Keep detached entries for per-sheet undo.
   const documents = new Set(rows.map((r) => r.book));
-  const commitRegisters: (() => void)[] = [];
-  if (marks)
-    for (const book of documents) {
-      const key = book.original ? "originalIssues" : "incomingIssues";
-      const prior = book.tab[key];
-      if (!prior || !book.pages.some((sheet) => plan.get(sheet)?.marks)) continue;
-      const pages = issuePages(book.tab, book.original);
-      for (const [i, page] of pages.entries()) {
-        const pending = plan.get(book.pages[i])?.marks;
-        if (pending) {
-          page.marks = pending.marks;
-          page.visible = new Set(pending.layers.filter((l) => l.visible).map((l) => l.id));
-        }
-      }
-      const updated = syncIssues(prior, pages);
-      validateIssues(updated, pages);
-      commitRegisters.push(() => {
-        book.tab[key] = updated;
-      });
-    }
+  const commitRegisters = marks
+    ? [...documents].map((book) => reserveIssues(book, (sheet) => plan.get(sheet)?.marks))
+    : [];
   // Complete every validation before changing any sheet or undo queue.
   return {
     marks,
@@ -199,12 +180,7 @@ export function prepareCounts(findings: Finding[], value: string, output: Destin
     apply() {
       for (const [sheet, { marks, take }] of plan) {
         if (marks) {
-          const history = histories.get(sheet) ?? { past: [], future: [] };
-          history.past.push(sheet.marks ?? newPage());
-          if (history.past.length > 80) history.past.shift();
-          history.future = [];
-          histories.set(sheet, history);
-          sheet.marks = marks;
+          commitMarks(sheet, marks);
         }
         if (take) {
           const history = historyBySheet.get(sheet) ?? { undo: [], redo: [] };

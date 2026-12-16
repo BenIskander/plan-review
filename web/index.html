@@ -25,6 +25,8 @@
     <link rel="stylesheet" href="./workspace.css" />
     <link rel="stylesheet" href="./workspace-menu.css" />
     <link rel="stylesheet" href="./theme.css" />
+    <link rel="stylesheet" href="./team.css" />
+    <link rel="stylesheet" href="./team-board.css" />
     <script type="module" src="./main.js"></script>
   </head>
   <body>
@@ -424,10 +426,29 @@
         drawing versions. Other users of this profile and pages on the same origin can access them. Use
         the offline build for sensitive projects.
       </p>
+      <div class="jobRoom">
+        <div>
+          <strong>Review a drawing together</strong><br />Start or join a separate markup layer on the
+          current PDF.
+        </div>
+        <button id="teamOpen" title="Open review room (J)">Review room</button>
+      </div>
       <label>Project name<input id="projectName" maxlength="90" autocomplete="off" /></label>
       <button class="primary" id="saveProject">Save new project</button>
       <p id="storageStatus" role="status"></p>
       <h3>Recent projects</h3>
+      <div class="jobFilters">
+        <input
+          type="search"
+          id="jobFind"
+          placeholder="Find project or job"
+          aria-label="Find project or job"
+          autocomplete="off"
+        />
+        <select id="jobFilter" aria-label="Filter by job">
+          <option value="">All jobs</option>
+        </select>
+      </div>
       <div id="recent"></div>
       <p>
         Saved projects recover changes automatically on this browser and site. Clearing site data removes

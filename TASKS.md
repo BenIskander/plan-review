@@ -129,3 +129,19 @@ Published v0.9.0 after all 15 criteria and 12 release gates passed. Preserve the
 ### Phase 8 verification
 
 The lead integrated the controls, preferences, save state, recovery guards and [layout checks](tests/workspace-layout.spec.mjs). The viewer engineer added [cache tests](tests/viewer-cache.spec.mjs). Separate testers supplied [construction workflows](tests/workspace-field.spec.mjs), [appearance and accessibility checks](tests/workspace-theme.spec.mjs) and [delayed recovery regressions](tests/workspace-recovery.spec.mjs). Independent engineering and privacy review remeasured the integrated application and verified delayed reads. Independent project recovery review covered multiple windows, failures, toolbar changes, layout resets and opt-in storage.
+
+## Phase 9 · Projects and collaboration
+
+Active on development/project-collaboration after v0.9.0. All participants open their own byte-identical PDF. Sharing begins only inside a dedicated review room. Private markups, document bytes, filenames, project names, OCR and issue logs stay local. Use a separate overlay, with explicit copies to private markups. Persist saved workspaces and their organization independently from room access. Ship a static local mode and a separate optional same-origin self-hosted mode. No changes to public hosting.
+
+| Owner | Exclusive files | Dependencies and acceptance |
+| --- | --- | --- |
+| Lead | src/team-types.ts, src/team.ts, src/team-live.ts, src/team-projects.ts, shared markup handoff extracted from src/symbol-counts.ts, src/session.ts, src/main.ts, web/index.html, web/team.css, tests/team-offline.spec.mjs, scripts/check-review.mjs, build, documentation and release | Define shared requests, responses, geometry and actions before integration. Handle explicit sharing, invitations, document matching, history, conflict UI, threads, offline project organization and import to private markups. |
+| Collaboration architect | src/team-model.ts, tests/team-model.spec.mjs | Use team-types. Shared deterministic role and revision checks for local and hosted rooms. Limit and validate inputs. No drawing files or private workspace objects. |
+| Drawing and interaction engineer | src/team-board.ts, public navigation accessors in src/mark-editor.ts, web/team-board.css, tests/team-board.spec.mjs | Use team-types, PDF renderer and local geometry. Page-aware drawing preview, zoom, fit, selection and drawing with keyboard or pointer. |
+| Transport and privacy engineer | src/team-transport.ts, team-server.mjs, serve.mjs, scripts/check-team.mjs | Use team-types and team-model. Serialize writes, isolate rooms, avoid credential logs and enforce same origin. Loopback, explicit host mode and no remote fallback. |
+| Independent inspection wave | New tests and read-only inspections | Separate multi-window and self-host QA, field construction and UX review, privacy, performance and integration review. Verify fixes independently before release. |
+
+### Phase 9 verification
+
+The lead integrated the project index, live room workflow, shared handoff and [interrupted delivery check](scripts/check-review.mjs). The model, board and transport engineers supplied independent modules and focused checks. A separate field tester covered [personal copies and PDF geometry](tests/team-field.spec.mjs). A concurrency tester exercised [multiple participants](tests/team-session.spec.mjs). An independent privacy and code reviewer reproduced interrupted delivery and creation faults and checked both modes. A UX and performance inspector used two windows on a 240-page set, narrow touch emulation and keyboard navigation. The lead owns the [offline regression](tests/team-offline.spec.mjs), integration and all distribution checks.

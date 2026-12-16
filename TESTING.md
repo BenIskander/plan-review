@@ -19,6 +19,8 @@ python -B -m unittest -v test_check_set
 Pop-Location
 npm run fixtures
 npx playwright install chromium --only-shell
+node scripts/check-team.mjs
+node scripts/check-review.mjs
 npm test -- --reporter=list
 ```
 
@@ -249,6 +251,28 @@ For the count benchmark, use a single synthetic page with 5,000 accepted 12 × 1
 For W15 compare the prior extracted release against the integrated build in the same Chromium at 1440 × 900 and pixel ratio 1. Alternate five fresh contexts per build. Open large.pdf and incoming.pdf. Time the Load click to first ready frame. Alternate Next and Previous 21 times with DOM clicks, count distinct fit canvases and discard two warm-up switches for timing. At 2400% zoom compare nine 24 px drags and nine drags spanning 44% of the viewport width, from end of motion to ready. Report medians, peak visible canvas pixels and post-collection main JavaScript heap separately. Heap excludes workers, GPU and canvas backing storage.
 
 Verify [canvas identity and boundaries](tests/viewer-cache.spec.mjs), [preferences and recovery](tests/workspace-layout.spec.mjs), [field workflows](tests/workspace-field.spec.mjs) and [theme behavior](tests/workspace-theme.spec.mjs). Recheck the preexisting viewer, PDF, markup, estimate, issue, control and visual search suites.
+
+## Phase 9 acceptance
+
+| ID | Area | Required demonstration |
+| --- | --- | --- |
+| J01 | Saved projects | Save and reopen a multi-document project with existing project data intact. Load earlier formats. |
+| J02 | Organization | Group saved projects by job, filter and retrieve a project, change its grouping without losing previous work. |
+| J03 | Local sessions | Explicitly create a named room and rejoin with a private code in a second window at the same origin. Close the room. |
+| J04 | Document identity | Match identical files irrespective of filename and reject a different PDF before showing the review. Show the right sheet and revision when starting from a paired original. |
+| J05 | Live markups | Create clouds, arrows and boxes on multiple pages. Observe synchronized updates on another participant's drawing without a manual refresh. Verify geometry at zoom. |
+| J06 | Permissions | Exercise owner, editor, commenter and read-only permissions including direct write rejection, expired invitations and room closure. |
+| J07 | Threads | Keep separate discussions attached to the right markup. Post concurrent replies, resolve and reopen. |
+| J08 | Activity | Inspect chronological changes with display name, role, time and document location. Distinguish self-reported names from authentication. |
+| J09 | Revision history | Inspect previous states of a shared markup and restore one as a new revision while preserving replies and intermediate history. |
+| J10 | Conflicts | Detect two edits of the same version, preserve the local draft, inspect the current revision and explicitly choose how to reconcile. Accept unrelated changes. |
+| J11 | Offline and failure | Use the downloaded application without internet, including local rooms. Check interrupted connections, retry and canceled operations. Never report lost updates as saved. |
+| J12 | Self-hosted option | Launch the optional private service and exercise independent browser profiles. Test same-origin restrictions, role checks and controlled shutdown. Keep static hosting operational. |
+| J13 | Privacy | Verify no room traffic before opt-in. Inspect shared payload boundaries, URL and storage handling. Do not expose a user's private annotations, invitations or document. |
+| J14 | Local handoff | Explicitly copy a review item to personal markups, save and reopen it and inspect exported PDF geometry. Preserve other markups and issue records. |
+| J15 | Usability and scale | Verify keyboard, touch, narrow and desktop layouts, theme support, large sheets, bounded work and cleanup. Review a realistic coordination scenario. |
+
+[Reducer cases](tests/team-model.spec.mjs) exercise untrusted inputs, roles and limits. Run [geometry](tests/team-board.spec.mjs), [multi-user](tests/team-session.spec.mjs), [project and issue handoffs](tests/team-field.spec.mjs) and [offline review](tests/team-offline.spec.mjs) at both paths. Use two browser profiles with the separate Node host. Both verification scripts accept an extracted application directory as their optional first argument. Inspect room requests using fictional data. Keep role codes out of URLs, logs and screenshots.
 
 ## Field checks
 

@@ -14,6 +14,8 @@ import {
   type IssuedIndex,
   type Tab,
 } from "./session.js";
+import { jobControls } from "./team-projects.js";
+import { openRoom } from "./team.js";
 import { symbols } from "./symbols.js";
 import { control } from "./control.js";
 import { find } from "./find.js";
@@ -103,7 +105,7 @@ btn("full").onclick = async () => {
 btn("help").onclick = () =>
   note(
     "Drawing controls",
-    "Drag to pan. Scroll or pinch to zoom. Double-click to enlarge or fit.\n\n← / →    Previous / next sheet\n+ / −    Zoom in / out\nF    Fit sheet\nW    Fit width\nT    Rotate clockwise\nA    Align a pair (two references plus one independent check)\nR    Zoom to revision or select area\nM    Mark up\nQ    Measure and estimate\nD    Document control\nV    Visual search\nI    Toggle index\nP    Sheet properties\nShift+W    Workspace settings\nShift+F10    Context menu\nCtrl/Cmd+S    Save project\nEsc    Close or fit\n\nAlign with widely spaced fixed landmarks. In either pane, click or press Enter at center, then use arrows to adjust by 0.1 pt (Shift for 1 pt).\n\nChanges compares pixels on aligned pages. Review each difference against the issued dimensions, notes and revision history.",
+    "Drag to pan. Scroll or pinch to zoom. Double-click to enlarge or fit.\n\n← / →    Previous / next sheet\n+ / −    Zoom in / out\nF    Fit sheet\nW    Fit width\nT    Rotate clockwise\nA    Align a pair (two references plus one independent check)\nR    Zoom to revision or select area\nM    Mark up\nQ    Measure and estimate\nD    Document control\nV    Visual search\nJ    Review room\nI    Toggle index\nP    Sheet properties\nShift+W    Workspace settings\nShift+F10    Context menu\nCtrl/Cmd+S    Save project\nEsc    Close or fit\n\nAlign with widely spaced fixed landmarks. In either pane, click or press Enter at center, then use arrows to adjust by 0.1 pt (Shift for 1 pt).\n\nChanges compares pixels on aligned pages. Review each difference against the issued dimensions, notes and revision history.",
   );
 for (const button of document.querySelectorAll<HTMLElement>("[data-close]")) {
   button.onclick = () => {
@@ -701,6 +703,26 @@ btn("takeoff").onclick = () => {
       describe();
     });
 };
+function startRoom() {
+  if (
+    !data ||
+    loading ||
+    btn("saveProject").disabled ||
+    (btn("saveProject").inert && dialog("projectDialog").open)
+  )
+    return;
+  const original = activeMode() === "original";
+  const pair = showingBase ? selected : selectedBase(rows()[selected], decisions.get(selected));
+  const book = allBooks().find((b) => b.tab === data && b.original === original);
+  if (!book || (original && pair === null)) return;
+  if (dialog("projectDialog").open) dialog("projectDialog").close();
+  openRoom(book, (original ? pair! : selected) + 1, () => {
+    changed();
+    refreshMarks();
+    describe();
+  });
+}
+btn("teamOpen").onclick = startRoom;
 btn("markup").onclick = () => {
   if (!data || loading) return;
   const original = activeMode() === "original";
@@ -792,6 +814,11 @@ async function listRecent() {
     if (!currentRead(epoch)) return;
     const items = await recent();
     if (!currentRead(epoch)) return;
+    const groups = jobControls(
+      items,
+      () => currentRead(epoch) && !recentList.inert && !btn("saveProject").disabled,
+      listRecent,
+    );
     for (const item of items) {
       const div = document.createElement("div"),
         resume = document.createElement("button"),
@@ -841,16 +868,19 @@ async function listRecent() {
           await listRecent();
         }
       };
-      div.append(resume, remove);
+      div.append(resume);
+      div.append(groups.move(item, div), remove);
       recentList.append(div);
     }
-    if (!recentList.childElementCount) recentList.textContent = "No saved projects in this browser.";
+    groups.filter();
   } catch {
     if (currentRead(epoch)) el("storageStatus").textContent = "Browser storage unavailable.";
   }
 }
 btn("projects").onclick = () => {
   if (!data) return;
+  field("jobFind").value = "";
+  (el("jobFilter") as HTMLSelectElement).value = "";
   field("projectName").value = project?.name ?? "";
   el("storageStatus").textContent = project?.conflict
     ? conflictMessage
@@ -882,6 +912,10 @@ btn("saveProject").onclick = async () => {
       if (!projectDialog.open && !dialog("notice").open) note("Could not save a copy", warning);
     }
     saveIndicator();
+  }
+  if (!failed) {
+    field("jobFind").value = "";
+    (el("jobFilter") as HTMLSelectElement).value = "";
   }
   await listRecent();
   btn("saveProject").disabled = false;
@@ -1096,6 +1130,7 @@ document.addEventListener("keydown", (e) => {
     q: () => btn("takeoff").click(),
     d: () => btn("control").click(),
     v: () => btn("symbols").click(),
+    j: startRoom,
     i: () => btn("drawer").click(),
     r: () => btn("focus").click(),
     "?": () => btn("help").click(),

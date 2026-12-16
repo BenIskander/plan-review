@@ -1,4 +1,5 @@
-// A loopback-only static server for a built copy. No request logs or uploads.
+// A loopback-only server for a built copy. Static unless team-server.mjs
+// explicitly supplies a room handler. No request logging in either mode.
 import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
@@ -6,7 +7,6 @@ import { extname } from "node:path";
 import { spawn } from "node:child_process";
 
 const root = new URL("./", import.meta.url);
-const port = Number(process.env.PORT || 4173);
 const types = {
   ".html": "text/html",
   ".js": "text/javascript",
@@ -18,35 +18,58 @@ const types = {
   ".wasm": "application/wasm",
   ".ttf": "font/ttf",
 };
-const server = createServer(async (req, res) => {
-  try {
-    if (!["GET", "HEAD"].includes(req.method)) throw Error();
-    const path =
-      new URL(req.url, "http://127.0.0.1").pathname.replace(/^\/(?:plan-review\/)?/, "") || "index.html";
-    if (
-      !/^[a-zA-Z0-9_.-]+(?:\/[a-zA-Z0-9_.-]+)*$/.test(path) ||
-      path.split("/").some((p) => p.startsWith("."))
-    )
-      throw Error();
-    const data = await readFile(fileURLToPath(new URL(path, root)));
-    res.writeHead(200, {
-      "Content-Type": types[extname(path)] || "application/octet-stream",
-      "Cache-Control": "no-store",
-      "X-Content-Type-Options": "nosniff",
-    });
-    res.end(req.method === "HEAD" ? undefined : data);
-  } catch {
-    res.writeHead(404).end();
-  }
-});
-server.on("error", () => {
-  console.error("Cannot start Plan Review. Check the local port.");
-  process.exitCode = 1;
-});
-server.listen(port, "127.0.0.1", () => {
-  const url = "http://127.0.0.1:" + server.address().port + "/";
-  console.log("Plan Review  " + url + "   Press Ctrl+C to close.");
-  if (process.argv.includes("--open") && process.platform === "win32") {
-    spawn("explorer.exe", [url], { detached: true, stdio: "ignore" }).unref();
-  }
-});
+export function serve({ port = 4173, team, origin, open = false } = {}) {
+  const server = createServer(async (req, res) => {
+    try {
+      if (team) {
+        const expected = origin || loopback();
+        if (req.headers.host !== new URL(expected).host) return res.writeHead(403).end();
+        res.setHeader("Content-Security-Policy", "frame-ancestors 'none'");
+        if (req.url === "/team-room" || req.url === "/plan-review/team-room") {
+          await team.handle(req, res, expected);
+          return;
+        }
+      }
+      if (!["GET", "HEAD"].includes(req.method)) throw Error();
+      const path =
+        new URL(req.url, "http://127.0.0.1").pathname.replace(/^\/(?:plan-review\/)?/, "") ||
+        "index.html";
+      if (
+        (team && !team.assets.has(path)) ||
+        !/^[a-zA-Z0-9_.-]+(?:\/[a-zA-Z0-9_.-]+)*$/.test(path) ||
+        path.split("/").some((p) => p.startsWith("."))
+      )
+        throw Error();
+      const data = await readFile(fileURLToPath(new URL(path, root)));
+      res.writeHead(200, {
+        "Content-Type": types[extname(path)] || "application/octet-stream",
+        "Cache-Control": "no-store",
+        "X-Content-Type-Options": "nosniff",
+      });
+      if (req.method === "HEAD") res.end();
+      else if (team && path === "index.html")
+        res.end(
+          data.toString("utf8").replace("</head>", '<meta name="plan-review-team" content="v1"></head>'),
+        );
+      else res.end(data);
+    } catch {
+      res.writeHead(404).end();
+    }
+  });
+  server.on("error", () => {
+    console.error("Cannot start Plan Review. Check the local port.");
+    process.exitCode = 1;
+  });
+  const loopback = () => new URL("http://127.0.0.1:" + server.address().port).origin;
+  server.listen(port, "127.0.0.1", () => {
+    const url = (origin || loopback()) + "/";
+    console.log((team ? "Plan Review team  " : "Plan Review  ") + url + "   Press Ctrl+C to close.");
+    if (team) console.log("Rooms stay in memory only. Stopping this server ends all rooms.");
+    if (open && process.platform === "win32") {
+      spawn("explorer.exe", [url], { detached: true, stdio: "ignore" }).unref();
+    }
+  });
+  return server;
+}
+if (import.meta.main)
+  serve({ port: Number(process.env.PORT || 4173), open: process.argv.includes("--open") });

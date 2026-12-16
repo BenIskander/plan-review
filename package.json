@@ -1,6 +1,6 @@
 {
   "name": "plan-review",
-  "version": "0.9.0",
+  "version": "0.10.0",
   "description": "Review PDF drawing sets and compare incoming construction revisions locally.",
   "license": "MIT",
   "private": true,
@@ -9,7 +9,7 @@
     "node": ">=24.15"
   },
   "scripts": {
-    "lint": "biome lint src scripts tests serve.mjs playwright.config.mjs --diagnostic-level=error",
+    "lint": "biome lint src scripts tests serve.mjs team-server.mjs playwright.config.mjs --diagnostic-level=error",
     "typecheck": "tsc --noEmit",
     "build": "node scripts/build.mjs",
     "start": "node dist/serve.mjs",

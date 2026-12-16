@@ -1,4 +1,5 @@
 import { cpSync, mkdirSync, rmSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { relative, join, sep } from "node:path";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
@@ -43,7 +44,15 @@ for (const pkg of [
 }
 for (const file of ["original.pdf", "addendum.pdf", "register.csv", "symbols-a.pdf", "symbols-b.pdf"])
   copy("samples/" + file);
-for (const file of ["LICENSE", "THIRD-PARTY.md", "serve.mjs", "Start.cmd", "OFFLINE.md"]) copy(file);
+for (const file of [
+  "LICENSE",
+  "THIRD-PARTY.md",
+  "serve.mjs",
+  "team-server.mjs",
+  "Start.cmd",
+  "OFFLINE.md",
+])
+  copy(file);
 const lib = "node_modules/pdfjs-dist/";
 for (const file of ["pdf.min.mjs", "pdf.worker.min.mjs"]) copy(lib + "build/" + file, "vendor/" + file);
 copy(lib + "LICENSE", "vendor/LICENSE");
@@ -72,3 +81,14 @@ for (const [kind, dir] of Object.entries({
 }
 writeFileSync("dist/vendor/resources.bin", Buffer.concat(pieces));
 writeFileSync("dist/vendor/resources.json", JSON.stringify(index));
+
+// Only distribute files known at build time through the optional private host.
+writeFileSync(
+  "dist/team-assets.json",
+  JSON.stringify(
+    readdirSync("dist", { recursive: true, withFileTypes: true })
+      .filter((e) => e.isFile())
+      .map((e) => relative("dist", join(e.parentPath, e.name)).split(sep).join("/"))
+      .sort(),
+  ),
+);

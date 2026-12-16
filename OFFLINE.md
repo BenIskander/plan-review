@@ -67,3 +67,19 @@ directly cannot start the module worker in most browsers.
 
 The included Alder Court project is fictional. Check all findings against the issued
 documents. Image differences do not establish approval or design intent.
+
+## Private review host
+
+For an offline exercise, open two windows of the normal application at the same address in the same profile. Press **J** in each. Create a room, save the owner code securely and use the editor code in the second window. This mode uses local browser storage. It offers no isolation from other people or scripts with access to that profile and origin. The browser retains room history separately from Projects. Clear it with **Access → End room for everyone**.
+
+To collaborate across separate browser profiles on a trusted machine, extract the whole release, open a terminal in its folder and run the separate command below. Keep the folder unmodified and store personal documents elsewhere.
+
+```sh
+node team-server.mjs
+```
+
+Open the displayed address in each profile, normally `http://127.0.0.1:4174/`. **Private host** should appear in Review room. The ordinary launcher and GitHub Pages stay in **This browser** mode. Open identical PDFs separately. The host receives a SHA-256 fingerprint of the PDF, page count, codes, names, room title, drawing geometry, discussion and activity. Avoid sensitive details and use a dedicated trusted origin. No drawings are uploaded. Allow up to 32 simultaneous rooms in memory. A new room needs an initial connection within 60 seconds. Shutdown or restart erases all rooms and their histories. Copy important marks into personal projects before stopping with Ctrl+C.
+
+For a managed private network, a qualified administrator can place the same loopback process behind a trusted HTTPS reverse proxy on the same machine. Set `TEAM_ORIGIN` to the exact canonical HTTPS origin with no path or trailing slash before starting Node. Forward the original Host and Origin headers unmodified. Preserve the path at the root or under `/plan-review/`, including POST to the relative `team-room` endpoint. Disable caching and request body logging. Limit access to authorized users on a private network, including access to the application itself. This service offers no login or public registration protection. Any permitted visitor can create rooms. Requests carry role codes in their JSON bodies and omit cookies. Use separate network access controls. The application never binds a public interface. Check with fictional material first.
+
+Anyone with a matching document and a role code can exercise that role. Names are self-reported. Keep codes private, replace exposed guest codes and end a room if the owner code is lost to someone else. Losing the only copy of an owner code can prevent further administration. Ending a room cannot recall material already copied by participants.

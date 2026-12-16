@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.10.0](https://github.com/BenIskander/plan-review/releases/tag/v0.10.0) · Projects and review rooms
+
+- Organize saved workspaces by job and find projects without loading the PDFs.
+- Start local review rooms or run an optional private host for separate browser profiles. Verify matching PDFs locally and share only the review layer. Limit access by role.
+- Share clouds, arrows and boxes, discuss changes, inspect activity, resolve conflicts and restore earlier revisions. Keep a personal editable copy of selected marks with independent undo and issue IDs.
+- Preserve offline operation and existing saved projects. Room history is separate. Hosted rooms last only while the server runs.
+
 ## [0.9.0](https://github.com/BenIskander/plan-review/releases/tag/v0.9.0) · Workspace and performance
 
 - Resize and collapse the sheet list and sheet properties, pin tools in any order, switch to a compact sheet list, and choose light, dark or system appearance. Desktop layout preferences stay in the local browser.

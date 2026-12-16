@@ -192,9 +192,19 @@ export class MarkEditor {
   private get mid() {
     return { x: this.size.w / 2, y: this.size.h / 2 };
   }
-  private point(p: Point) {
+  // Map between upright paper points and CSS pixels local to the host.
+  point(p: Point) {
     const { x, y } = this.camera.inverse().transformPoint(p);
     return { x, y };
+  }
+  project(p: Point) {
+    const { x, y } = this.camera.transformPoint(p);
+    return { x, y };
+  }
+  pan(dx: number, dy: number) {
+    this.inset.x += dx;
+    this.inset.y += dy;
+    this.position();
   }
   private layout() {
     const w = this.host.clientWidth,
@@ -734,9 +744,7 @@ export class MarkEditor {
     const d = this.drag;
     if (!d) return;
     if (d.mode === "pan") {
-      this.inset.x += loc.x - before.x;
-      this.inset.y += loc.y - before.y;
-      this.position();
+      this.pan(loc.x - before.x, loc.y - before.y);
     } else this.previewGesture(d, at, e.shiftKey);
   };
   private up = (e: PointerEvent) => {
