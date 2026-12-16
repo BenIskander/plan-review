@@ -17,7 +17,7 @@ See [progress](PROGRESS.md) for the current checkpoint, [testing](TESTING.md) fo
 
 ## Phase 2 · Advanced drawing comparison
 
-Release target v0.3.0. Keep development off main and retain the stable tag and 23 earlier acceptance criteria. The lead coordinates shared types and review.
+Published v0.3.0 after verification of the 17 comparison criteria and the prior 23 acceptance criteria.
 
 | Owner | Module boundary | Prerequisite and acceptance |
 | --- | --- | --- |
@@ -27,4 +27,4 @@ Release target v0.3.0. Keep development off main and retain the stable tag and 2
 | Lead | Shared types, worker, pairing policy, comparison dialog, batch orchestration and integration | Reuse the existing transform and mask. Keep all suggestions reviewable. Skip unverified or ambiguous pairs in batch. |
 | Independent QA, field and code reviewers | Acceptance and regression checks | Reopened reports, checked cancellation, changed settings during preview, exercised narrow screens and reopened 0.2.0 projects. |
 | Landmark and report engineers | Frame rejection and eager image embedding | Addressed independent findings PR-11 and PR-13. See [defect evidence](BUGS.md). |
-| Lead | Integration and release | Require all [17 checks](TESTING.md) and [12 release gates](RELEASE_CHECKLIST.md). |
+| Lead | Integration and release | All [17 checks](TESTING.md) and [12 release gates](RELEASE_CHECKLIST.md) passed. |

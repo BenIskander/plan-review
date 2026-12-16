@@ -36,9 +36,9 @@ All 23 Phase 1 criteria have passing evidence. Seven specialist agents took part
 - Downloaded the [public ZIP](https://github.com/BenIskander/plan-review/releases/download/v0.2.0/plan-review-v0.2.0.zip) and checksum anonymously. SHA-256 `532a86266e3f2ba846a6df836e36d4d8c81c4ff7da7114de12cb0ca651d8fae8`. All 67 files matched byte for byte and 23 browser cases passed again. Physical printing and hardware tablet operation remain manual field checks.
 - Refresh any old demo tab and recreate PDF extracts from pre-release builds. The corrected version omits link destinations and checks for hidden page objects. Static extraction is unsuitable for redaction.
 
-## Phase 2 · v0.3.0 candidate
+## Phase 2 · v0.3.0 published
 
-All [17 comparison criteria](TESTING.md) have passing evidence alongside the 23 previous criteria. This checkpoint covers the tested local candidate. Record the final tag and public verification after delivery.
+All [17 comparison criteria](TESTING.md) have passing evidence alongside the 23 previous criteria. See the release evidence below.
 
 - Geometry, change analysis and PDF engineers built proposals, classification and reports. The lead connected the viewer, comparison worker, batch and controls. Independent field, QA and code reviewers challenged matching, memory, UX and persistence. Further specialist fixes are recorded in [BUGS.md](BUGS.md).
 - The first complete pass had 63 successes in 66 executions. Two failures exposed the half-pixel pane offset. A newly expanded border test also caught an old build. After the corrections, a fresh install, lint, strict types, build, five Python tests and all 66 local Chromium executions passed without retries. The 248-page import took 471 and 418 ms to first frame. Independent touch checks gave 0.000 pt error at ten viewport sizes.
@@ -49,6 +49,13 @@ All [17 comparison criteria](TESTING.md) have passing evidence alongside the 23 
 
 An independent distribution audit caught a missing register warning on individual comparisons (PR-16). The extended regression failed on both Chrome and Edge against the first local ZIP. Discard that candidate for distribution. The corrected build keeps the warning in the viewer, CSV and both PDF pages, even when the sheet is held.
 
-### Resume
+### Published verification
 
-Verify the candidate archive, CI, Pages deployment, public release and independent download as described in [release gates](RELEASE_CHECKLIST.md). Do not enter Phase 3 until these steps pass.
+- [v0.3.0](https://github.com/BenIskander/plan-review/releases/tag/v0.3.0) points to [c148256](https://github.com/BenIskander/plan-review/commit/c14825694ff383bacaaad34671dd2d98917acb56). All 17 Phase 2 criteria and 12 release gates passed. [CI and Pages](https://github.com/BenIskander/plan-review/actions/runs/49742082589) passed. The prior tags remain intact.
+- The corrected source passed five Python tests, lint, strict type checks, build and 66 Chromium executions on Windows and again on Linux. Final local import times for the 248-page synthetic fixture were 402 and 380 ms. The extracted archive passed 33 tests each in Chromium, Chrome and Edge. The register warning remained in both pages of the individual PDF and in the CSV. The Alder Court batch index and clouded drawing were visually checked.
+- The [live site](https://beniskander.github.io/plan-review/) passed all 33 signed-out cases. All 74 files matched after normalizing text line endings. An anonymous [download](https://github.com/BenIskander/plan-review/releases/download/v0.3.0/plan-review-v0.3.0.zip) matched the published checksum and all 74 extracted files. SHA-256 `0f7f367602852541424f2206bd92fcfd1d7bf794c61eb8adbc3726be1755ad03`. Repeated all 33 tests on that download. Tested the Windows launchers by directing the desktop handoff URL to a clean browser.
+- Check the source sheets before relying on change suggestions. See the [comparison guide](README.md) for coverage, filters, simplified PDF text and image limits. Markups, scale calibration, physical printing and hardware tablet verification remain outside these results.
+
+## Resume · Phase 3
+
+Develop v0.4.0 professional markups off main. Start with the page-space model and a saved-project round trip using a rotated crop. Preserve the earlier review and comparison workflows. Complete the full markup phase before publishing.

@@ -10,7 +10,7 @@ Each minor version owns the full phase in its row. Fixes and refinements follow 
 | --- | --- |
 | 0.1.0 | Initial PDF viewer, revision comparison, manual review and CSV export. Released. |
 | 0.2.0 | PDF viewer and drawing management, including two-reference alignment and an independent third-point check. Released. |
-| 0.3.0 | Advanced comparison. Automatic alignment, layer visibility, opacity, change classification, scan noise controls, revision clouds, batch comparisons, reports and PDF exports. Reuse the verified manual alignment, split view and swipe controls. |
+| 0.3.0 | Advanced comparison. Automatic alignment, layer visibility, opacity, change classification, scan noise controls, revision clouds, batch comparisons, reports and PDF exports. Reuse the verified manual alignment, split view and swipe controls. Released. |
 | 0.4.0 | Page-anchored markups. Shapes, text, clouds, callouts, sketching, symbols, stamps, images, styling, snaps, transforms, selection, grouping, locks, history, layers, tool libraries, persistence, editable and flattened output. |
 | 0.5.0 | Verified calibration, imperial and metric units, scales and viewports. Linear, angular, area, slope, volume and count takeoffs with deductions, pricing, formulas, labels, summaries and spreadsheet exports. Block unknown or conflicting scales. |
 | 0.6.0 | Markup table and issue management. Configurable metadata, statuses, assignments, priorities, costs, custom fields, search, grouping, replies, punch lists, RFI and submittal links, room and area association, legends and reports. |
