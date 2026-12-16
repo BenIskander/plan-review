@@ -1,0 +1,347 @@
+import { aligned, dimensions, difference, raster, type Sheet } from "./pdf.js";
+
+export const el = (id: string) => document.getElementById(id)!;
+export const btn = (id: string) => el(id) as HTMLButtonElement;
+export const narrow = matchMedia("(max-width: 980px)");
+type Mode = "original" | "incoming" | "swipe" | "changes";
+type Point = { x: number; y: number };
+const stage = el("stage"),
+  paper = el("paper"),
+  divider = el("divider"),
+  box = el("box");
+const clamp = (n: number, a: number, b: number) => Math.max(a, Math.min(n, b));
+const buttons = document.querySelectorAll<HTMLButtonElement>("[data-mode]");
+const percent = (value: number) => value * 100 + "%";
+let old: Sheet | undefined, next: Sheet | undefined, demoPoint: Point | undefined;
+let mode: Mode = "incoming",
+  angle = 0,
+  x = 0,
+  y = 0,
+  z = 1,
+  fraction = 0.5;
+let scale = 1,
+  w = 1,
+  h = 1,
+  job: AbortController | undefined,
+  timer = 0;
+let selecting = false,
+  dragging = false,
+  start: Point | undefined;
+const pointers = new Map<number, Point>();
+let notify: () => void = () => {};
+
+const visible = () => (mode === "original" ? old : next)!;
+const compatible = () => !!(old && next && aligned(old, next));
+const bounds = () => ({ W: stage.clientWidth, H: stage.clientHeight });
+export const activeMode = () => mode;
+export const direction = () => angle;
+export const geometryWarning = () => !!(old && next && !compatible());
+export function message(s = "") {
+  el("busy").textContent = s;
+  el("busy").hidden = !s;
+}
+function clear() {
+  job?.abort();
+  clearTimeout(timer);
+  paper.replaceChildren();
+  stage.dataset.ready = "false";
+}
+function clip() {
+  divider.style.left = percent(fraction);
+  divider.setAttribute("aria-valuenow", String(Math.round(fraction * 100)));
+  const layer = paper.querySelector<HTMLCanvasElement>(".incoming");
+  if (layer) {
+    const r = layer.getBoundingClientRect(),
+      left = stage.getBoundingClientRect().left;
+    layer.style.clipPath =
+      "inset(0 0 0 " +
+      percent(clamp((stage.clientWidth * fraction + left - r.left) / r.width, 0, 1)) +
+      ")";
+  }
+}
+function locate() {
+  const { W, H } = bounds();
+  const d = dimensions(visible(), angle);
+  const margin = W < 600 ? 14 : 32;
+  const usableH = H - (compatible() ? 42 : 0);
+  scale = Math.max(0.01, Math.min((W - margin) / d.w, (usableH - margin) / d.h)) * z;
+  w = d.w * scale;
+  h = d.h * scale;
+  x = w <= W ? (W - w) / 2 : clamp(x, W - w - 12, 12);
+  y = h <= usableH ? (usableH - h) / 2 : clamp(y, usableH - h - 12, 12);
+  Object.assign(paper.style, { width: w + "px", height: h + "px", left: x + "px", top: y + "px" });
+  btn("zoom").textContent = Math.round(z * 100) + "%";
+  btn("minus").disabled = z <= 0.5;
+  btn("plus").disabled = z >= 24;
+  if (mode === "swipe") clip();
+}
+async function paint() {
+  const s = visible();
+  if (!s) return;
+  job?.abort();
+  job = new AbortController();
+  const { signal } = job,
+    { W, H } = bounds();
+  // Render just the visible rectangle plus a small pan margin, even at 2400%.
+  const left = Math.max(0, -x - 120),
+    top = Math.max(0, -y - 120);
+  const rw = Math.min(w, W - x + 120) - left,
+    rh = Math.min(h, H - y + 120) - top;
+  const factor = Math.min(
+    Math.max(1.65, devicePixelRatio),
+    Math.sqrt(4_000_000 / (rw * rh)),
+    8192 / rw,
+    8192 / rh,
+  );
+  const area = {
+    x: left * factor,
+    y: top * factor,
+    scale: scale * factor,
+    w: rw * factor,
+    h: rh * factor,
+    angle,
+  };
+  const part = document.createElement("div");
+  Object.assign(part.style, {
+    left: percent(left / w),
+    top: percent(top / h),
+    width: percent(rw / w),
+    height: percent(rh / h),
+  });
+  try {
+    if ((mode === "swipe" || mode === "changes") && old && next) {
+      const a = await raster(old, area, signal),
+        b = await raster(next, area, signal);
+      if (mode === "swipe") {
+        b.className = "incoming";
+        part.append(a, b);
+      } else part.append(await difference(a, b, signal));
+    } else part.append(await raster(s, area, signal));
+    signal.throwIfAborted();
+    paper.replaceChildren(part);
+    if (mode === "swipe") clip();
+    stage.dataset.ready = "true";
+    stage.dataset.mode = mode;
+    message();
+  } catch {
+    if (!signal.aborted) {
+      clear();
+      message("Unable to render this view. Try a single page or a lower zoom.");
+    }
+  }
+}
+function refresh(delay = 0) {
+  if (!visible()) return;
+  locate();
+  stage.dataset.ready = "false";
+  job?.abort();
+  clearTimeout(timer);
+  if (!delay) void paint();
+  else timer = window.setTimeout(paint, delay);
+}
+function areaMode(value: boolean) {
+  selecting = value;
+  start = undefined;
+  box.hidden = true;
+  stage.classList.toggle("selecting", value);
+  btn("focus").setAttribute("aria-pressed", String(value));
+  btn("focus").lastChild!.textContent = demoPoint
+    ? "Zoom to revision"
+    : value
+      ? "Cancel area"
+      : "Zoom to area";
+}
+export function fit(width = false) {
+  if (!visible()) return;
+  areaMode(false);
+  z = 1;
+  x = 0;
+  y = 0;
+  locate();
+  if (width) {
+    z = clamp((stage.clientWidth - 16) / w, 0.5, 24);
+    y = 8;
+  }
+  refresh();
+}
+export function zoom(factor: number, px = stage.clientWidth / 2, py = stage.clientHeight / 2) {
+  if (!visible()) return;
+  const nz = clamp(z * factor, 0.5, 24);
+  x = px - ((px - x) * nz) / z;
+  y = py - ((py - y) * nz) / z;
+  z = nz;
+  btn("focus").setAttribute("aria-pressed", "false");
+  refresh(90);
+}
+function center(u: number, v: number, level: number) {
+  const { W, H } = bounds();
+  z = clamp(level, 0.5, 24);
+  locate();
+  x = W / 2 - w * u;
+  y = H / 2 - h * v;
+  refresh();
+}
+function focus() {
+  if (!visible()) return;
+  if (!demoPoint) return areaMode(!selecting);
+  if (btn("focus").getAttribute("aria-pressed") === "true") return fit();
+  let { x: u, y: v } = demoPoint;
+  for (let a = 0; a < angle; a += 90) [u, v] = [1 - v, u];
+  const { W, H } = bounds();
+  center(u, v, Math.min(W / ((w / z) * (W < 600 ? 0.21 : 0.37)), H / ((h / z) * 0.37)));
+  btn("focus").setAttribute("aria-pressed", "true");
+  fraction = 0.5;
+  clip();
+}
+
+function setMode(choice: Mode, reset = false) {
+  if (
+    (choice === "original" && !old) ||
+    (choice === "incoming" && !next) ||
+    ((choice === "swipe" || choice === "changes") && !compatible())
+  )
+    return;
+  clear();
+  const oldRatio = scale;
+  const { W, H } = bounds(),
+    u = (W / 2 - x) / w,
+    v = (H / 2 - y) / h;
+  mode = choice;
+  areaMode(false);
+  for (const button of buttons) {
+    const key = button.dataset.mode!;
+    button.disabled = key === "original" ? !old : key === "incoming" ? !next : !compatible();
+    button.setAttribute("aria-pressed", String(key === mode));
+  }
+  el("legend").hidden = choice !== "changes";
+  el("swipeKey").hidden = divider.hidden = choice !== "swipe";
+  paper.hidden = false;
+  message("Rendering…");
+  notify();
+  if (reset || !compatible() || z === 1) fit();
+  else {
+    locate();
+    center(u, v, (z * oldRatio) / scale);
+  }
+}
+export function display(
+  base: Sheet | undefined,
+  incoming: Sheet | undefined,
+  point: Point | undefined,
+  changed: () => void,
+  initial = false,
+) {
+  old = base;
+  next = incoming;
+  demoPoint = point;
+  notify = changed;
+  angle = 0;
+  fraction = 0.5;
+  pointers.clear();
+  dragging = false;
+  btn("focus").title = point ? "Zoom to revision (R)" : "Drag a rectangle to zoom (R)";
+  const paired = compatible() && (initial || mode === "changes" || mode === "swipe");
+  setMode(!incoming ? "original" : paired ? (initial ? "changes" : mode) : "incoming", true);
+}
+for (const button of buttons) {
+  button.disabled = true;
+  button.onclick = () => setMode(button.dataset.mode as Mode);
+}
+btn("focus").onclick = focus;
+btn("minus").onclick = () => zoom(0.8);
+btn("plus").onclick = () => zoom(1.25);
+btn("zoom").onclick = btn("fit").onclick = () => fit();
+btn("width").onclick = () => fit(true);
+btn("rotate").onclick = () => {
+  if (visible()) {
+    angle = (angle + 90) % 360;
+    notify();
+    fit();
+  }
+};
+new ResizeObserver(() => {
+  if (visible()) fit();
+}).observe(stage);
+stage.onwheel = (e) => {
+  if (!visible()) return;
+  e.preventDefault();
+  const r = stage.getBoundingClientRect();
+  zoom(
+    Math.exp(-clamp(e.deltaY * (e.deltaMode ? 16 : 1), -250, 250) * 0.002),
+    e.clientX - r.left,
+    e.clientY - r.top,
+  );
+};
+stage.ondblclick = (e) => {
+  if (e.target instanceof Element && divider.contains(e.target)) return;
+  const r = stage.getBoundingClientRect();
+  if (z > 1.1) fit();
+  else zoom(2, e.clientX - r.left, e.clientY - r.top);
+};
+const local = (e: PointerEvent) => {
+  const r = stage.getBoundingClientRect();
+  return { x: e.clientX - r.left, y: e.clientY - r.top };
+};
+const distance = ([a, b]: Point[]) => Math.hypot(a.x - b.x, a.y - b.y);
+stage.onpointerdown = (e) => {
+  if (!visible() || e.button !== 0) return;
+  stage.setPointerCapture(e.pointerId);
+  const point = local(e);
+  pointers.set(e.pointerId, point);
+  dragging = divider.contains(e.target as Node) && !selecting;
+  if (selecting) start = point;
+};
+stage.onpointermove = (e) => {
+  const before = pointers.get(e.pointerId);
+  if (!before) return;
+  const point = local(e);
+  const last = [...pointers.values()];
+  pointers.set(e.pointerId, point);
+  if (dragging) {
+    fraction = clamp(point.x / stage.clientWidth, 0.01, 0.99);
+    clip();
+    return;
+  }
+  if (selecting && start) {
+    box.hidden = false;
+    Object.assign(box.style, {
+      left: Math.min(start.x, point.x) + "px",
+      top: Math.min(start.y, point.y) + "px",
+      width: Math.abs(point.x - start.x) + "px",
+      height: Math.abs(point.y - start.y) + "px",
+    });
+  } else if (pointers.size === 2) {
+    const [a, b] = [...pointers.values()];
+    zoom(distance([a, b]) / Math.max(1, distance(last)), (a.x + b.x) / 2, (a.y + b.y) / 2);
+  } else {
+    x += point.x - before.x;
+    y += point.y - before.y;
+    btn("focus").setAttribute("aria-pressed", "false");
+    refresh(70);
+  }
+};
+stage.onpointerup = stage.onpointercancel = (e) => {
+  if (!pointers.delete(e.pointerId)) return;
+  if (!pointers.size) dragging = false;
+  if (selecting && start) {
+    const point = local(e),
+      dx = Math.abs(point.x - start.x),
+      dy = Math.abs(point.y - start.y);
+    if (e.type === "pointerup" && Math.min(dx, dy) > 6) {
+      center(
+        ((point.x + start.x) / 2 - x) / w,
+        ((point.y + start.y) / 2 - y) / h,
+        z * Math.min(stage.clientWidth / dx, stage.clientHeight / dy) * 0.94,
+      );
+    }
+    areaMode(false);
+  }
+};
+divider.onkeydown = (e) => {
+  if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+    e.preventDefault();
+    e.stopPropagation();
+    fraction = clamp(fraction + (e.key === "ArrowLeft" ? -0.05 : 0.05), 0.01, 0.99);
+    clip();
+  }
+};

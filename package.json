@@ -1,0 +1,25 @@
+{
+  "name": "plan-review",
+  "version": "0.1.0",
+  "description": "Review PDF drawing sets and compare incoming construction revisions locally.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.15"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "node scripts/build.mjs",
+    "start": "node dist/serve.mjs",
+    "test": "playwright test",
+    "fixtures": "python -B tests/fixtures.py"
+  },
+  "dependencies": {
+    "pdfjs-dist": "6.5.438"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.0",
+    "typescript": "5.9.3"
+  }
+}

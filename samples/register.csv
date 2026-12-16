@@ -1,0 +1,13 @@
+sheet_id,title,revision,trade
+G-001,Sheet index,0,General
+C-101,West walk layout,0,Civil
+C-201,Courtyard paving,0,Civil
+L-101,Tree inventory,0,Landscape
+A-101,Learning wing plan,0,Architectural
+A-102,Studio finish zones,0,Architectural
+A-201,South elevation,0,Architectural
+S-101,Grid reference,0,Structural
+M-101,Room zone map,0,Mechanical
+P-101,Fixture inventory,0,Plumbing
+E-101,Fixture layout,0,Electrical
+E-102,Lighting groups,0,Electrical

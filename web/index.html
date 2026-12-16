@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data: blob:; worker-src 'self' blob:; connect-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <title>Plan Review · Drawing comparison</title>
+    <link rel="icon" href="./mark.svg" />
+    <link rel="stylesheet" href="./app.css" />
+    <script type="module" src="./main.js"></script>
+  </head>
+  <body>
+    <header>
+      <button
+        id="drawer"
+        class="icon"
+        aria-label="Toggle sheet index"
+        aria-controls="index"
+        title="Sheet index (I)"
+        data-icon="index"
+      ></button>
+      <img class="logo" src="./mark.svg" alt="" />
+      <h1>Plan Review</h1>
+      <span class="bar"></span><strong id="project">Alder Court Learning Center</strong>
+      <span id="kind">Demo</span><span class="stretch"></span>
+      <button id="example" hidden title="Return to Alder Court" data-icon="back">Example</button>
+      <button id="open" class="primary" data-icon="folder">Open PDFs</button>
+      <button id="export" aria-label="Export CSV" title="Export review CSV" data-icon="download" disabled>
+        <span>Export CSV</span>
+      </button>
+      <button
+        id="full"
+        class="icon"
+        title="Full screen"
+        aria-label="Toggle full screen"
+        data-icon="full"
+      ></button>
+    </header>
+    <main>
+      <button id="veil" aria-label="Close sheet index" hidden></button>
+      <aside id="index">
+        <nav aria-label="Document set">
+          <button id="base" disabled><span>Bid set</span><b>0</b></button>
+          <button id="incoming" disabled><span>Addendum 01</span><b>0</b></button>
+        </nav>
+        <label class="search" data-icon="search"
+          ><input
+            id="search"
+            type="search"
+            aria-label="Find sheet or title"
+            placeholder="Find sheet or title"
+            autocomplete="off"
+        /></label>
+        <div id="sheets" aria-label="Sheet list"></div>
+        <section class="info">
+          <div class="eyebrow" id="findingTitle">Review</div>
+          <p id="reason"></p>
+          <button id="review" data-icon="edit" disabled>Review page</button>
+        </section>
+      </aside>
+      <section class="workspace" aria-label="Drawing viewer">
+        <div class="tools">
+          <div class="modes" role="group" aria-label="Comparison mode">
+            <button data-mode="original">Original</button><button data-mode="incoming">Incoming</button>
+            <button data-mode="swipe" data-icon="swipe">Swipe</button
+            ><button data-mode="changes" data-icon="layers">Changes</button>
+          </div>
+          <div class="controls">
+            <button id="focus" data-icon="focus" title="Zoom to revision (R)">Zoom to revision</button>
+            <span class="stretch"></span>
+            <button
+              id="minus"
+              data-icon="minus"
+              class="icon"
+              aria-label="Zoom out"
+              title="Zoom out (−)"
+            ></button>
+            <button id="zoom" title="Fit sheet (0)">100%</button>
+            <button
+              id="plus"
+              data-icon="plus"
+              class="icon"
+              aria-label="Zoom in"
+              title="Zoom in (+)"
+            ></button>
+            <span class="bar"></span>
+            <button
+              class="icon"
+              id="width"
+              data-icon="width"
+              aria-label="Fit width"
+              title="Fit width (W)"
+            ></button>
+            <button
+              class="icon"
+              id="fit"
+              data-icon="fit"
+              aria-label="Fit sheet"
+              title="Fit sheet (F)"
+            ></button>
+            <button
+              class="icon"
+              id="rotate"
+              data-icon="rotate"
+              aria-label="Rotate clockwise"
+              title="Rotate clockwise (T)"
+            ></button>
+            <button
+              class="icon"
+              id="help"
+              data-icon="help"
+              aria-label="Keyboard shortcuts"
+              title="Keyboard shortcuts (?)"
+            ></button>
+          </div>
+        </div>
+        <button id="warning" hidden></button>
+        <div id="stage" tabindex="0" aria-label="Drawing. Drag to pan, scroll or pinch to zoom.">
+          <div id="paper" hidden></div>
+          <div
+            id="divider"
+            role="slider"
+            aria-label="Swipe divider"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            tabindex="0"
+            hidden
+          >
+            <b data-icon="width"></b>
+          </div>
+          <div id="box" hidden></div>
+          <div id="busy" role="status">Opening Alder Court…</div>
+          <div id="legend" hidden>
+            <span><i></i>Removed</span><span><i></i>Added</span><span><i></i>Unchanged</span
+            ><em>Visual check only</em>
+          </div>
+          <div id="swipeKey" hidden><span>Original</span><span>Incoming</span></div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <button id="prev" class="icon" aria-label="Previous sheet" data-icon="prev"></button
+      ><span id="pos">—</span>
+      <button id="next" class="icon" aria-label="Next sheet" data-icon="next"></button
+      ><span class="bar"></span> <strong id="sheet"></strong><span id="caption"></span
+      ><span class="stretch"></span> <span id="validation"></span><span id="revision"></span
+      ><span id="size"></span>
+      <button id="details" data-icon="edit" disabled>Review</button>
+    </footer>
+
+    <dialog id="importer" aria-labelledby="importTitle">
+      <form id="importForm">
+        <div class="dialogTitle">
+          <h2 id="importTitle">Open PDFs</h2>
+          <button type="button" data-close class="icon" data-icon="close" aria-label="Close"></button>
+        </div>
+        <p>Open one drawing set or compare it with an earlier issue. Your files stay in this tab.</p>
+        <label
+          >Incoming PDF<input type="file" id="newFile" accept=".pdf,application/pdf" required
+        /></label>
+        <label
+          >Original PDF <small>Optional base for comparison</small
+          ><input type="file" id="oldFile" accept=".pdf,application/pdf"
+        /></label>
+        <label
+          >Base register <small>Optional CSV</small
+          ><input type="file" id="regFile" accept=".csv,text/csv"
+        /></label>
+        <p>
+          CSV headers: <code>sheet_id,title,revision</code>. Use complete labels such as
+          <code>SHEET ID A-101</code> and <code>REVISION 1</code>. Scans can be paired manually.
+        </p>
+        <p id="importMessage" role="status"></p>
+        <div class="actions">
+          <button type="button" data-close>Cancel</button
+          ><button class="primary" id="load">Open set</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="inspector" aria-labelledby="inspectTitle">
+      <form id="inspectForm">
+        <div class="dialogTitle">
+          <h2 id="inspectTitle">Review page</h2>
+          <button type="button" data-close class="icon" data-icon="close" aria-label="Close"></button>
+        </div>
+        <p id="detected"></p>
+        <label>Compare with original<select id="pair"></select></label>
+        <div class="fields">
+          <label>Corrected sheet ID<input id="manualId" maxlength="48" placeholder="As printed" /></label>
+          <label
+            >Corrected revision<input id="manualRev" maxlength="30" placeholder="As printed"
+          /></label>
+        </div>
+        <label
+          >Review decision<select id="action">
+            <option value="">No decision</option>
+            <option>Hold</option>
+            <option>Verify with issuer</option>
+            <option>Reviewed</option>
+          </select></label
+        >
+        <label
+          >Note<textarea
+            id="note"
+            maxlength="2000"
+            rows="3"
+            placeholder="Describe what needs checking"
+          ></textarea>
+        </label>
+        <p>
+          Edits are separate from detected results. They never approve or replace a sheet. Export before
+          leaving this tab.
+        </p>
+        <div class="actions">
+          <button type="button" id="reset">Clear edits</button
+          ><button type="submit" class="primary">Save review</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="notice" aria-labelledby="noticeTitle">
+      <div class="dialogTitle">
+        <h2 id="noticeTitle"></h2>
+        <button class="icon" data-close data-icon="close" aria-label="Close"></button>
+      </div>
+      <p id="noticeText"></p>
+    </dialog>
+  </body>
+</html>

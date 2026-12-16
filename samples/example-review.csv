@@ -1,0 +1,6 @@
+addendum_page,sheet_id,revision,original_page,original_revision,status,reason
+1,C-101,1,2,0,DUPLICATE,2 pages share this ID. Hold all.
+2,A-101,1,5,0,CANDIDATE_REVISION,Higher revision. Compare before approval.
+3,E-201,0,,,NEW,Absent from original. Confirm addition.
+4,C-101,1,2,0,DUPLICATE,2 pages share this ID. Hold all.
+5,,,,,UNREADABLE,No extractable text. Inspect page image.
