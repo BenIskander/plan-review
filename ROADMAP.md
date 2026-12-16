@@ -1,6 +1,6 @@
 # Plan Review roadmap
 
-Ben Iskander maintains this independent, local-first construction drawing viewer. The [changelog](CHANGELOG.md) distinguishes work in progress from releases. Read [DEVELOPMENT.md](DEVELOPMENT.md) before resuming work.
+Ben Iskander maintains this independent, local-first construction drawing viewer. The [changelog](CHANGELOG.md) distinguishes work in progress from releases. Read [PROGRESS.md](PROGRESS.md) before resuming work.
 
 ## Release sequence
 
@@ -22,10 +22,6 @@ Each minor version owns the full phase in its row. Fixes and refinements follow 
 | 0.12.0 | Integration, reliability, memory, accuracy, cross-browser checks, accessibility, security review and complete user and developer guides. |
 | 1.0.0 | Production readiness only after every phase passes. Verify the complete workflow, public demo, installer and documentation. |
 
-## Gates for each phase
+## Acceptance
 
-1. Exercise each feature and integrate it with all earlier workflows. Preserve original files, attribution, confidentiality and backward compatibility.
-2. Run lint, types, build, reference and browser tests. Inspect the interface. Exercise negative paths, export and reopen outputs with an independent reader when available. Resolve critical and high-priority defects.
-3. Update tests, evidence, screenshots, documentation, changelog and version. Review the complete diff, dependencies, notices and release archive. Use authorized fictional examples only.
-4. Verify account ownership and the target repository. Publish the reviewed commit, verify CI and the deployed Pages demo, then tag that exact commit and publish its tested package with a checksum.
-5. Download the public package, verify the digest and run it again. Record results, limitations and the next task before advancing.
+Phase 1 has [23 individually testable criteria](TESTING.md). Each phase must pass the [release checklist](RELEASE_CHECKLIST.md) before the next one starts. See [current tasks](TASKS.md) for owners, dependencies and handoffs.

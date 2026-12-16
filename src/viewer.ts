@@ -10,6 +10,13 @@ const stage = el("stage"),
   paper = el("paper"),
   divider = el("divider"),
   box = el("box");
+// Keep one complete raster beneath the detail tile. A separate sibling keeps
+// the detail layer and its swipe divider independent of the fallback.
+const preview = document.createElement("div");
+preview.id = "paperPreview";
+preview.hidden = true;
+preview.setAttribute("aria-hidden", "true");
+paper.before(preview);
 const clamp = (n: number, a: number, b: number) => Math.max(a, Math.min(n, b));
 const buttons = document.querySelectorAll<HTMLButtonElement>("[data-mode]");
 const percent = (value: number) => value * 100 + "%";
@@ -48,19 +55,16 @@ function clear() {
   job?.abort();
   clearTimeout(timer);
   paper.replaceChildren();
+  preview.replaceChildren();
   stage.dataset.ready = "false";
 }
 function clip() {
   divider.style.left = percent(fraction);
   divider.setAttribute("aria-valuenow", String(Math.round(fraction * 100)));
-  const layer = paper.querySelector<HTMLCanvasElement>(".incoming");
-  if (layer) {
-    const r = layer.getBoundingClientRect(),
-      left = stage.getBoundingClientRect().left;
-    layer.style.clipPath =
-      "inset(0 0 0 " +
-      percent(clamp((stage.clientWidth * fraction + left - r.left) / r.width, 0, 1)) +
-      ")";
+  const dividerX = stage.getBoundingClientRect().left + stage.clientWidth * fraction;
+  for (const layer of stage.querySelectorAll<HTMLCanvasElement>("canvas.incoming")) {
+    const r = layer.getBoundingClientRect();
+    layer.style.clipPath = "inset(0 0 0 " + percent(clamp((dividerX - r.left) / r.width, 0, 1)) + ")";
   }
 }
 function locate() {
@@ -73,7 +77,9 @@ function locate() {
   h = d.h * scale;
   x = w <= W ? (W - w) / 2 : clamp(x, W - w - 12, 12);
   y = h <= usableH ? (usableH - h) / 2 : clamp(y, usableH - h - 12, 12);
-  Object.assign(paper.style, { width: w + "px", height: h + "px", left: x + "px", top: y + "px" });
+  const rect = { width: w + "px", height: h + "px", left: x + "px", top: y + "px" };
+  Object.assign(paper.style, rect);
+  Object.assign(preview.style, rect);
   btn("zoom").textContent = Math.round(z * 100) + "%";
   btn("minus").disabled = z <= 0.5;
   btn("plus").disabled = z >= 24;
@@ -131,6 +137,14 @@ async function paint() {
     } else
       part.append(await raster(s, area, signal, mode === "original" ? view?.original : view?.incoming));
     signal.throwIfAborted();
+    // Promote the old fit layer only when replacing it with a partial tile.
+    // Moving the node reuses its bounded pixel buffers, even on long drags.
+    if (left === 0 && top === 0 && rw === w && rh === h) {
+      part.dataset.whole = "true";
+      preview.replaceChildren();
+    } else if (paper.firstElementChild?.hasAttribute("data-whole")) {
+      preview.replaceChildren(paper.firstElementChild);
+    }
     paper.replaceChildren(part);
     if (mode === "swipe") clip();
     stage.dataset.ready = "true";
@@ -233,7 +247,7 @@ function setMode(choice: Mode, reset = false) {
   }
   el("legend").hidden = choice !== "changes";
   el("swipeKey").hidden = divider.hidden = choice !== "swipe";
-  paper.hidden = false;
+  preview.hidden = paper.hidden = false;
   message("Rendering…");
   notify();
   if (reset || !compatible() || z === 1) fit();
@@ -277,6 +291,7 @@ btn("zoom").onclick = btn("fit").onclick = () => fit();
 btn("width").onclick = () => fit(true);
 btn("rotate").onclick = () => {
   if (visible()) {
+    clear();
     angle = (angle + 90) % 360;
     notify();
     fit();

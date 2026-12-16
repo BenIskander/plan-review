@@ -465,7 +465,17 @@ test("Alignment math · two independent references, held-out check, bounds and d
         { x: 2, y: 1 },
       ],
     );
-    return { value, wrong, frames, throws, invalid, shift, boundary: check(103, 384, 5.00001).valid };
+    return {
+      value,
+      wrong,
+      frames,
+      throws,
+      invalid,
+      shift,
+      boundary: check(103, 384, 5).valid,
+      below: check(103, 384, 4.999).valid,
+      unit: check(101, 380, 1).valid,
+    };
   });
   expect(out.value.valid).toBe(true);
   expect(out.value.fit.error).toBeLessThan(1e-9);
@@ -473,6 +483,8 @@ test("Alignment math · two independent references, held-out check, bounds and d
   expect(out.wrong.valid).toBe(false);
   expect(out.wrong.fit.error).toBeCloseTo(5, 9);
   expect(out.boundary).toBe(true);
+  expect(out.below).toBe(false);
+  expect(out.unit).toBe(true);
   expect(out.shift).toEqual({ a: 1, b: 0, x: 10, y: 4 });
   expect(out.throws).toBe(true);
   expect(out.invalid.every((v) => !v)).toBe(true);
@@ -550,6 +562,13 @@ test("Alignment · cropped, rotated, resized print reveals the moved wall offlin
   const rotated = await loc(p, "paper").boundingBox();
   expect(rotated.width / rotated.height).toBeCloseTo(fit.height / fit.width, 3);
   expect((await pixels(p)).blue).toBeGreaterThan(1000);
+  const corner = await p.locator("#paper canvas").evaluate((c) => {
+    const a = c.getContext("2d").getImageData(0, 0, 80, 80).data;
+    let hatch = 0;
+    for (let i = 0; i < a.length; i += 4) if (a[i] < 210 && a[i + 2] > a[i]) hatch++;
+    return hatch;
+  });
+  expect(corner).toBeGreaterThan(50);
   const csv = (await download(p)).trim().split("\n");
   const row = Object.fromEntries(csv[0].split(",").map((key, i) => [key, csv[1].split(",")[i]]));
   expect(row.alignment_original_page).toBe("1");
@@ -968,7 +987,10 @@ test("Management · 240 large sheets, automatic titles, register, bounded tiles 
   await expect(loc(p, "sheet")).toHaveText("E-239");
   for (let i = 0; i < 16; i++) await p.keyboard.press("=");
   await ready(p);
+  await expect(loc(p, "zoom")).toHaveText("2400%");
+  await expect(p.locator(".thumb canvas").first()).toBeVisible();
   const count = await p.locator(".thumb canvas").count();
+  expect(count).toBeGreaterThan(0);
   expect(count).toBeLessThan(20);
   const area = await p.locator("#paper canvas").evaluate((c) => c.width * c.height);
   expect(area).toBeLessThan(4010000);
@@ -1072,6 +1094,7 @@ print(json.dumps([row(p) for p in pages]))
   await click(p, "extract");
   await inspect(0, [plan[1], plan[7]]);
   await select(4);
+  await expect(p.locator("#downloads a")).toHaveCount(0);
   await click(p, "separate");
   await inspect(0, plan.slice(0, 4));
   await inspect(1, plan.slice(4));
@@ -1149,4 +1172,212 @@ test("Management · missing original register row, close tab, mixed title blocks
     }
     if (width <= 980) await p.keyboard.press("Escape");
   }
+});
+
+test("Extraction privacy · a link cannot retain a sheet omitted from the output", async ({ page: p }) => {
+  const hash = await digest("tests/fixtures/linked.pdf");
+  await multiple(p, ["linked.pdf"]);
+  await click(p, "pagesTool");
+  await click(p, "extract");
+  const [out] = await Promise.all([p.waitForEvent("download"), p.locator("#downloads a").click()]);
+  const check = execFileSync(
+    "python",
+    [
+      "-B",
+      "-c",
+      `
+from pypdf import PdfReader
+from pypdf.generic import IndirectObject, StreamObject
+import json,sys
+doc=PdfReader(sys.argv[1])
+objects=[doc.get_object(IndirectObject(n,0,doc)) for n in range(1,int(doc.trailer['/Size']))]
+print(json.dumps(dict(ids=[p.extract_text() for p in doc.pages],
+ pages=sum(hasattr(obj,'get') and obj.get('/Type')=='/Page' for obj in objects),
+ omitted=any(isinstance(obj,StreamObject) and b'D-002' in obj.get_data() for obj in objects),
+ links=sum(hasattr(obj,'get') and obj.get('/Subtype')=='/Link' for obj in objects))))
+`,
+      await out.path(),
+    ],
+    { encoding: "utf8" },
+  );
+  expect(JSON.parse(check)).toEqual({
+    ids: [expect.stringContaining("D-001")],
+    pages: 1,
+    omitted: false,
+    links: 0,
+  });
+  expect(await digest("tests/fixtures/linked.pdf")).toBe(hash);
+});
+
+test("Recovery · competing edits and forgotten projects survive stale navigation", async ({
+  page: p,
+  context,
+}) => {
+  await load(p);
+  await saveSession(p);
+  const reader = async () => {
+    const q = await context.newPage();
+    await q.goto(p.url());
+    await ready(q);
+    await click(q, "projects");
+    await q.locator("#recent button").first().click();
+    await expect(loc(q, "projectDialog")).toBeHidden();
+    await ready(q);
+    await expect(loc(q, "kind")).toHaveText("Local");
+    return q;
+  };
+  const b = await reader();
+  await click(p, "review");
+  await loc(p, "note").fill("Keep first decision");
+  await p.getByText("Save review").click();
+  await expect(loc(p, "projects")).toHaveAttribute("title", /Saved on this device/);
+  await row(b, 2).click();
+  await expect(loc(b, "noticeTitle")).toHaveText("Project changed", { timeout: 4000 });
+  await b.keyboard.press("Escape");
+  await click(b, "projects");
+  await loc(b, "projectName").fill("Separate workspace");
+  await click(b, "saveProject");
+  await expect(loc(b, "storageStatus")).toContainText("Project saved");
+  await expect(b.locator("#recent > div")).toHaveCount(2);
+  await b.keyboard.press("Escape");
+  await b.close();
+  const c = await context.newPage();
+  await c.goto(p.url());
+  await ready(c);
+  await click(c, "projects");
+  await c.locator("#recent button").filter({ hasText: "Test drawings" }).click();
+  await expect(loc(c, "projectDialog")).toBeHidden();
+  await ready(c);
+  await expect(loc(c, "kind")).toHaveText("Local");
+  expect(await download(c)).toContain("Keep first decision");
+  await click(p, "projects");
+  p.once("dialog", async (d) => {
+    await d.accept();
+  });
+  await p.locator("#recent > div").filter({ hasText: "Test drawings" }).getByText("Forget").click();
+  await expect(p.locator("#recent > div")).toHaveCount(1);
+  await row(c, 1).click();
+  await expect(loc(c, "noticeTitle")).toHaveText("Project changed", { timeout: 4000 });
+  await c.keyboard.press("Escape");
+  await click(c, "projects");
+  await expect(c.locator("#recent > div")).toHaveCount(1);
+  await expect(loc(c, "recent")).not.toContainText("Test drawings");
+  await c.close();
+});
+
+test("Recovery · switching sets locks the outgoing review until replacement is ready", async ({
+  page: p,
+}) => {
+  await load(p);
+  let resume;
+  const gate = new Promise((resolve) => {
+    resume = resolve;
+  });
+  await p.route("**/samples/addendum.pdf", async (route) => {
+    await gate;
+    await route.continue();
+  });
+  const request = p.waitForRequest("**/samples/addendum.pdf");
+  await click(p, "example");
+  await request;
+  try {
+    await loc(p, "details").evaluate((el) => el.click());
+    await expect(loc(p, "inspector")).toBeHidden({ timeout: 1000 });
+  } finally {
+    resume();
+  }
+  await expect(loc(p, "kind")).toHaveText("Demo");
+  await ready(p);
+  await click(p, "details");
+  await expect(loc(p, "inspector")).toBeVisible();
+});
+
+test("OCR failure · a missing model releases the control and a retry survives closing Find", async ({
+  page,
+  context,
+}) => {
+  const p = await context.newPage();
+  const problems = [];
+  p.on("pageerror", (e) => problems.push(e.name));
+  p.on("console", (m) => {
+    if (
+      m.type() === "error" &&
+      !(m.location().url.endsWith("eng.traineddata.gz") && m.text().includes("404"))
+    )
+      problems.push(m.type());
+  });
+  await p.goto(page.url());
+  await ready(p);
+  await row(p, 4).click();
+  await ready(p);
+  await click(p, "find");
+  const model = "**/eng.traineddata.gz";
+  const workersBefore = p.workers().length;
+  await p.route(model, (r) => r.fulfill({ status: 404, body: "" }));
+  await click(p, "ocr");
+  await expect(loc(p, "readNote")).toContainText("OCR unavailable", { timeout: 12000 });
+  await expect(loc(p, "ocr")).toBeEnabled();
+  await expect.poll(() => p.workers().length).toBe(workersBefore);
+  await p.unroute(model);
+  await click(p, "ocr");
+  await p.keyboard.press("Escape");
+  await click(p, "find");
+  await expect(loc(p, "readNote")).toContainText("Check against", { timeout: 60000 });
+  await loc(p, "allText").fill("ARCHITECTURAL BACKGROUND");
+  await expect.poll(() => p.workers().length).toBe(workersBefore);
+  await expect(p.locator("#hits button").filter({ hasText: "addendum.pdf · p. 5" })).toContainText("OCR");
+  expect(problems).toEqual([]);
+  await p.close();
+});
+
+test("Long pan · full-sheet preview fills newly exposed paper and resets across sheets", async ({
+  page: p,
+}) => {
+  await click(p, "focus");
+  await ready(p);
+  const preview = loc(p, "paperPreview");
+  await expect(preview.locator("canvas")).toHaveCount(1);
+  const old = await preview.locator("canvas").elementHandle();
+  await p.mouse.move(560, 480);
+  await p.mouse.down();
+  await p.mouse.move(992, 480, { steps: 24 });
+  const view = await p.evaluate(() => {
+    const stage = document.getElementById("stage").getBoundingClientRect();
+    const paper = document.getElementById("paper").getBoundingClientRect();
+    const c = document.querySelector("#paperPreview canvas");
+    const b = c.getBoundingClientRect();
+    return {
+      covers:
+        b.left <= stage.left + 1 &&
+        b.right >= stage.right - 1 &&
+        b.top <= stage.top + 1 &&
+        b.bottom >= stage.bottom - 50,
+      dx: Math.abs(b.x - paper.x) + Math.abs(b.y - paper.y),
+      width: b.width,
+      paper: paper.width,
+      pixels: c.width * c.height,
+    };
+  });
+  await p.mouse.up();
+  await ready(p);
+  expect(view.covers).toBe(true);
+  expect(view.dx).toBeLessThan(0.1);
+  expect(view.width).toBeCloseTo(view.paper, 1);
+  expect(view.pixels).toBeLessThan(4010000);
+  await mode(p, "incoming");
+  expect(await old.evaluate((c) => c.isConnected)).toBe(false);
+  await click(p, "fit");
+  await ready(p);
+  await mode(p, "swipe");
+  await click(p, "focus");
+  await ready(p);
+  await expect(preview.locator("canvas")).toHaveCount(2);
+  const clipped = preview.locator(".incoming");
+  const clip = await clipped.evaluate((c) => c.style.clipPath);
+  await loc(p, "divider").press("ArrowRight");
+  expect(await clipped.evaluate((c) => c.style.clipPath)).not.toBe(clip);
+  const prior = await preview.locator("canvas").first().elementHandle();
+  await row(p, 2).click();
+  await ready(p);
+  expect(await prior.evaluate((c) => c.isConnected)).toBe(false);
 });

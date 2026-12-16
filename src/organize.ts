@@ -23,10 +23,62 @@ export function parseRange(raw: string, count: number) {
   return pages;
 }
 
+type PDFLib = typeof import("pdf-lib");
+class UnsafeCopy extends Error {}
+
+// copyPages follows indirect references recursively. A link's destination or
+// even an annotation's /P backreference could embed an unselected sheet.
+// Modify only the temporary export document. Keep drawing streams, shared
+// resources, paper geometry and ordinary visual markup.
+const drawingKeys = new Set([
+  "Type",
+  "Parent",
+  "Resources",
+  "Contents",
+  "Group",
+  "Rotate",
+  "UserUnit",
+  "MediaBox",
+  "CropBox",
+  "TrimBox",
+  "BleedBox",
+  "ArtBox",
+  "Annots",
+]);
+const interactive = new Set(["Link", "FileAttachment", "RichMedia", "Movie", "Sound", "Screen", "3D"]);
+function preparePage(page: import("pdf-lib").PDFPage, { PDFName, PDFDict }: PDFLib) {
+  const { node } = page;
+  for (const key of node.keys()) if (!drawingKeys.has(key.decodeText())) node.delete(key);
+  const annotations = node.Annots();
+  if (!annotations) return;
+  const keep = node.context.obj([]);
+  for (let i = 0; i < annotations.size(); i++) {
+    const annot = annotations.lookup(i, PDFDict);
+    if (interactive.has(annot.lookup(PDFName.of("Subtype"), PDFName).decodeText())) continue;
+    const copy = annot.clone();
+    for (const key of ["P", "A", "AA", "Dest", "Popup", "Parent", "Kids", "IRT", "FS", "AF", "Metadata"])
+      copy.delete(PDFName.of(key));
+    keep.push(node.context.register(copy));
+  }
+  if (keep.size()) node.set(PDFName.of("Annots"), keep);
+  else node.delete(PDFName.of("Annots"));
+}
+
+function verifyPages(doc: import("pdf-lib").PDFDocument, { PDFDict, PDFName }: PDFLib) {
+  // The visible page count alone cannot detect stray objects. Check all
+  // indirect pages against the exact references in the destination tree.
+  const expected = new Set(doc.getPages().map((page) => page.ref));
+  for (const [ref, object] of doc.context.enumerateIndirectObjects()) {
+    if (object instanceof PDFDict && object.lookup(PDFName.of("Type")) === PDFName.of("Page")) {
+      if (!expected.delete(ref)) throw new UnsafeCopy();
+    }
+  }
+  if (expected.size) throw new UnsafeCopy();
+}
+
 async function write(groups: Page[][]) {
-  const { PDFDocument }: typeof import("pdf-lib") = await import(
-    new URL("./vendor/pages.js", import.meta.url).href
-  );
+  const lib: PDFLib = await import(new URL("./vendor/pages.js", import.meta.url).href);
+  const { PDFDocument } = lib;
   const sources = new Map<Book, import("pdf-lib").PDFDocument>();
   for (const { book } of groups.flat())
     if (!sources.has(book)) {
@@ -39,9 +91,12 @@ async function write(groups: Page[][]) {
     const copies = new Map<Book, ReturnType<typeof doc.getPages>>();
     for (const book of new Set(group.map((p) => p.book))) {
       const indices = group.filter((p) => p.book === book).map((p) => p.index);
-      copies.set(book, (await doc.copyPages(sources.get(book)!, indices)).reverse());
+      const sourceDoc = sources.get(book)!;
+      for (const index of new Set(indices)) preparePage(sourceDoc.getPage(index), lib);
+      copies.set(book, (await doc.copyPages(sourceDoc, indices)).reverse());
     }
     for (const { book } of group) doc.addPage(copies.get(book)!.pop()!);
+    verifyPages(doc, lib);
     const bytes = await doc.save();
     result.push(new Blob([new Uint8Array(bytes)], { type: "application/pdf" }));
   }
@@ -161,7 +216,10 @@ export function organize(books: Book[], active: Book, current: number) {
     "undoPlan",
   ])
     btn(id).onclick = () => edit(id);
-  outputs.onchange = preview;
+  outputs.onchange = () => {
+    clear();
+    preview();
+  };
   async function exportPlan(action: string) {
     if (working) return;
     const indices = chosen();
@@ -183,8 +241,11 @@ export function organize(books: Book[], active: Book, current: number) {
         links.append(link);
       });
       status.textContent = "Ready to download. Save before closing.";
-    } catch {
-      status.textContent = "Unable to create this PDF. Check the source files. Originals are unchanged.";
+    } catch (error) {
+      status.textContent =
+        error instanceof UnsafeCopy
+          ? "Export stopped. The PDF contains linked page data that cannot be separated safely."
+          : "Unable to create this PDF. Check the source files. Originals are unchanged.";
     } finally {
       working = dialog.inert = false;
     }

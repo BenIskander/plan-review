@@ -64,7 +64,7 @@ Install Node.js 24 LTS or newer once. Download the release ZIP named **plan-revi
 
 ## What happens to your files
 
-The hosted demo downloads application assets and fictional examples from GitHub Pages. Selected PDFs and the register are processed in the browser. The application has no upload endpoint, analytics, external fonts or runtime CDN. It does not send or log selected file names, page content, extracted text or screenshots. By default, edits stay in the tab. Saving a project opts into IndexedDB storage of the source files, active pages, register, text recognized by OCR, bookmarks, review decisions and alignment. Browser storage is shared with other pages on the same origin and accessible to people using the same profile. Browser cleanup or quota limits can remove data or prevent saving. Use one editing session per project. Temporary zoom and page arrangements are excluded from recovery. Exported files may contain sensitive project information.
+The hosted demo downloads application assets and fictional examples from GitHub Pages. Selected PDFs and the register are processed in the browser. The application has no upload endpoint, analytics, external fonts or runtime CDN. It does not send or log selected file names, page content, extracted text or screenshots. By default, edits stay in the tab. Saving a project opts into IndexedDB storage of the source files, active pages, register, text recognized by OCR, bookmarks, review decisions and alignment. Browser storage is shared with other pages on the same origin and accessible to people using the same profile. Browser cleanup or quota limits can remove data or prevent saving. Use one editing session per project. If a second tab changes or forgets a project, a stale tab will stop saving. Save your work as a new copy or reopen the latest version. Temporary zoom and page arrangements are excluded from recovery. Exported files may contain sensitive project information.
 
 For offline work, use the release package and keep drawings outside the server folder. Follow your organization’s document-handling requirements.
 
@@ -77,7 +77,7 @@ For offline work, use the release package and keep drawings outside the server f
 
 ## Limits
 
-Use a current desktop Chrome or Edge browser. The parser supports one to three uppercase letters, a hyphen and three digits for IDs, with nonnegative integer revisions. Other title-block conventions, missing labels and scans need manual review. Titles require a single recognizable SHEET TITLE or DRAWING TITLE label. OCR is page-by-page and can miss small or angled text. Password-protected files need an unlocked copy. The page organizer targets static drawings. Interactive forms, layers, signatures, outlines and links may be lost. Verify generated PDFs before use.
+Use a current desktop Chrome or Edge browser. The parser supports one to three uppercase letters, a hyphen and three digits for IDs, with nonnegative integer revisions. Other title-block conventions, missing labels and scans need manual review. Titles require a single recognizable SHEET TITLE or DRAWING TITLE label. OCR is page-by-page and can miss small or angled text. Password-protected files need an unlocked copy. The page organizer targets static drawings. The page organizer drops link and file attachment annotations. Forms, layers, signatures and outlines may be lost. Shared resources may remain. For redaction, use a dedicated tool. Select only the rows intended for distribution and verify generated PDFs before use.
 
 Swipe and Changes require matching page geometry or a verified manual alignment. The two references must be separated by at least 10% of each shorter paper dimension and the third point must be at least 5% off the baseline. A passing check cannot prove correct sheet identity or compensate for a stretched or warped scan. Alignment does not calibrate measurements. Even matching page sizes can conceal a shift in the drawing origin. Printing, compression, scans and line weights may produce misleading differences. Large packages take time to index and must fit in browser memory. Confirm findings against the source documents.
 
@@ -111,7 +111,9 @@ The [five reference tests](samples/test_check_set.py) cover the supplied set and
 
 ## Roadmap
 
-Next is advanced comparison with overlay controls, automatic alignment proposals and reviewable change reports. See the [phase roadmap](ROADMAP.md), [changelog](CHANGELOG.md) and [development record](DEVELOPMENT.md) for subsequent work on markups, measurements, document control and visual search.
+Next is advanced comparison with overlay controls, automatic alignment proposals and reviewable change reports. See the [phase roadmap](ROADMAP.md), [changelog](CHANGELOG.md) and [development record](PROGRESS.md) for subsequent work on markups, measurements, document control and visual search.
+
+Developers can start with the [architecture](ARCHITECTURE.md), [test guide](TESTING.md) and [release checklist](RELEASE_CHECKLIST.md).
 
 ## Maintainer and credits
 

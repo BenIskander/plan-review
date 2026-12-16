@@ -8,6 +8,8 @@
 - Search all open PDFs, recognize labeled titles and run English OCR on selected scans. Export a register with missing and duplicate findings.
 - Assemble new static PDFs from page selections with previews and undo. Merge, split, insert, replace, extract, remove and reorder pages.
 - Save projects explicitly in the browser to enable recovery. Keep the offline launch address stable across restarts.
+- Guard concurrent saves, discard stale output links and strip references to excluded sheets from page copies. Check the PDF object tree before downloads. Recover from unavailable OCR resources.
+- Keep a full-sheet preview beneath the active detail tile during long drags when a fit view is available.
 - Added a 240-sheet fixture, known-transform checks, PDF round trips and browser tests for recovery, OCR, narrow screens and touch.
 
 ## [0.1.0](https://github.com/BenIskander/plan-review/releases/tag/v0.1.0)

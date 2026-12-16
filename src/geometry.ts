@@ -71,7 +71,16 @@ export function assess(
   const fit = { points: complete, transform, error, tolerance };
   if (!(tolerance >= 0.1 && tolerance <= 12))
     return { ...fail("Set tolerance between 0.1 and 12 pt."), fit };
-  if (error > tolerance) return { ...fail("Outside tolerance. Check all three point pairs."), fit };
+  // A check exactly at the limit can land a few floating-point units above it
+  // when the scaled coordinates and translation cancel. Keep the raw residual.
+  const magnitude = Math.max(
+    sizes[0].width,
+    sizes[0].height,
+    scaleOf(transform) * Math.max(sizes[1].width, sizes[1].height),
+  );
+  const roundoff = Math.min(1e-8, 32 * Number.EPSILON * magnitude);
+  if (error > tolerance + roundoff)
+    return { ...fail("Outside tolerance. Check all three point pairs."), fit };
   return { valid: true, fit, message: "Within tolerance. Verify the overlay before use." };
 }
 

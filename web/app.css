@@ -454,21 +454,27 @@ nav button[aria-pressed="true"] b {
 #stage.selecting {
   cursor: crosshair;
 }
-#paper {
+#paper,
+#paperPreview {
   position: absolute;
-  background: #fff;
-  box-shadow: 0 3px 14px #0d15276b;
   pointer-events: none;
   overflow: hidden;
 }
+#paperPreview {
+  background: repeating-linear-gradient(135deg, #c6d0da 0 3px, #dce3eb 3px 12px);
+  box-shadow: 0 3px 14px #0d15276b;
+}
 #paper > div,
-#paper canvas {
+#paper canvas,
+#paperPreview > div,
+#paperPreview canvas {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
 }
-#paper canvas {
+#paper canvas,
+#paperPreview canvas {
   display: block;
 }
 #busy,

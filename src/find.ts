@@ -1,4 +1,3 @@
-import type Tesseract from "tesseract.js";
 import { raster, type Sheet } from "./pdf.js";
 import { field } from "./review.js";
 import type { Book } from "./session.js";
@@ -7,8 +6,8 @@ import { btn, el } from "./viewer.js";
 const dialog = el("finder") as HTMLDialogElement;
 const input = el("allText") as HTMLInputElement;
 const note = el("readNote");
-const path = (name: string) => new URL("./vendor/ocr/" + name, import.meta.url).href;
-let running = false;
+let running: Sheet | undefined;
+let refresh: ((source: Sheet, message: string) => void) | undefined;
 
 // The OCR worker receives a bounded bitmap. Never trust its output as an ID.
 async function recognize(page: Sheet) {
@@ -22,23 +21,24 @@ async function recognize(page: Sheet) {
     { scale, w: page.width * scale, h: page.height * scale, x: 0, y: 0, angle: 0 },
     new AbortController().signal,
   );
-  const lib: typeof Tesseract = (await import(path("tesseract.esm.min.js"))).default;
-  const worker = await lib.createWorker("eng", 1, {
-    workerPath: path("worker.min.js"),
-    workerBlobURL: false,
-    corePath: path("core.js"),
-    langPath: path("").slice(0, -1),
-    cacheMethod: "none",
-    errorHandler: () => {},
+  const image = await new Promise<Blob>((resolve, reject) => {
+    canvas.toBlob((blob) => (blob ? resolve(blob) : reject(Error())), "image/png");
   });
+  // Own the OCR worker tree even when Tesseract cannot return an initialization
+  // handle (for example, interrupted model downloads or missing language data).
+  const worker = new Worker(new URL("./ocr.js", import.meta.url), { type: "module" });
+  let timer: number | undefined;
   try {
-    await worker.setParameters({
-      tessedit_pageseg_mode: lib.PSM.SPARSE_TEXT,
-      user_defined_dpi: String(Math.max(72, Math.round(scale * 72))),
+    return await new Promise<string>((resolve, reject) => {
+      const fail = () => reject(Error());
+      timer = window.setTimeout(fail, 120000);
+      worker.onerror = worker.onmessageerror = fail;
+      worker.onmessage = ({ data }) => (typeof data === "string" ? resolve(data) : fail());
+      worker.postMessage({ image, dpi: Math.max(72, Math.round(scale * 72)) });
     });
-    return (await worker.recognize(canvas)).data.text.trim();
   } finally {
-    await worker.terminate();
+    clearTimeout(timer);
+    worker.terminate();
   }
 }
 
@@ -150,29 +150,36 @@ export function find(
   btn("registerOut").onclick = () => register(books);
   const message =
     "English OCR runs locally on the current page. Verify recognized text against the drawing.";
-  note.textContent = running ? "Reading page…" : message;
+  note.textContent = !running ? message : running === page ? "Reading page…" : "Reading another page…";
+  refresh = (source, result) => {
+    // The user may have closed Find, switched documents or reopened it.
+    // Only show the previous page's excerpt if it is still the active page.
+    note.textContent = source === page ? result : message;
+    results();
+  };
   btn("ocr").onclick = async () => {
     if (running) return;
-    running = btn("ocr").disabled = true;
+    running = page;
+    btn("ocr").disabled = true;
     note.textContent = "Reading page…";
-    const same = btn("ocr").onclick;
+    let result = "OCR unavailable. Check the local language files or try a smaller page.";
     try {
       page.ocr = await recognize(page);
       save();
-      if (dialog.open && same === btn("ocr").onclick) {
-        note.textContent = page.ocr
-          ? "OCR · Check against the drawing. " + page.ocr.slice(0, 220)
-          : "No text recognized. Check the scan manually.";
-        results();
-      }
+      result = page.ocr
+        ? "OCR · Check against the drawing. " + page.ocr.slice(0, 220)
+        : "No text recognized. Check the scan manually.";
     } catch {
-      if (dialog.open)
-        note.textContent = "OCR unavailable. Check the local language files or try a smaller page.";
+      // Keep the previous text searchable if a second attempt failed.
     } finally {
-      running = btn("ocr").disabled = false;
+      running = undefined;
+      btn("ocr").disabled = false;
+      if (dialog.open) refresh?.(page, result);
     }
   };
   dialog.onclose = () => {
+    if (dialog.open) return;
+    refresh = undefined;
     btn("stars").onclick = btn("registerOut").onclick = btn("ocr").onclick = null;
     input.oninput = dialog.onclose = null;
     input.value = "";

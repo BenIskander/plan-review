@@ -6,6 +6,9 @@ import {
   recent,
   recover,
   forget,
+  ProjectConflict,
+  revisionOf,
+  type Revision,
   type Book,
   type Project,
   type Tab,
@@ -267,7 +270,8 @@ function choose(index: number, initial = false) {
   data.lastBase = lastBase;
   data.lastIncoming = lastIncoming;
   data.showingBase = showingBase;
-  void record();
+  // Reading a stored project must not invalidate another open copy's token.
+  if (!loading) void record();
   const r = rows()[index],
     pair = selectedBase(r, edit(index));
   const base = showingBase ? pages()[index] : pair === null ? undefined : data.original[pair];
@@ -330,13 +334,16 @@ function step(delta: number) {
 }
 btn("prev").onclick = () => step(-1);
 btn("next").onclick = () => step(1);
-let project: { id: string; name: string } | undefined;
+type ActiveProject = { id: string; name: string; revision: Revision; conflict?: boolean };
+let project: ActiveProject | undefined;
+const conflictMessage =
+  "Another tab updated or removed this project. Your edits are still open. Use Projects to save a new copy or reopen the latest saved version.";
 let queued = Promise.resolve(),
   generation = 0;
 let pending = 0,
   failed = false;
 function record(manual = false) {
-  if (!project || !data) return Promise.resolve();
+  if (!project || project.conflict || !data) return Promise.resolve();
   const current = project,
     turn = ++generation,
     active = data,
@@ -345,17 +352,25 @@ function record(manual = false) {
   btn("projects").title = "Saving on this device…";
   queued = queued.then(async () => {
     try {
-      await save(current.id, current.name, openTabs, active);
+      if (current.conflict) return;
+      current.revision = await save(current.id, current.name, openTabs, active, current.revision);
       if (generation === turn) {
         failed = false;
         btn("projects").title = "Saved on this device · " + current.name;
         btn("projects").classList.remove("failed");
         if (manual) el("storageStatus").textContent = "Project saved. Recovery is on.";
       }
-    } catch {
+    } catch (error) {
       if (project === current) {
         failed = true;
         btn("projects").classList.add("failed");
+        if (error instanceof ProjectConflict) {
+          current.conflict = true;
+          btn("projects").title = "Project changed. Save a new copy.";
+          el("storageStatus").textContent = conflictMessage;
+          if (!dialog("notice").open) note("Project changed", conflictMessage);
+          return;
+        }
         btn("projects").title = "Save failed. Keep this tab open.";
         el("storageStatus").textContent = "Could not save. Check browser storage. Keep this tab open.";
         if (!manual && !dialog("notice").open)
@@ -458,7 +473,10 @@ async function open(
   };
   for (const b of importer.querySelectorAll("button,input")) (b as HTMLButtonElement).disabled = true;
   btn("example").disabled = btn("open").disabled = true;
-  el("libraryBar").setAttribute("inert", "");
+  // Example, recovery and Add can load outside the modal importer. A review
+  // opened during that interval would point at a different sheet on completion.
+  const workspace = document.querySelectorAll<HTMLElement>("main, footer");
+  for (const area of workspace) area.inert = true;
   btn("add").disabled = btn("closeTab").disabled = true;
   try {
     update("Loading drawings…");
@@ -489,15 +507,18 @@ async function open(
     tabs = append ? [...tabs, ...next] : next;
     if (!append) {
       generation++;
-      project = saved ? { id: saved.id, name: saved.name } : undefined;
+      project = saved ? { id: saved.id, name: saved.name, revision: revisionOf(saved) } : undefined;
       failed = false;
       btn("projects").classList.remove("failed");
-      btn("projects").title = "Recent projects and session recovery";
+      btn("projects").title = saved
+        ? "Saved on this device · " + saved.name
+        : "Recent projects and session recovery";
     }
     importer.close();
     (el("importForm") as HTMLFormElement).reset();
     el("importMessage").textContent = "";
     activate(next[saved?.active ?? 0], !saved);
+    if (append) void record();
     if (!append) for (const t of previous) void release(t.tasks);
   } catch (error) {
     for (const t of next) void release(t.tasks);
@@ -518,7 +539,7 @@ async function open(
       btn("add").disabled =
       btn("closeTab").disabled =
         false;
-    el("libraryBar").removeAttribute("inert");
+    for (const area of workspace) area.inert = false;
   }
 }
 btn("closeTab").onclick = () => {
@@ -626,7 +647,7 @@ async function listRecent() {
           return;
         try {
           await queued;
-          await forget(item.id);
+          await forget(item);
           if (project?.id === item.id) {
             project = undefined;
             failed = false;
@@ -635,8 +656,12 @@ async function listRecent() {
             el("storageStatus").textContent = "Recovery is off.";
           }
           await listRecent();
-        } catch {
-          el("storageStatus").textContent = "Unable to remove this saved copy.";
+        } catch (error) {
+          el("storageStatus").textContent =
+            error instanceof ProjectConflict
+              ? "The saved copy changed. Check the refreshed list before removing it."
+              : "Unable to remove this saved copy.";
+          await listRecent();
         }
       };
       div.append(resume, remove);
@@ -650,11 +675,13 @@ async function listRecent() {
 btn("projects").onclick = () => {
   if (!data) return;
   field("projectName").value = project?.name ?? "";
-  el("storageStatus").textContent = failed
-    ? "Last save failed. Save another copy."
-    : project
-      ? "Recovery on · " + project.name
-      : "Recovery is off.";
+  el("storageStatus").textContent = project?.conflict
+    ? conflictMessage
+    : failed
+      ? "Last save failed. Save another copy."
+      : project
+        ? "Recovery on · " + project.name
+        : "Recovery is off.";
   dialog("projectDialog").showModal();
   void listRecent();
 };
@@ -665,10 +692,11 @@ btn("saveProject").onclick = async () => {
     return;
   }
   const prior = project;
-  project = { id: crypto.randomUUID(), name };
+  const copy: ActiveProject = { id: crypto.randomUUID(), name, revision: null };
+  project = copy;
   btn("saveProject").disabled = true;
   await record(true);
-  if (failed) project = prior;
+  if (failed && project === copy) project = prior;
   await listRecent();
   btn("saveProject").disabled = false;
 };
@@ -692,7 +720,7 @@ el("importForm").onsubmit = (e) => {
   void open(false, Array.from(field("newFile").files ?? []), file("oldFile"), file("regFile"));
 };
 function inspect() {
-  if (!data || showingBase) return;
+  if (!data || showingBase || loading) return;
   const r = rows()[selected],
     d = decisions.get(selected);
   el("inspectTitle").textContent = "Review incoming page " + (selected + 1);

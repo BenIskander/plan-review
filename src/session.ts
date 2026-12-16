@@ -62,6 +62,7 @@ export type Project = {
   id: string;
   name: string;
   updated: number;
+  revision?: string;
   version: 1;
   active: number;
   tabs: Snapshot[];
@@ -138,7 +139,11 @@ export async function readTab(
     throw err;
   }
 }
-type Info = Pick<Project, "id" | "name" | "updated">;
+type Info = Pick<Project, "id" | "name" | "updated" | "revision">;
+export class ProjectConflict extends Error {}
+// Pre-token schema 1 records use their timestamp until the first successful edit.
+export const revisionOf = (info: Info) => info.revision ?? info.updated;
+export type Revision = ReturnType<typeof revisionOf> | null;
 // Small recent-project entries are separate so listing them never loads PDF bytes.
 function access<T>(mode: IDBTransactionMode, run: (tx: IDBTransaction) => IDBRequest<T>) {
   return new Promise<T>((resolve, reject) => {
@@ -171,23 +176,51 @@ export const recover = async (id: string) => {
   if (project?.version !== 1 || !project.tabs[project.active]) throw Error();
   return project;
 };
-export const forget = (id: string) =>
-  access("readwrite", (tx) => {
-    tx.objectStore("recent").delete(id);
-    return tx.objectStore("projects").delete(id);
+// IndexedDB serializes overlapping read/write transactions across browser tabs.
+// Compare inside the same transaction as the write. Only a new ID expects null.
+async function writeCurrent(id: string, expected: Revision, write: (tx: IDBTransaction) => void) {
+  let conflict = false;
+  await access("readwrite", (tx) => {
+    const check: IDBRequest<Info | undefined> = tx.objectStore("recent").get(id);
+    check.onsuccess = () => {
+      const actual = check.result ? revisionOf(check.result) : null;
+      if (actual !== expected) {
+        conflict = true;
+        return;
+      }
+      try {
+        write(tx);
+      } catch {
+        // A synchronous cloning error must roll back both stores as well.
+        tx.abort();
+      }
+    };
+    return check;
   });
-export function save(id: string, name: string, tabs: Tab[], active: Tab) {
+  if (conflict) throw new ProjectConflict();
+}
+export const forget = (item: Info) =>
+  writeCurrent(item.id, revisionOf(item), (tx) => {
+    tx.objectStore("recent").delete(item.id);
+    tx.objectStore("projects").delete(item.id);
+  });
+export async function save(id: string, name: string, tabs: Tab[], active: Tab, expected: Revision) {
   const updated = Date.now();
+  const revision = crypto.randomUUID();
   const data: Project = {
     version: 1,
     id,
     name,
     updated,
+    revision,
     active: tabs.indexOf(active),
     tabs: tabs.map(snapshot),
   };
-  return access("readwrite", (tx) => {
-    tx.objectStore("recent").put({ id, name, updated });
-    return tx.objectStore("projects").put(data);
+  await writeCurrent(id, expected, (tx) => {
+    tx.objectStore("recent").put({ id, name, updated, revision });
+    const store = tx.objectStore("projects");
+    if (expected === null) store.add(data);
+    else store.put(data);
   });
+  return revision;
 }

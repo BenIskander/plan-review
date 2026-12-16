@@ -2,6 +2,7 @@
 from pathlib import Path
 
 from pypdf import PdfWriter
+from pypdf.annotations import Link
 from pypdf.generic import DecodedStreamObject, DictionaryObject, NameObject, RectangleObject
 
 OUT = Path(__file__).with_name("fixtures")
@@ -111,3 +112,10 @@ for n in range(1, 241):
     body.set_data(written + bar.encode("ascii"))
     p.replace_contents(body)
 large.write(OUT / "large.pdf")
+
+# A link whose destination must not pull a second page into an extraction.
+linked = PdfWriter()
+page(linked, "D-001", 0)
+page(linked, "D-002", 1)
+linked.add_annotation(0, Link(rect=(120, 140, 170, 190), target_page_index=1))
+linked.write(OUT / "linked.pdf")
