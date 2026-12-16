@@ -84,8 +84,9 @@ function describe(tab: Tab, index: number, batch: boolean) {
     skip = "Verify identity and revision";
   else if (!fit && !aligned(base, next)) skip = "Different page geometry · Align before comparing";
   const source = manual ? "Manual pair" : corrected ? "Verify pair" : "Label match";
-  page.status =
-    (skip ? "Skipped · " + skip : source + " · " + r.status + (held ? " · " + d!.action : "")) + change;
+  const warning = tab.result.issues.length ? "Verify base/register · " : "";
+  const review = (held ? d!.action + " · " : "") + source + " · " + r.status;
+  page.status = (skip ? "Skipped · " + skip : warning + review) + change;
   if (skip) page.alignment = "Unchecked";
   return { page, base, next, fit, skip };
 }

@@ -277,7 +277,7 @@ export async function reportPDF(
     const { text, bar, w, h } = pageLayout(page, ++detail, "DRAWING COMPARISON   /   OVERLAY");
     text(item.id || "Unknown sheet", 24, 57, 17, w - 304, navy, bold);
     text(ref(item), w - 266, 56, 11, 246, blue, bold);
-    text(item.status + "   /   " + (item.alignment || "No alignment evidence"), 24, 76, 10, w - 48, ink);
+    text((item.alignment || "No alignment evidence") + "   /   " + item.status, 24, 76, 10, w - 48, ink);
     const c = counts(item);
     text(
       "Regions    /    Added " +

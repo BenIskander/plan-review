@@ -19,6 +19,7 @@ Critical and high defects block release. A correction remains open until an inde
 | PR-13 | Medium | Border lines could indicate a perfect fit with the interior shifted by 65 pt. | Reject frame-only matches and require central line evidence. Closed after single, split, double, title strip and translated-model verification. Inspect proposals manually for repeated patterns. |
 | PR-14 | Low | Region counts clipped at 320 px. | Wrap region details. Closed after testing widths from 320 to 1024 px. |
 | PR-15 | Medium | Fractionally offset stacked panes produced an 11.192 pt residual from equal touch picks at 320 by 810. | Use whole CSS pixel offsets between panes. Assert zero residual on the same input. Closed after independent verification at ten viewport sizes. |
+| PR-16 | Medium | A single comparison omitted a known base/register warning. | Put register uncertainty and holds before routine status text. Show alignment first in each PDF overlay header. Closed after independently checking incomplete, conflicting and valid registers in Chromium, CSV and both PDF pages. |
 
 ## Scope limits
 

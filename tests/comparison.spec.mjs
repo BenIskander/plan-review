@@ -367,6 +367,16 @@ test("Comparison batch · stale sheets, duplicate labels, incompatible crops and
   await p.click("#compareClose");
   await load(p, "absent.csv");
   await view(p);
+  const notice = "Verify base/register";
+  await expect(p.locator("#compareMessage")).toContainText(notice);
+  const unverified = readReport(await report(p, "CSV"), "CSV");
+  expect(unverified.every((r) => r.status.startsWith(notice))).toBe(true);
+  const reportPages = readReport(await report(p, "PDF"), "PDF");
+  expect(reportPages).toHaveLength(2);
+  for (const page of reportPages) {
+    expect(page.text).toContain(notice);
+    expect(page.text).toContain("Verify alignment");
+  }
   await p.check("#batch");
   const blocked = readReport(await report(p, "CSV"), "CSV");
   expect(blocked).toHaveLength(8);

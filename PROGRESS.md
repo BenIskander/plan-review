@@ -47,6 +47,8 @@ All [17 comparison criteria](TESTING.md) have passing evidence alongside the 23 
 - Six 1834 × 1310 overlays retained 43,245,720 decoded RGB bytes with deferred embedding. Eager embedding peaked at 7,207,620 bytes and retained zero at save. This metric covers the image embedder, excluding compressed data and other browser memory.
 - Two reviewers saved a project with v0.2.0, switched builds on the same origin, and reopened it. A saved hold, bookmark, manual note, alignment and tolerance were retained. One review CSV matched all 858 characters. Batch export skipped the held revision. Requests during an independent batch remained local to the serving origin.
 
+An independent distribution audit caught a missing register warning on individual comparisons (PR-16). The extended regression failed on both Chrome and Edge against the first local ZIP. Discard that candidate for distribution. The corrected build keeps the warning in the viewer, CSV and both PDF pages, even when the sheet is held.
+
 ### Resume
 
 Verify the candidate archive, CI, Pages deployment, public release and independent download as described in [release gates](RELEASE_CHECKLIST.md). Do not enter Phase 3 until these steps pass.
