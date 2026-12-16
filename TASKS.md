@@ -31,7 +31,7 @@ Published v0.3.0 after verification of the 17 comparison criteria and the prior 
 
 ## Phase 3 · Professional markups
 
-Work on development/professional-markups only. Keep v0.3.0 live. The shared [types](src/mark-types.ts) use upright paper points and clockwise angles. Preserve previous projects with optional fields.
+Published v0.4.0 after all 28 acceptance criteria and 12 release gates passed. The shared [types](src/mark-types.ts) use upright paper points and clockwise angles. Preserve previous projects with optional fields.
 
 | Owner | Files | Deliverable |
 | --- | --- | --- |

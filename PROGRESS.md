@@ -56,7 +56,7 @@ An independent distribution audit caught a missing register warning on individua
 - The [live site](https://beniskander.github.io/plan-review/) passed all 33 signed-out cases. All 74 files matched after normalizing text line endings. An anonymous [download](https://github.com/BenIskander/plan-review/releases/download/v0.3.0/plan-review-v0.3.0.zip) matched the published checksum and all 74 extracted files. SHA-256 `0f7f367602852541424f2206bd92fcfd1d7bf794c61eb8adbc3726be1755ad03`. Repeated all 33 tests on that download. Tested the Windows launchers by directing the desktop handoff URL to a clean browser.
 - Check the source sheets before relying on change suggestions. See the [comparison guide](README.md) for coverage, filters, simplified PDF text and image limits. Markups, scale calibration, physical printing and hardware tablet verification remain outside these results.
 
-## Phase 3 · v0.4.0 candidate
+## Phase 3 · v0.4.0 published
 
 The [28 markup criteria](TESTING.md) extend the 40 previous checks. The lead integrated the page model, validation, history, tool library, properties, recovery and viewer. Separate specialists built interactive drawing, SVG rendering and PDF input/output. Independent engineers tested the tools, release package requirements, PDF results, field workflows, privacy and migration.
 
@@ -68,6 +68,13 @@ The [28 markup criteria](TESTING.md) extend the 40 previous checks. The lead int
 
 All 28 acceptance rows have passing evidence. A clean install, lint, strict type checking, production build and five Python tests passed. A Windows lock interrupted one rebuild. The retry succeeded. After adding separate checks for Shift-constrained circles and rotated bounds the local suite passed all 98 browser executions without retries. Independent checks verified clip prevention at all four edges on both Chromium and Edge.
 
-### Resume
+### Published verification
 
-Verify the candidate archive, CI, live site, release and public download before moving to v0.5.0. Keep the current phase on its own branch until ready for distribution.
+- [v0.4.0](https://github.com/BenIskander/plan-review/releases/tag/v0.4.0) points to [c851ad4](https://github.com/BenIskander/plan-review/commit/c851ad42fb00a2ef6a3b801e386d5fa2b75615ed). All 28 Phase 3 criteria and 12 release gates passed. [Linux CI and Pages](https://github.com/BenIskander/plan-review/actions/runs/49747514189) passed. The prior releases remain available.
+- The final build passed five Python tests, lint, strict type checks, build and 98 Chromium executions on Windows and separately on Linux. First frame on the synthetic 248-page fixture took 467 ms at root and 434 ms at the project path. The candidate ZIP passed all 49 tests in each of Chromium, Chrome and Edge. Both Windows launch paths passed with a clean browser substituting for desktop handoff.
+- [The live viewer](https://beniskander.github.io/plan-review/) passed 49 signed-out tests. All 84 deployed files matched after text line ending normalization. The [public ZIP](https://github.com/BenIskander/plan-review/releases/download/v0.4.0/plan-review-v0.4.0.zip) and checksum were downloaded anonymously. SHA-256 `fbbeaa3b0b1d682bc61cb732365a8f76912677518c35fb0ba4ee328056b9577f`. All 84 extracted files matched and 49 tests passed again.
+- The earlier project format remains readable. Save through Projects for recovery. Dimensions remain paper values or manual text, without takeoff calibration. The PDF organizer requires a reopened flattened copy to include Plan Review marks. Physical prints and hardware tablet verification remain manual field checks.
+
+## Resume · Phase 4
+
+Develop v0.5.0 Advanced measurements and takeoffs on development/measurements-takeoffs. Begin with page-specific scale calibration, conflict handling and independent known-dimension fixtures before pricing or export. Keep v0.4.0 available until the new release passes all gates.
