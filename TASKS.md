@@ -132,7 +132,7 @@ The lead integrated the controls, preferences, save state, recovery guards and [
 
 ## Phase 9 · Projects and collaboration
 
-Active on development/project-collaboration after v0.9.0. All participants open their own byte-identical PDF. Sharing begins only inside a dedicated review room. Private markups, document bytes, filenames, project names, OCR and issue logs stay local. Use a separate overlay, with explicit copies to private markups. Persist saved workspaces and their organization independently from room access. Ship a static local mode and a separate optional same-origin self-hosted mode. No changes to public hosting.
+Published v0.10.0 after all 15 criteria and 12 release gates passed. All participants open their own byte-identical PDF. Sharing begins only inside a dedicated review room. Private markups, document bytes, filenames, project names, OCR and issue logs stay local. Use a separate overlay, with explicit copies to private markups. Persist saved workspaces and their organization independently from room access. Ship a static local mode and a separate optional same-origin self-hosted mode. No changes to public hosting.
 
 | Owner | Exclusive files | Dependencies and acceptance |
 | --- | --- | --- |
