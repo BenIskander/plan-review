@@ -1,0 +1,81 @@
+#stage,
+#sheets .row,
+#tabList button {
+  -webkit-touch-callout: none;
+}
+
+#workspaceMenuHost {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  width: 228px;
+  padding: 4px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  border: 1px solid var(--ws-line, #d4dce5);
+  border-radius: 7px;
+  background: var(--ws-surface, white);
+  color: var(--ws-text, #1b2c40);
+  box-shadow:
+    0 5px 18px #0e223738,
+    0 1px 4px #10233e28;
+  user-select: none;
+}
+
+#workspaceMenuHost::backdrop {
+  background: transparent;
+}
+
+#workspaceMenuTitle {
+  padding: 5px 9px 8px;
+  margin-bottom: 4px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--ws-line, #d4dce5);
+  color: var(--ws-muted, #516378);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+#workspaceMenu button {
+  display: flex;
+  justify-content: space-between;
+  text-align: left;
+  width: 100%;
+  height: auto;
+  min-height: 32px;
+  padding: 5px 8px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  font-weight: 500;
+  border-radius: 4px;
+}
+
+#workspaceMenu kbd {
+  color: var(--ws-muted, #516378);
+  font: 12px var(--mono);
+}
+
+#workspaceMenu button:enabled:hover {
+  background: var(--ws-hover, #edf3fa);
+}
+
+#workspaceMenu button:focus-visible {
+  outline: 2px solid var(--ws-accent, #105fb6);
+  outline-offset: -2px;
+  background: var(--ws-selected, #e7f2ff);
+}
+
+@media (any-pointer: coarse) {
+  #workspaceMenu button {
+    min-height: 44px;
+  }
+}
+
+@media (forced-colors: active) {
+  #workspaceMenu button:focus-visible {
+    outline-color: Highlight;
+  }
+}

@@ -1,0 +1,474 @@
+/* Workspace colors are independent of document colors. Keep the PDF, markup
+   appearances, status swatches and comparison keys in their original palette. */
+:root {
+  --ws-surface: #fff;
+  --ws-panel: #f5f8fb;
+  --ws-text: #1b2c40;
+  --ws-muted: #495d74;
+  --ws-line: #cad5e0;
+  --ws-hover: #e2ebf5;
+  --ws-selected: #e0efff;
+  --ws-accent: #0b559e;
+  --ws-field: #fff;
+  --ws-outline: #78899e;
+  --ws-focus: #0454ae;
+}
+
+.pageNum {
+  color: var(--ws-muted);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ws-surface: #182637;
+  --ws-panel: #203246;
+  --ws-text: #edf4fc;
+  --ws-muted: #bccde1;
+  --ws-line: #3f5770;
+  --ws-hover: #304862;
+  --ws-selected: #184369;
+  --ws-accent: #95ccff;
+  --ws-field: #101d2c;
+  --ws-outline: #708ba5;
+  --ws-focus: #ffcf76;
+  --ws-good: #7fe4c7;
+  --ws-caution: #ffd48b;
+  --ws-error: #ffb2ae;
+  --ws-backdrop: #101a27;
+  --navy: #101e2e;
+  --blue: var(--ws-accent);
+  --muted: var(--ws-muted);
+  --line: var(--ws-line);
+  color: var(--ws-text);
+
+  /* Shell and shared form elements */
+  dialog,
+  #dc[open],
+  #symbolDialog[open],
+  #index,
+  #markInspector,
+  #markTools,
+  #tInspector,
+  #symPanel,
+  #legend {
+    background-color: var(--ws-surface);
+    color: var(--ws-text);
+    border-color: var(--line);
+  }
+  dialog {
+    box-shadow:
+      0 0 0 1px var(--line),
+      0 15px 55px #030b14a6;
+  }
+  dialog::backdrop {
+    background-color: #050d1bb5;
+  }
+  :is(dialog, #dc, #symbolDialog) :is(input, textarea, select),
+  .search {
+    background-color: var(--ws-field);
+    border-color: var(--ws-outline);
+    color: var(--ws-text);
+  }
+  .search input {
+    color: inherit;
+    background-color: transparent;
+  }
+  .search:focus-within {
+    border-color: var(--ws-focus);
+  }
+  ::placeholder {
+    color: #a7b9cc;
+    opacity: 1;
+  }
+  dialog input::file-selector-button {
+    background-color: var(--ws-selected);
+    color: var(--ws-accent);
+  }
+  a,
+  #dc a,
+  #compareDownloads a {
+    color: var(--ws-accent);
+  }
+  button:where(:not(:disabled, .primary)):hover {
+    background-color: var(--ws-hover);
+  }
+  button:disabled {
+    opacity: 0.61;
+  }
+  #alignApply:disabled,
+  #symbolDialog button.primary:disabled {
+    color: var(--ws-muted);
+    background-color: var(--ws-panel);
+  }
+  #stage,
+  .pickSurface,
+  #markHost,
+  #compareViewport,
+  #takeCanvas,
+  #symCanvas,
+  #dcDrawing,
+  #proof {
+    background-color: var(--ws-backdrop);
+  }
+  .tools,
+  .info,
+  #libraryBar,
+  .paneBar,
+  .alignmentReadout,
+  #resultsHeading,
+  .takeBar,
+  .takeFoot,
+  .markBar,
+  .markFoot,
+  .issueHeading,
+  .issueFoot,
+  .issueThread article,
+  .symBar,
+  #symPanel #symCounts,
+  #dcModes,
+  .dcOptions,
+  .dcFoot {
+    background-color: var(--ws-panel);
+    border-color: var(--line);
+  }
+  .controls .bar,
+  nav b,
+  .steps b {
+    background-color: var(--line);
+  }
+  .modes,
+  #tabs {
+    background-color: var(--ws-field);
+    border-color: var(--line);
+  }
+  .modes button[aria-pressed="true"],
+  .steps [aria-pressed="true"]:not(.complete) b {
+    background-color: #155ead;
+    color: white;
+    border-color: #4b95de;
+  }
+  .info,
+  #libraryBar button,
+  #hits span,
+  .alignmentReadout strong,
+  .issueThread article p,
+  #symPanel label,
+  #symStatus {
+    color: var(--ws-text);
+  }
+  #tabList [aria-pressed="true"],
+  nav button[aria-pressed="true"] b,
+  .row[aria-current="true"],
+  #focus[aria-pressed="true"] {
+    background-color: var(--ws-selected);
+  }
+  #tabList [aria-pressed="true"],
+  #libraryBar #compare,
+  .eyebrow,
+  .meta small[data-state="CANDIDATE_REVISION"] {
+    color: var(--ws-accent);
+  }
+  .meta small,
+  .issueDates,
+  #symList span:nth-child(n + 3) {
+    color: var(--muted);
+  }
+  .row,
+  #legend em,
+  #outputRows option,
+  #tGroups div {
+    border-color: var(--line);
+  }
+  .row:hover:not([aria-current="true"]) {
+    background-color: var(--ws-hover);
+  }
+  :is(#review, #markup, #takeoff) {
+    background-color: var(--ws-surface);
+    border-color: var(--ws-outline);
+    color: var(--ws-accent);
+  }
+  :is(#review, #markup, #takeoff):hover:enabled {
+    background-color: var(--ws-hover);
+  }
+
+  /* Comparison, registration, measurement and markup tool states */
+  .commandBar [aria-pressed="true"],
+  .steps [aria-pressed="true"],
+  .targetState,
+  #regions [aria-pressed="true"],
+  #compareDownloads,
+  #autoAlign,
+  #tTools button[aria-pressed="true"],
+  #tList button[aria-pressed="true"],
+  #tFinish:not(:disabled),
+  #tScale,
+  #cResult,
+  #markDialog #markTools button[aria-pressed="true"],
+  #markDialog button[aria-pressed="true"],
+  #markDialog #mIssues[aria-pressed="true"],
+  #symbolDialog button[aria-pressed="true"] {
+    background-color: var(--ws-selected);
+    color: var(--ws-accent);
+    border-color: #639ad1;
+  }
+  .steps .complete b {
+    background-color: #086e5e;
+  }
+  #markInspector h3,
+  #markInspector summary {
+    background-color: var(--ws-panel);
+  }
+  #markDialog output,
+  .issueBody h3,
+  .checks label:last-child,
+  [data-kind="Added"] {
+    color: var(--ws-accent);
+  }
+  #markDialog #mDelete,
+  #tRemove,
+  #tDelete,
+  .tError,
+  .issueError,
+  #dcStatus[data-error="true"],
+  #symStatus[data-error="true"],
+  #importMessage,
+  #alignRemove,
+  #alignResult[data-state="fail"],
+  .checks label:first-child,
+  [data-kind="Removed"],
+  .meta small:is([data-state="DUPLICATE"], [data-state="STALE"]) {
+    color: var(--ws-error);
+  }
+  #libraryBar button.failed {
+    color: var(--ws-error);
+    background-color: #532c32;
+  }
+  #alignResult[data-state="pass"],
+  .issueDates:is(strong),
+  .tTotal strong,
+  .meta small[data-state="NEW"] {
+    color: var(--ws-good);
+  }
+  #align[data-applied="true"],
+  .targetState.done,
+  #tRatio,
+  #tDetail:not(:empty),
+  #takeoff.quantified,
+  #symPanel #symYes,
+  #dcRows tr[data-mode="replace"] select {
+    background-color: #123f3b;
+    color: var(--ws-good);
+    border-color: #429b88;
+  }
+  #sourceWarning,
+  #bookmark[aria-pressed="true"],
+  .starred .pageNum,
+  .starred .pageNum::before,
+  .meta small:is([data-state="AMBIGUOUS"], [data-state="UNREADABLE"], [data-state="CHECK_BASE"]) {
+    color: var(--ws-caution);
+  }
+  #warning,
+  #cCheck,
+  #tRatio[data-alert="true"],
+  #dc #dcWarnings,
+  #dc #dcProblems,
+  #dcRows tr[data-mode="review"] select {
+    color: var(--ws-caution);
+    background-color: #48351e;
+    border-color: #c49646;
+  }
+
+  /* Issue list and status controls */
+  #issueHost,
+  #issueHost .iDrawer,
+  #iTable tbody tr:nth-child(odd) {
+    background-color: var(--ws-surface);
+    color: var(--ws-text);
+  }
+  #issueHost :is(.iBar, .iLegend, .iFoot, .iColumnBar),
+  #iTable tbody tr:nth-child(even),
+  #iTable thead th,
+  #iTable tbody .iGroup {
+    background-color: var(--ws-panel);
+    color: var(--ws-text);
+  }
+  #markDialog #issueHost :is(button, select),
+  #markDialog #iSearch {
+    color: var(--ws-text);
+    border-color: var(--line);
+    background-color: var(--ws-field);
+  }
+  #markDialog #issueHost button:hover:enabled,
+  #markDialog #iTable .iFirst button:hover:enabled,
+  #issueHost .iFields label:hover,
+  #iTable tbody tr:hover {
+    background-color: var(--ws-hover);
+  }
+  #markDialog #issueHost button[aria-pressed="true"],
+  #iTable thead th[aria-sort],
+  #iTable tbody tr.iSelected {
+    background-color: var(--ws-selected);
+    color: var(--ws-accent);
+    border-color: #639ad1;
+  }
+  #markDialog #issueHost :is(#iApplyColumns, #iExport) {
+    color: white;
+    background-color: #155ead;
+    border-color: #4b95de;
+  }
+  #markDialog #iTable thead button,
+  #markDialog #iTable .iFirst button,
+  #markDialog #iTable .iStatus {
+    background-color: transparent;
+    color: inherit;
+  }
+  #markDialog #iTable .iStatus:hover {
+    border-color: var(--ws-outline);
+  }
+  #issueHost .iDivider,
+  #iTable :is(td, th, .iFirst),
+  #iTable thead th {
+    border-color: var(--line);
+  }
+  #markDialog #iTable .iFirst button,
+  #iTable td:is([data-field="number"], [data-field="sheet"]),
+  #iTable .iPunch {
+    color: var(--ws-accent);
+  }
+  #iTable .iPriority {
+    color: var(--ws-caution);
+  }
+  #issueHost :is(.iSummary, .iExportNotice) {
+    color: var(--muted);
+  }
+  #legend i,
+  #issueHost .iDot,
+  .issueStatuses i,
+  #tList i {
+    box-shadow: 0 0 0 1px #fffa;
+  }
+
+  /* Document control and visual search */
+  #dc button:not(.primary),
+  #symbolDialog button:not(.primary) {
+    border-color: var(--line);
+  }
+  #dc #dcModes button,
+  #dcStats,
+  #dc td:last-child,
+  #dcRows tr[data-mode="skip"] input {
+    color: var(--muted);
+  }
+  #dc #dcModes button[aria-pressed="true"],
+  #dc #dcIndex button[aria-current="true"] {
+    color: var(--ws-accent);
+    background-color: var(--ws-selected);
+  }
+  #dc summary {
+    color: var(--ws-accent);
+  }
+  #dc th {
+    background-color: var(--ws-panel);
+    color: var(--ws-text);
+  }
+  #dc :is(th, td) {
+    border-color: var(--line);
+  }
+  #dcRows tr[data-mode="review"] {
+    background-color: #392e23;
+  }
+  #dcRows tr[data-mode="skip"],
+  #symStatusBox {
+    background-color: var(--ws-panel);
+    border-color: var(--line);
+  }
+  #symPanel #symSource {
+    background-color: var(--ws-field);
+  }
+  #symThumb:empty {
+    background-color: transparent;
+  }
+  #symPanel #symOptions,
+  #symList [aria-current="true"] {
+    color: var(--ws-accent);
+    background-color: var(--ws-selected);
+  }
+  #symPanel #symNo {
+    color: var(--ws-error);
+  }
+  #symPanel #symList [data-state="accepted"] {
+    border-color: var(--ws-good);
+  }
+  #symPanel #symList [data-state="rejected"] {
+    border-color: var(--ws-error);
+  }
+  #symPanel #symList [data-state="counted"] {
+    border-color: var(--ws-accent);
+  }
+}
+
+/* Keep keyboard focus inside clipped toolbars, tables and canvas viewports. */
+:root :is(button, input, select, textarea, a, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--ws-focus);
+  outline-offset: -2px;
+}
+:root
+  :is(
+    header,
+    footer,
+    .symHead,
+    .dcHead,
+    #tTools,
+    .pickSurface,
+    #stage,
+    #symCanvas,
+    #markHost,
+    #takeCanvas
+  ) {
+  --ws-focus: #ffcf76;
+}
+:root button.primary:focus-visible,
+:root .modes button[aria-pressed="true"]:focus-visible {
+  outline-color: white;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root *,
+  :root *::before,
+  :root *::after {
+    transition: none;
+    animation: none;
+    scroll-behavior: auto;
+  }
+}
+
+@media (forced-colors: active) {
+  /* Preserve the reviewed content when system colors replace UI colors. */
+  :is(
+    #paper,
+    #paperPreview,
+    .pickPaper,
+    .thumb,
+    #markHost > div,
+    #takeCanvas > div,
+    #takeCanvas [data-labels],
+    #comparePaper,
+    .symPaper,
+    #dcPaper,
+    #proof,
+    #legend i,
+    #tList i,
+    .iDot,
+    .issueStatuses i,
+    input[type="color"]
+  ) {
+    forced-color-adjust: none;
+  }
+  :root :is(button, input, select, textarea, a, summary, [tabindex]):focus-visible {
+    outline-color: Highlight;
+  }
+  :root button:is([aria-current="true"], [aria-pressed="true"]) {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}

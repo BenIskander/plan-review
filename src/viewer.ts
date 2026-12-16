@@ -33,6 +33,14 @@ let scale = 1,
   h = 1,
   job: AbortController | undefined,
   timer = 0;
+// Keep only two raw fit canvases in the same document, including the one
+// on screen. Marks are separate SVG and always reflect the current sheet.
+const recent: { sheet: Sheet; scale: number; canvas: HTMLCanvasElement }[] = [];
+let viewport = { W: 0, H: 0 },
+  widthMode = false;
+let tile:
+  | { left: number; top: number; right: number; bottom: number; scale: number; density: number }
+  | undefined;
 let selecting = false,
   dragging = false,
   start: Point | undefined;
@@ -55,6 +63,7 @@ export function message(s = "") {
 function clear() {
   job?.abort();
   clearTimeout(timer);
+  tile = undefined;
   paper.replaceChildren();
   preview.replaceChildren();
   stage.dataset.ready = "false";
@@ -90,14 +99,21 @@ export function refreshMarks() {
   svg.append(g);
   paper.append(svg);
 }
-function locate() {
-  const { W, H } = bounds();
+function locate(anchor?: Point) {
+  viewport = bounds();
+  const { W, H } = viewport;
   const d = frame() ?? dimensions(visible(), angle);
   const margin = W < 600 ? 14 : 32;
   const usableH = H - (compatible() ? 42 : 0);
-  scale = Math.max(0.01, Math.min((W - margin) / d.w, (usableH - margin) / d.h)) * z;
+  const fitScale = Math.max(0.01, Math.min((W - margin) / d.w, (usableH - margin) / d.h));
+  if (widthMode) z = clamp((W - 16) / (fitScale * d.w), 0.5, 24);
+  scale = fitScale * z;
   w = d.w * scale;
   h = d.h * scale;
+  if (anchor) {
+    x = W / 2 - anchor.x * w;
+    y = H / 2 - anchor.y * h;
+  }
   x = w <= W ? (W - w) / 2 : clamp(x, W - w - 12, 12);
   y = h <= usableH ? (usableH - h) / 2 : clamp(y, usableH - h - 12, 12);
   const rect = { width: w + "px", height: h + "px", left: x + "px", top: y + "px" };
@@ -120,8 +136,9 @@ async function paint() {
     top = Math.max(0, -y - 120);
   const rw = Math.min(w, W - x + 120) - left,
     rh = Math.min(h, H - y + 120) - top;
+  const density = devicePixelRatio;
   const factor = Math.min(
-    Math.max(1.65, devicePixelRatio),
+    Math.max(1.65, density),
     Math.sqrt(4_000_000 / (rw * rh)),
     8192 / rw,
     8192 / rh,
@@ -143,6 +160,10 @@ async function paint() {
   });
   try {
     const view = frame();
+    const whole = left === 0 && top === 0 && rw === w && rh === h;
+    // A detail view already retains a preview. Release detached fit canvases
+    // before allocating a large tile.
+    if (!whole || z !== 1) recent.length = 0;
     if ((mode === "swipe" || mode === "changes") && old && next) {
       const a = await raster(old, area, signal, view?.original),
         b = await raster(next, area, signal, view?.incoming);
@@ -157,12 +178,23 @@ async function paint() {
         }
         part.append(result);
       }
-    } else
+    } else if (whole && z === 1 && !view && !angle) {
+      const hit = recent.find((entry) => entry.sheet === s && entry.scale === area.scale);
+      const canvas = hit?.canvas ?? (await raster(s, area, signal));
+      signal.throwIfAborted();
+      const previous = recent.findIndex((entry) => entry.sheet === s);
+      if (previous !== -1) recent.splice(previous, 1);
+      recent.unshift({ sheet: s, scale: area.scale, canvas });
+      if (recent.length > 2) recent.pop();
+      part.append(canvas);
+    } else {
       part.append(await raster(s, area, signal, mode === "original" ? view?.original : view?.incoming));
+    }
     signal.throwIfAborted();
+    tile = { left, top, right: left + rw, bottom: top + rh, scale, density };
     // Promote the old fit layer only when replacing it with a partial tile.
     // Moving the node reuses its bounded pixel buffers, even on long drags.
-    if (left === 0 && top === 0 && rw === w && rh === h) {
+    if (whole) {
       part.dataset.whole = "true";
       preview.replaceChildren();
     } else if (paper.firstElementChild?.hasAttribute("data-whole")) {
@@ -181,12 +213,25 @@ async function paint() {
     }
   }
 }
-function refresh(delay = 0) {
+function refresh(delay = 0, anchor?: Point) {
   if (!visible()) return;
-  locate();
-  stage.dataset.ready = "false";
+  locate(anchor);
   job?.abort();
   clearTimeout(timer);
+  // A short pan can stay entirely in the last tile's 120 px margin.
+  if (
+    tile &&
+    tile.scale === scale &&
+    tile.density === devicePixelRatio &&
+    tile.left <= Math.max(0, -x) &&
+    tile.top <= Math.max(0, -y) &&
+    tile.right >= Math.min(w, viewport.W - x) &&
+    tile.bottom >= Math.min(h, viewport.H - y)
+  ) {
+    stage.dataset.ready = "true";
+    return;
+  }
+  stage.dataset.ready = "false";
   if (!delay) void paint();
   else timer = window.setTimeout(paint, delay);
 }
@@ -205,18 +250,15 @@ function areaMode(value: boolean) {
 export function fit(width = false) {
   if (!visible()) return;
   areaMode(false);
+  widthMode = width;
   z = 1;
   x = 0;
-  y = 0;
-  locate();
-  if (width) {
-    z = clamp((stage.clientWidth - 16) / w, 0.5, 24);
-    y = 8;
-  }
+  y = width ? 8 : 0;
   refresh();
 }
 export function zoom(factor: number, px = stage.clientWidth / 2, py = stage.clientHeight / 2) {
   if (!visible()) return;
+  widthMode = false;
   const nz = clamp(z * factor, 0.5, 24);
   x = px - ((px - x) * nz) / z;
   y = py - ((py - y) * nz) / z;
@@ -226,6 +268,7 @@ export function zoom(factor: number, px = stage.clientWidth / 2, py = stage.clie
 }
 function center(u: number, v: number, level: number) {
   const { W, H } = bounds();
+  widthMode = false;
   z = clamp(level, 0.5, 24);
   locate();
   x = W / 2 - w * u;
@@ -263,6 +306,8 @@ function setMode(choice: Mode, reset = false) {
     u = (W / 2 - x) / w,
     v = (H / 2 - y) / h;
   mode = choice;
+  if (registration || mode === "swipe" || mode === "changes" || recent[0]?.sheet.doc !== visible().doc)
+    recent.length = 0;
   areaMode(false);
   for (const button of buttons) {
     const key = button.dataset.mode!;
@@ -275,6 +320,7 @@ function setMode(choice: Mode, reset = false) {
   message("Rendering…");
   notify();
   if (reset || !compatible() || z === 1) fit();
+  else if (widthMode) refresh();
   else {
     locate();
     center(u, v, (z * oldRatio) / scale);
@@ -316,14 +362,33 @@ btn("width").onclick = () => fit(true);
 btn("rotate").onclick = () => {
   if (visible()) {
     clear();
+    recent.length = 0;
     angle = (angle + 90) % 360;
     notify();
     fit();
   }
 };
 new ResizeObserver(() => {
-  if (visible()) fit();
+  if (!visible()) return;
+  const { W, H } = bounds();
+  if (!W || !H || (W === viewport.W && H === viewport.H)) return;
+  // Keep the same paper point under the viewport center while changing
+  // panel widths. Stretch the current tile until the drag settles.
+  const anchor = { x: (viewport.W / 2 - x) / w, y: (viewport.H / 2 - y) / h };
+  refresh(document.documentElement.classList.contains("wsResizing") ? 120 : 60, anchor);
 }).observe(stage);
+// A move between monitors need not change the viewport's CSS dimensions.
+function watchDensity() {
+  matchMedia("(resolution: " + devicePixelRatio + "dppx)").addEventListener(
+    "change",
+    () => {
+      refresh();
+      watchDensity();
+    },
+    { once: true },
+  );
+}
+watchDensity();
 stage.onwheel = (e) => {
   if (!visible()) return;
   e.preventDefault();

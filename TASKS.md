@@ -113,3 +113,19 @@ Published v0.8.0 after all 11 criteria and 12 release gates passed. Use [upright
 The lead integrated the pattern matcher, viewport and fictional construction fixtures. Separate QA engineers own [geometry and accuracy](tests/symbol-accuracy.spec.mjs) and [field tests](tests/symbol-field.spec.mjs). Independent code, privacy and performance review measured the [indexed conversion](src/symbol-counts.ts), checked it against a brute-force reference and repeated worker startup and disposal tests. Independent UX review exercised zoom, touch, keyboard traversal, filtered pagination and identical filenames. Regression coverage includes [session and export checks](tests/symbol-session.spec.mjs) and [index equivalence](tests/symbol-index.spec.mjs).
 
 The release reviewer identified a numbering risk when adding earlier sheets to an existing register. The lead owns atomic register updates in src/symbol-counts.ts. An independent issue QA engineer owns tests/symbol-register.spec.mjs for sequential exports and project recovery.
+
+## Phase 8 · Workspace and performance
+
+Active on development/workspace-performance after v0.8.0. Preserve the classic default layout, accessible tool names, prior project formats and original paper colors. Work in exclusive files in the shared checkout. The lead owns integration and publication.
+
+| Owner | Scope | Dependencies and acceptance |
+| --- | --- | --- |
+| Lead | src/main.ts, src/workspace.ts, web/index.html, web/workspace.css, documentation and integration | Layout preferences, panel behavior, resizable boundaries, context properties, shortcuts, recovery, toolbar actions and discoverability. Keep settings independent of project data. |
+| Performance engineer | Read-only timing baseline then src/viewer.ts and tests/viewer-cache.spec.mjs | Benchmark the 248-page set, revisit, pan, zoom and memory. Improve measured bottlenecks without stale drawings or unbounded retained surfaces. |
+| Theme and accessibility specialist | web/theme.css only | Light, system and dark treatments on the shell and all tools. Apply dark mode via html[data-theme="dark"]. Preserve paper and all drawing color semantics. |
+| UX and interaction specialist | src/workspace-menu.ts and web/workspace-menu.css only | Pointer, keyboard and touch context menus for stage, sheet rows and tabs using lead callbacks. Respect disabled controls, focus and viewport. |
+| Independent inspectors | Separate tests and read-only inspections | Verify keyboard, desktop, tablet, high DPI, layout retention, accessibility, recovery, privacy and performance before releasing. |
+
+### Phase 8 verification
+
+The lead integrated the controls, preferences, save state, recovery guards and [layout checks](tests/workspace-layout.spec.mjs). The viewer engineer added [cache tests](tests/viewer-cache.spec.mjs). Separate testers supplied [construction workflows](tests/workspace-field.spec.mjs), [appearance and accessibility checks](tests/workspace-theme.spec.mjs) and [delayed recovery regressions](tests/workspace-recovery.spec.mjs). Independent engineering and privacy review remeasured the integrated application and verified delayed reads. Independent project recovery review covered multiple windows, failures, toolbar changes, layout resets and opt-in storage.

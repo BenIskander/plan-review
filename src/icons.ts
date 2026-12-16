@@ -1,6 +1,9 @@
 const paths: Record<string, string> = {
   align: "M12 2v6m0 8v6M2 12h6m8 0h6M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0M11 12h2",
   index: "M3 4h18v16H3z M10 4v16M6 8h1m-1 4h1m-1 4h1",
+  settings: "M3 6h5m4 0h9M3 12h11m4 0h3M3 18h3m4 0h11M8 4h4v4H8zM14 10h4v4h-4zM6 16h4v4H6z",
+  panel: "M3 4h18v16H3zM14 4v16M17 8h1m-1 4h1",
+  measure: "M3 15 15 3l6 6L9 21zM7 11l3 3m1-7 3 3m1-7 3 3",
   folder: "M3 18V5h7l2 3h8v3M3 19l3-8h16l-3 8z",
   download: "M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5",
   full: "M3 9V4h6m6 0h6v5m0 6v5h-6m-6 0H3v-5",
@@ -20,14 +23,16 @@ const paths: Record<string, string> = {
   next: "M9 5l7 7-7 7",
   close: "M6 6l12 12M6 18 18 6",
 };
+export function icon(name: string) {
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  svg.setAttribute("viewBox", "0 0 24 24");
+  svg.setAttribute("aria-hidden", "true");
+  const path = document.createElementNS(svg.namespaceURI, "path");
+  path.setAttribute("d", paths[name]);
+  svg.append(path);
+  return svg;
+}
 export function icons() {
-  for (const el of document.querySelectorAll<HTMLElement>("[data-icon]")) {
-    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-    svg.setAttribute("viewBox", "0 0 24 24");
-    svg.setAttribute("aria-hidden", "true");
-    const path = document.createElementNS(svg.namespaceURI, "path");
-    path.setAttribute("d", paths[el.dataset.icon!]);
-    svg.append(path);
-    el.prepend(svg);
-  }
+  for (const el of document.querySelectorAll<HTMLElement>("[data-icon]"))
+    el.prepend(icon(el.dataset.icon!));
 }

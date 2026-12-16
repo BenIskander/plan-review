@@ -6,6 +6,7 @@ If the browser does not open, copy the displayed loopback URL into a current Chr
 
 On other systems, run `node serve.mjs` from this folder and open the displayed URL.
 Use **Open PDFs** or drop PDFs onto the viewer. Additional files open as tabs.
+Choose **Workspace settings** in the header (Shift+W) to select a theme or pin tools. Use I for the index and P for sheet properties. Right-click, hold on touch or use Shift+F10 over a drawing, page row or document tab. Ctrl+S opens Projects for the first save. Reopen a saved copy in the same browser profile and address for recovery. Keep backups.
 Use **Align** for two references and a third independent check. **Find** includes
 on-device English OCR and a register export. **Pages** creates new static PDFs.
 Press **V** for Visual search. Open both samples/symbols-a.pdf and samples/symbols-b.pdf as incoming PDFs to try it.

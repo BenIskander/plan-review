@@ -1,0 +1,461 @@
+/* The index and properties leave the drawing canvas in the flex layout.
+   Narrow windows use one temporary panel instead of squeezing the paper. */
+#wsPins,
+#wsLaunch,
+#wsSlots,
+.wsFoot,
+.wsPanelHead,
+.wsPair,
+.wsIdentity,
+.wsScroll {
+  display: flex;
+  gap: 6px;
+}
+#wsPins {
+  margin-right: 4px;
+  gap: 2px;
+}
+#wsPins button,
+#wsSavedStatus {
+  color: #e5edf9;
+  padding: 0 8px;
+  gap: 6px;
+  font-size: 12px;
+}
+#wsPins svg {
+  width: 16px;
+  height: 16px;
+  color: #b0cef2;
+}
+#wsPropsToggle[aria-expanded="true"] {
+  color: white;
+  background: #31547d;
+}
+#wsSavedStatus {
+  font-size: 11.5px;
+  color: #afe3d3;
+}
+#wsSavedStatus::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  background: currentColor;
+  border-radius: 50%;
+}
+#wsSavedStatus[data-error="true"] {
+  color: #ffb5a2;
+}
+#wsSavedStatus[data-error="true"]::before {
+  border-radius: 0;
+}
+header .bar.wsDivider {
+  margin-inline: 1px;
+}
+#index {
+  position: relative;
+}
+#wsProps {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 var(--properties);
+  width: var(--properties);
+  max-width: 96vw;
+  border-left: 1px solid var(--ws-line);
+  background: var(--ws-surface);
+  color: var(--ws-text);
+  z-index: 5;
+}
+.wsScroll {
+  flex-direction: column;
+  gap: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  user-select: text;
+}
+.wsPanelHead {
+  align-items: center;
+  justify-content: space-between;
+  min-height: 48px;
+  padding: 6px 9px 6px 16px;
+  background: var(--ws-panel);
+  border-bottom: 1px solid var(--ws-line);
+}
+.wsPanelHead h2 {
+  margin: 0;
+  font-size: 14px;
+}
+.wsIdentity {
+  flex-direction: column;
+  gap: 2px;
+  padding: 17px 16px 12px;
+  overflow-wrap: anywhere;
+}
+#wsSource {
+  font-size: 12px;
+  color: var(--ws-muted);
+}
+#wsNumber {
+  font: 700 20px var(--mono);
+  color: var(--ws-accent);
+}
+#wsProps dl {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 8px 12px;
+  margin: 0 0 17px;
+  font-size: 12px;
+}
+#wsProps #wsMeta {
+  padding: 0 16px;
+}
+#wsProps dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+  text-align: right;
+  font-weight: 600;
+}
+#wsProps dt {
+  color: var(--ws-muted);
+}
+.wsSection {
+  border-top: 1px solid var(--ws-line);
+  padding: 15px 16px;
+}
+.wsSection h3 {
+  margin: 0 0 9px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ws-text);
+}
+.wsSection p {
+  font-size: 12px;
+  margin: 0 0 14px;
+  line-height: 1.55;
+  color: var(--ws-muted);
+  overflow-wrap: anywhere;
+}
+.wsSection button {
+  font-size: 12px;
+  border-color: var(--ws-line);
+  background: var(--ws-panel);
+  padding: 0 7px;
+  gap: 5px;
+  color: var(--ws-accent);
+}
+.wsSection :is(button:hover, button:focus-visible),
+.wsPanelHead button:hover {
+  background: var(--ws-hover);
+}
+.wsSection svg {
+  width: 16px;
+  height: 16px;
+}
+.wsPair > * {
+  flex: 1;
+  min-width: 0;
+}
+#wsSymbols {
+  margin-top: 6px;
+  width: 100%;
+}
+#wsShade {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #0e1c3066;
+  border-radius: 0;
+  z-index: 4;
+}
+.wsGrip {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 9px;
+  cursor: col-resize;
+  z-index: 6;
+  touch-action: none;
+}
+#wsLeft {
+  right: -5px;
+}
+#wsRight {
+  left: -5px;
+}
+.wsGrip::after {
+  content: "";
+  position: absolute;
+  left: 3px;
+  top: calc(50% - 17px);
+  width: 3px;
+  height: 34px;
+  background: var(--ws-outline);
+  border-radius: 3px;
+}
+.wsGrip:is(:hover, :focus-visible, :active)::after {
+  height: 100%;
+  top: 0;
+  background: var(--ws-focus);
+}
+.wsResizing * {
+  cursor: col-resize !important;
+  user-select: none !important;
+}
+.wsCompact #sheets .row {
+  height: 67px;
+  padding-block: 4px;
+  gap: 10px;
+}
+.wsCompact #sheets .thumb {
+  width: 59px;
+  height: 45px;
+}
+.wsCompact .meta {
+  gap: 1px;
+}
+.wsCompact #sheets .meta strong {
+  font-size: 14px;
+}
+.wsCompact #sheets .pageNum {
+  top: 8px;
+}
+#wsDialog {
+  padding: 0;
+  width: min(510px, 95vw);
+  border-radius: 8px;
+  overflow: auto;
+  background: var(--ws-surface);
+  color: var(--ws-text);
+}
+#wsDialog .dialogTitle {
+  padding: 11px 16px 10px 19px;
+}
+#wsDialog .wsSection {
+  padding: 14px 19px 16px;
+}
+#wsLaunch,
+#wsSlots {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+#wsLaunch button {
+  justify-content: flex-start;
+  padding: 0 9px;
+  gap: 7px;
+  min-height: 34px;
+}
+#wsDialog label {
+  display: block;
+  margin: 0;
+  font-size: 12px;
+  color: var(--ws-muted);
+  font-weight: 600;
+}
+#wsDialog select {
+  font-size: 13px;
+  height: 34px;
+  padding: 4px 6px;
+  color: var(--ws-text);
+  background: var(--ws-field);
+  border-color: var(--ws-outline);
+}
+#wsSlots {
+  grid-template-columns: 1fr 1fr;
+  gap: 7px 16px;
+}
+#wsSlots label,
+#wsDialog .wsCheck {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+#wsSlots select {
+  margin: 0;
+  min-width: 0;
+  flex: 1;
+}
+#wsDialog .wsCheck {
+  margin: 15px 0;
+  cursor: pointer;
+}
+#wsKeys {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: #1269be;
+}
+.wsFoot {
+  justify-content: space-between;
+}
+#wsDialog #wsSaved {
+  margin: 14px 0 0;
+}
+.workspace {
+  container: sheet / inline-size;
+}
+@container sheet (max-width:850px) {
+  .tools {
+    gap: 6px;
+    padding-inline: 8px;
+  }
+  .controls {
+    gap: 0;
+  }
+  .modes button {
+    padding-inline: 7px;
+  }
+  .modes svg,
+  #focus svg {
+    display: none;
+  }
+  .controls .bar {
+    margin-inline: 3px;
+  }
+}
+@container sheet (max-width:740px) {
+  .tools {
+    flex-direction: column;
+    align-items: stretch;
+    height: auto;
+    gap: 5px;
+    padding-block: 6px;
+  }
+  .modes button {
+    flex: 1;
+  }
+}
+@media (max-width: 1259px) {
+  #wsProps {
+    position: absolute;
+    inset: 0 0 0 auto;
+    box-shadow: -6px 0 22px #0a142533;
+  }
+  #wsRight {
+    display: none;
+  }
+}
+@media (max-width: 1300px) {
+  #wsPins button span {
+    display: none;
+  }
+  #wsPins button {
+    width: 32px;
+    padding: 0;
+  }
+  header {
+    gap: 6px;
+  }
+}
+@media (max-width: 980px) {
+  #index {
+    position: absolute;
+  }
+  #wsLeft,
+  #wsPins,
+  .wsDivider {
+    display: none;
+  }
+}
+@media (max-width: 850px) {
+  #wsSavedStatus span {
+    position: absolute;
+    clip-path: inset(50%);
+    height: 1px;
+    width: 1px;
+    overflow: hidden;
+  }
+  #wsSavedStatus {
+    flex: none;
+    width: 26px;
+    padding: 0;
+  }
+  header {
+    gap: 4px;
+  }
+}
+@media (max-width: 600px) {
+  body.local h1 {
+    display: none;
+  }
+  header button {
+    flex-shrink: 0;
+  }
+  #wsSavedStatus::before {
+    width: 9px;
+    height: 9px;
+  }
+
+  #kind,
+  .logo {
+    display: none;
+  }
+  header {
+    gap: 2px;
+  }
+  #wsPropsToggle,
+  #wsOpen {
+    width: 30px;
+  }
+  #wsLaunch {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #wsDialog .wsSection {
+    padding: 12px;
+  }
+  #wsSlots {
+    column-gap: 8px;
+  }
+  #wsDialog select {
+    font-size: 12px;
+    padding-inline: 3px;
+  }
+  #wsLaunch button {
+    gap: 4px;
+    padding-inline: 6px;
+  }
+}
+@media (max-width: 375px) {
+  .workspace .tools {
+    padding-inline: 4px;
+  }
+  .workspace #focus {
+    padding-inline: 2px;
+  }
+}
+@media (max-width: 385px) {
+  header h1 {
+    display: none;
+  }
+  header {
+    padding: 0 4px;
+  }
+  #open {
+    padding: 0 5px;
+  }
+  #example {
+    padding: 0 3px;
+    font-size: 11px;
+  }
+}
+@media (pointer: coarse) {
+  .wsGrip {
+    width: 16px;
+  }
+  .wsGrip::after {
+    left: 6px;
+  }
+  #wsRight {
+    left: -8px;
+  }
+  #wsLeft {
+    right: -8px;
+  }
+  .wsSection button,
+  #wsLaunch button,
+  #wsDialog select {
+    min-height: 40px;
+  }
+}

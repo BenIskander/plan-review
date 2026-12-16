@@ -19,6 +19,8 @@ import { control } from "./control.js";
 import { find } from "./find.js";
 import { split } from "./split.js";
 import { organize } from "./organize.js";
+import { installWorkspace } from "./workspace.js";
+import { installMenus } from "./workspace-menu.js";
 import { icons } from "./icons.js";
 import { openTakeoff } from "./takeoff.js";
 import { openMarkups } from "./markups.js";
@@ -88,15 +90,8 @@ function note(heading: string, text: string) {
   el("noticeText").textContent = text;
   dialog("notice").showModal();
 }
-function drawer(open: boolean) {
-  document.body.classList.toggle("fold", !open);
-  el("drawer").setAttribute("aria-expanded", String(open));
-  el("veil").hidden = !(open && narrow.matches);
-}
-narrow.onchange = () => drawer(!narrow.matches);
-drawer(!narrow.matches);
-btn("drawer").onclick = () => drawer(document.body.classList.contains("fold"));
-btn("veil").onclick = () => drawer(false);
+const workspaceUI = installWorkspace();
+const drawer = workspaceUI.drawer;
 btn("full").onclick = async () => {
   try {
     if (document.fullscreenElement) await document.exitFullscreen();
@@ -108,7 +103,7 @@ btn("full").onclick = async () => {
 btn("help").onclick = () =>
   note(
     "Drawing controls",
-    "Drag to pan. Scroll or pinch to zoom. Double-click to enlarge or fit.\n\n← / →    Previous / next sheet\n+ / −    Zoom in / out\nF    Fit sheet\nW    Fit width\nT    Rotate clockwise\nA    Align a pair (two references plus one independent check)\nR    Zoom to revision or select area\nM    Mark up\nQ    Measure and estimate\nD    Document control\nV    Visual search\nI    Toggle index\nEsc    Close or fit\n\nAlign with widely spaced fixed landmarks. In either pane, click or press Enter at center, then use arrows to adjust by 0.1 pt (Shift for 1 pt).\n\nChanges compares pixels on aligned pages. Review each difference against the issued dimensions, notes and revision history.",
+    "Drag to pan. Scroll or pinch to zoom. Double-click to enlarge or fit.\n\n← / →    Previous / next sheet\n+ / −    Zoom in / out\nF    Fit sheet\nW    Fit width\nT    Rotate clockwise\nA    Align a pair (two references plus one independent check)\nR    Zoom to revision or select area\nM    Mark up\nQ    Measure and estimate\nD    Document control\nV    Visual search\nI    Toggle index\nP    Sheet properties\nShift+W    Workspace settings\nShift+F10    Context menu\nCtrl/Cmd+S    Save project\nEsc    Close or fit\n\nAlign with widely spaced fixed landmarks. In either pane, click or press Enter at center, then use arrows to adjust by 0.1 pt (Shift for 1 pt).\n\nChanges compares pixels on aligned pages. Review each difference against the issued dimensions, notes and revision history.",
   );
 for (const button of document.querySelectorAll<HTMLElement>("[data-close]")) {
   button.onclick = () => {
@@ -262,6 +257,37 @@ function describe() {
   updateSteps();
   btn("details").disabled = btn("review").disabled = showingBase;
   btn("review").hidden = showingBase;
+  const original = activeMode() === "original";
+  const take = shown.takeoff;
+  workspaceUI.details({
+    role: original ? "Original" : "Incoming",
+    file: original ? (data.source.original?.name ?? "") : data.source.incoming.name,
+    name: original
+      ? shown.title || data.register?.get(shown.label.id)?.title || "Original drawing"
+      : title(r, selected),
+    id: original ? shown.label.id || "Unlabeled" : identity(r, selected),
+    page: shown.page,
+    revision: original ? shown.label.rev || "Unknown" : rev,
+    rotation: direction(),
+    mode: { original: "Original", incoming: "Incoming", swipe: "Swipe", changes: "Changes" }[
+      activeMode()
+    ],
+    fit: alignment
+      ? "Point 3 · " + alignment.error.toFixed(3) + " pt"
+      : showingBase || base === null
+        ? "No pair"
+        : "Unchecked",
+    note:
+      original && !showingBase
+        ? "Paired to incoming page " + (selected + 1) + ". Review edits apply to the incoming page."
+        : detail,
+    marks: count,
+    layers: shown.marks?.layers.length ?? 0,
+    items: take?.items.length ?? 0,
+    counts: take?.items.filter((item) => item.kind === "count").length ?? 0,
+    scale: take?.scale?.name,
+    zones: take?.zones.length ?? 0,
+  });
   const warnings: string[] = [];
   if (data.result.issues.length) warnings.push("Base or register incomplete · Verify matches");
   if (geometryWarning()) warnings.push("Geometry differs · Choose Align to compare");
@@ -309,10 +335,12 @@ function choose(index: number, initial = false) {
       ? "Edit alignment (A) · Point 3 error " + alignment.error.toFixed(3) + " pt"
       : "Align drawings (A)";
   display(base, showingBase ? undefined : pages()[index], point, describe, initial, alignment);
-  for (const row of sheets.querySelectorAll<HTMLElement>(".row")) {
-    const active = Number(row.dataset.i) === index;
-    row.setAttribute("aria-current", String(active));
-    if (active) row.scrollIntoView({ block: "nearest" });
+  const active = sheets.querySelector<HTMLElement>('.row[data-i="' + index + '"]');
+  const prev = sheets.querySelector<HTMLElement>(".row[aria-current=true]");
+  if (prev && prev !== active) prev.setAttribute("aria-current", "false");
+  if (active) {
+    active.setAttribute("aria-current", "true");
+    active.scrollIntoView({ block: "nearest" });
   }
 }
 function showSet(base: boolean, initial = false) {
@@ -360,6 +388,22 @@ let queued = Promise.resolve(),
   generation = 0;
 let pending = 0,
   failed = false;
+function saveIndicator() {
+  const badge = btn("wsSavedStatus");
+  badge.hidden = !project && !failed;
+  const error = failed || project?.conflict;
+  badge.dataset.error = String(!!error);
+  const label = error ? "Save failed" : pending ? "Saving…" : "Saved";
+  badge.querySelector("span")!.textContent = label;
+  badge.title = error
+    ? "Save failed. Use Projects to save a new copy."
+    : pending
+      ? "Saving to this browser"
+      : "Saved on this device · Open Projects";
+  badge.setAttribute("aria-label", "Project recovery · " + label);
+}
+btn("wsSavedStatus").onclick = () => btn("projects").click();
+btn("wsSavedStatus").hidden = true;
 function record(manual = false) {
   if (!project || project.conflict || !data) return Promise.resolve();
   const current = project,
@@ -367,6 +411,7 @@ function record(manual = false) {
     active = data,
     openTabs = tabs;
   pending++;
+  saveIndicator();
   btn("projects").title = "Saving on this device…";
   queued = queued.then(async () => {
     try {
@@ -399,6 +444,7 @@ function record(manual = false) {
       }
     } finally {
       pending--;
+      saveIndicator();
     }
   });
   return queued;
@@ -424,6 +470,7 @@ function refreshTabs() {
   el("tabs").hidden = tabs.length === 1 && data.demo;
   for (const t of tabs) {
     const button = document.createElement("button");
+    button.dataset.index = String(tabs.indexOf(t));
     button.textContent = t.source.incoming.name;
     button.title = t.source.incoming.name;
     button.setAttribute("aria-pressed", String(t === data));
@@ -467,7 +514,7 @@ function activate(tab: Tab, initial = false) {
   btn("reset").click();
   el("pair").replaceChildren();
   refreshTabs();
-  drawer(!narrow.matches);
+  workspaceUI.restore();
   showSet(tab.showingBase, initial && demo);
 }
 function navigate(book: Book, i: number) {
@@ -502,7 +549,9 @@ async function open(
   btn("example").disabled = btn("open").disabled = true;
   // Example, recovery and Add can load outside the modal importer. A review
   // opened during that interval would point at a different sheet on completion.
-  const workspace = document.querySelectorAll<HTMLElement>("main, footer");
+  const workspace = document.querySelectorAll<HTMLElement>(
+    "main, footer, #wsOpen, #wsPins, #wsPropsToggle, #wsSavedStatus, #drawer",
+  );
   for (const area of workspace) area.inert = true;
   btn("add").disabled = btn("closeTab").disabled = true;
   try {
@@ -545,6 +594,7 @@ async function open(
     importer.close();
     (el("importForm") as HTMLFormElement).reset();
     el("importMessage").textContent = "";
+    saveIndicator();
     activate(next[saved?.active ?? 0], !saved);
     if (append) void record();
     if (!append) for (const t of previous) void release(t.tasks);
@@ -727,28 +777,46 @@ btn("bookmark").onclick = () => {
   list();
   describe();
 };
+// A late IndexedDB read must never replace a sheet being edited behind a dismissed dialog.
+let recentEpoch = 0;
+const projectDialog = dialog("projectDialog");
+const currentRead = (id: number) => projectDialog.open && recentEpoch === id;
 async function listRecent() {
+  if (!projectDialog.open) return;
+  const epoch = ++recentEpoch;
   const recentList = el("recent");
+  recentList.inert = btn("saveProject").inert = false;
   recentList.replaceChildren();
   try {
     await queued;
-    for (const item of await recent()) {
+    if (!currentRead(epoch)) return;
+    const items = await recent();
+    if (!currentRead(epoch)) return;
+    for (const item of items) {
       const div = document.createElement("div"),
         resume = document.createElement("button"),
         remove = document.createElement("button");
       resume.textContent = item.name + " · " + new Date(item.updated).toLocaleString();
       resume.onclick = async () => {
+        if (!currentRead(epoch) || recentList.inert || btn("saveProject").disabled) return;
+        recentList.inert = btn("saveProject").inert = true;
+        el("storageStatus").textContent = "Opening saved project… Escape cancels.";
         try {
           await queued;
+          if (!currentRead(epoch)) return;
           const stored = await recover(item.id);
-          dialog("projectDialog").close();
+          if (!currentRead(epoch)) return;
+          projectDialog.close();
           await open(false, [], undefined, undefined, false, stored);
         } catch {
-          el("storageStatus").textContent = "Unable to read this saved project.";
+          if (currentRead(epoch)) el("storageStatus").textContent = "Unable to read this saved project.";
+        } finally {
+          if (epoch === recentEpoch) recentList.inert = btn("saveProject").inert = false;
         }
       };
       remove.textContent = "Forget";
       remove.onclick = async () => {
+        if (!currentRead(epoch) || recentList.inert || btn("saveProject").disabled) return;
         if (
           !confirm("Remove this saved copy from this browser? Open tabs and original files stay intact.")
         )
@@ -760,6 +828,7 @@ async function listRecent() {
             project = undefined;
             failed = false;
             btn("projects").classList.remove("failed");
+            saveIndicator();
             btn("projects").title = "Recent projects";
             el("storageStatus").textContent = "Recovery is off.";
           }
@@ -777,7 +846,7 @@ async function listRecent() {
     }
     if (!recentList.childElementCount) recentList.textContent = "No saved projects in this browser.";
   } catch {
-    el("storageStatus").textContent = "Browser storage unavailable.";
+    if (currentRead(epoch)) el("storageStatus").textContent = "Browser storage unavailable.";
   }
 }
 btn("projects").onclick = () => {
@@ -794,6 +863,7 @@ btn("projects").onclick = () => {
   void listRecent();
 };
 btn("saveProject").onclick = async () => {
+  if (!projectDialog.open || btn("saveProject").inert) return;
   const name = field("projectName").value.trim();
   if (!name) {
     el("storageStatus").textContent = "Enter a name for this project.";
@@ -804,7 +874,15 @@ btn("saveProject").onclick = async () => {
   project = copy;
   btn("saveProject").disabled = true;
   await record(true);
-  if (failed && project === copy) project = prior;
+  if (failed && project === copy) {
+    project = prior;
+    if (prior && !prior.conflict) {
+      const warning = "The new copy was not saved. Autosave still targets “" + prior.name + "”.";
+      el("storageStatus").textContent = warning;
+      if (!projectDialog.open && !dialog("notice").open) note("Could not save a copy", warning);
+    }
+    saveIndicator();
+  }
   await listRecent();
   btn("saveProject").disabled = false;
 };
@@ -911,7 +989,83 @@ window.onbeforeunload = (e) => {
     e.returnValue = true;
   }
 };
+installMenus(({ kind, index }) => {
+  if (loading || !data) return [];
+  const owner = data;
+  const page = kind === "sheet" ? pages()[index] : pages()[selected];
+  const tab = kind === "tab" ? tabs[index] : owner;
+  if (!tab || !page) return [];
+  const run = (action: () => void) => () => {
+    if (loading || data !== owner || !tabs.includes(tab)) return;
+    if (tab !== data) activate(tab);
+    if (kind === "sheet") {
+      if (pages()[index] !== page) return;
+      // A row names its own revision, even when the viewer shows its paired original.
+      if (selected !== index || (!showingBase && activeMode() === "original")) choose(index);
+      if (narrow.matches) drawer(false);
+    }
+    action();
+  };
+  const tool = (label: string, id: string, shortcut?: string, disabled = false) => ({
+    label,
+    shortcut: workspaceUI.shortcuts() ? shortcut : undefined,
+    disabled,
+    run: run(() => btn(id).click()),
+  });
+  const show = {
+    label: kind === "tab" ? "Switch to document" : "Open sheet",
+    run: run(() => el("stage").focus()),
+  };
+  const properties = {
+    label: "Sheet properties",
+    shortcut: workspaceUI.shortcuts() ? "P" : undefined,
+    run: run(() => workspaceUI.properties(true, true)),
+  };
+  if (kind === "tab")
+    return [
+      show,
+      properties,
+      tool("Find across documents", "find"),
+      tool("Organize pages", "pagesTool"),
+      tool("Split view", "split"),
+    ];
+  const bookmark = tool(page.bookmark ? "Remove bookmark" : "Bookmark page", "bookmark");
+  if (kind === "sheet")
+    return [
+      show,
+      bookmark,
+      properties,
+      tool("Review incoming page", "review", undefined, showingBase),
+      tool("Mark up", "markup", "M"),
+      tool("Measure", "takeoff", "Q"),
+    ];
+  return [
+    tool("Fit sheet", "fit", "F"),
+    tool("Fit width", "width", "W"),
+    tool("Rotate clockwise", "rotate", "T"),
+    properties,
+    tool("Mark up", "markup", "M"),
+    tool("Measure", "takeoff", "Q"),
+    tool("Visual search", "symbols", "V"),
+    tool("Align revisions", "align", "A", btn("align").disabled),
+  ];
+});
 document.addEventListener("keydown", (e) => {
+  if (e.defaultPrevented || e.isComposing) return;
+  if (
+    data &&
+    !loading &&
+    !document.querySelector("dialog[open]") &&
+    (e.metaKey || e.ctrlKey) &&
+    !e.altKey &&
+    e.key.toLowerCase() === "s"
+  ) {
+    e.preventDefault();
+    if (e.repeat) return;
+    if (!project || failed || project.conflict || e.shiftKey) btn("projects").click();
+    else void record();
+    return;
+  }
   if (
     !data ||
     loading ||
@@ -919,10 +1073,19 @@ document.addEventListener("keydown", (e) => {
     e.ctrlKey ||
     e.metaKey ||
     e.altKey ||
+    e.target instanceof HTMLSelectElement ||
+    e.target instanceof HTMLTextAreaElement ||
     e.target instanceof HTMLInputElement
   )
     return;
+  if (e.shiftKey && e.key.toLowerCase() === "w") {
+    e.preventDefault();
+    btn("wsOpen").click();
+    return;
+  }
+  if (!workspaceUI.shortcuts() && e.key.length === 1) return;
   const commands: Record<string, () => void> = {
+    p: () => btn("wsPropsToggle").click(),
     arrowleft: () => step(-1),
     arrowright: () => step(1),
     f: () => fit(),
@@ -940,7 +1103,9 @@ document.addEventListener("keydown", (e) => {
     "+": () => zoom(1.25),
     "=": () => zoom(1.25),
     "-": () => zoom(0.8),
-    escape: () => (narrow.matches && !document.body.classList.contains("fold") ? drawer(false) : fit()),
+    escape: () => {
+      if (!workspaceUI.escape()) fit();
+    },
   };
   const run = commands[e.key.toLowerCase()];
   if (run) {

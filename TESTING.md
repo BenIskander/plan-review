@@ -226,6 +226,30 @@ Count each row once. Use the original [drawing generator](tests/symbol_drawings.
 
 For the count benchmark, use a single synthetic page with 5,000 accepted 12 × 12 point hits, centers 30 pt apart. Time preparation and application to both destinations with the name Duplex receptacle, repeat with fresh accepted inputs on the populated page and check 10,000 skips. Compare three runs on the same browser. For a longer search, alternate the two Set A pages 50 times. Use a 52 × 48 pt sample at (114, 428), 87%, as drawn, same size. Expect progress for 100 pages and 150 suggestions. Keep these measurements separate from initial rendering.
 
+## Phase 8 acceptance
+
+| ID | Workflow | Pass condition |
+| --- | --- | --- |
+| W01 | Drawing space | Collapse the sheet list and properties independently. Keep the page visible in focused and compact layouts. |
+| W02 | Resize | Change both panel widths by pointer or keyboard, constrain widths and retain a zoomed detail. |
+| W03 | Tool customization | Pin and reorder working commands, unpin, use the overflow on smaller screens and reset the layout. |
+| W04 | Tabs | Switch between PDFs and revisions with their correct current page and commands. |
+| W05 | Properties | Reflect the visible sheet and comparison context, alignment, calibration, markups and counts. Confirm the editor opens the intended source. |
+| W06 | Context menus | Exercise right-click, keyboard and touch on the sheet list, paper and tabs. Confirm focus, disabled actions and dismissal. |
+| W07 | Shortcuts | Check documented keys, typing, shortcut suppression, editor boundaries and user control over single-key shortcuts. |
+| W08 | Themes | Check light, dark and OS changes. Inspect dialogs and verify unchanged drawing pixels and color legends. |
+| W09 | Touch | Use tablet and phone layouts. Keep controls in reach and panning and pinch gestures available. |
+| W10 | High resolution | Verify raster bounds, readable tool icons and drawing coordinates at multiple pixel densities. |
+| W11 | Preferences | Persist valid appearance and layout preferences locally. Handle blocked storage and invalid settings. Never store drawings or file identifiers in settings. |
+| W12 | Accessibility | Check contrast, visible focus, accessible control names, reading order, keyboard escape paths and assistive status messages. |
+| W13 | Consistency | Inspect typography, labels, icons and tooltips at desktop and narrow widths. |
+| W14 | Workspace recovery | Reload the layout, reopen an opted-in local project with autosaved edits and verify failure and competing edit protections. |
+| W15 | Large sets | Compare a measured baseline with the same long drawing set after changes. Exercise revisits, zoom and pan, limited thumbnails, invalidation and release. |
+
+For W15 compare the prior extracted release against the integrated build in the same Chromium at 1440 × 900 and pixel ratio 1. Alternate five fresh contexts per build. Open large.pdf and incoming.pdf. Time the Load click to first ready frame. Alternate Next and Previous 21 times with DOM clicks, count distinct fit canvases and discard two warm-up switches for timing. At 2400% zoom compare nine 24 px drags and nine drags spanning 44% of the viewport width, from end of motion to ready. Report medians, peak visible canvas pixels and post-collection main JavaScript heap separately. Heap excludes workers, GPU and canvas backing storage.
+
+Verify [canvas identity and boundaries](tests/viewer-cache.spec.mjs), [preferences and recovery](tests/workspace-layout.spec.mjs), [field workflows](tests/workspace-field.spec.mjs) and [theme behavior](tests/workspace-theme.spec.mjs). Recheck the preexisting viewer, PDF, markup, estimate, issue, control and visual search suites.
+
 ## Field checks
 
 - **Superintendent, morning addendum.** Open Alder Court A-101. Confirm incoming page 2 against original page 5. Align at grid intersections A/1 and A/5 and verify D/1. Inspect the red and blue partition and door between Commons 102 and Storage 103 with Swipe and Changes. Compare another unchanged corner. Confirm that paper-point tolerance conveys no building scale or approval.

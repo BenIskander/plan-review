@@ -2,7 +2,7 @@
 
 **Compare construction drawings before distributing an addendum.** Open the original set and the incoming PDF, find a revised sheet, then follow a moved wall or door across both versions. Keep a record of every incoming page, including duplicates and scans that still need a person to identify them.
 
-[Open the live viewer](https://beniskander.github.io/plan-review/) · [Download the offline build](https://github.com/BenIskander/plan-review/releases/tag/v0.8.0) · [Windows instructions](OFFLINE.md)
+[Open the live viewer](https://beniskander.github.io/plan-review/) · [Download the offline build](https://github.com/BenIskander/plan-review/releases/tag/v0.9.0) · [Windows instructions](OFFLINE.md)
 
 ![A-101 Changes view showing the previous partition in red and the revised partition in blue between Commons 102 and Storage 103](docs/a101-comparison.png)
 
@@ -15,6 +15,18 @@ The viewer starts on **A-101**, incoming page 2 of 5, paired with original page 
 3. In **Changes**, red marks removed ink, blue marks added ink and gray shows shared linework. Check the issued dimensions and notes before interpreting the overlay.
 4. Review both copies of C-101. They remain on hold. E-201 appears new. The last page is an image, so the detected ID stays blank even though a person can read P-101.
 5. Select **Export CSV**. Without edits, the result matches the [reference review](samples/example-review.csv). Every incoming page gets a row.
+
+## Arrange a review workspace
+
+Open the sliders button in the header or press **Shift+W**. Choose light, dark or system appearance, use a compact sheet index, or assign up to four pinned tools. Selecting a pinned tool again swaps its position. Choose **None** to remove a shortcut. Quick tools stay accessible here when the header runs out of room. **Reset layout** restores defaults including appearance and shortcut settings.
+
+- Toggle the index with **I** and sheet properties with **P**. Drag the vertical separators on desktop or focus them and use Left and Right. Shift moves farther. Home and End select the limits and double-click restores the default width. Narrow windows use temporary panels. Escape dismisses one.
+- **Sheet properties** follows the displayed source. Check the document, page, revision, paper size, scale, alignment check and counts before editing. Changes and Swipe use the incoming document for edits. The review form always addresses the incoming page.
+- Right-click the drawing, a sheet row or a document tab. With a keyboard use **Shift+F10** or the menu key. On touch, hold still for a moment. Use arrows and Enter to choose, or Escape to cancel. A sheet menu targets that row, even while the viewer shows a paired original.
+- Use **?** or **Workspace → Shortcuts** for the drawing keys. Turn off single-key viewer commands under Workspace if they interfere with dictation or other software.
+- Press **Ctrl+S** or **Cmd+S** in the main viewer. For an unsaved workspace this opens Projects. Saving a named copy on a trusted device enables autosave. A saved copy shows its browser save state in the header. **Ctrl+Shift+S** opens Projects to save another copy. To recover after closing the app, use **Projects** and select the recent entry. Changes still waiting to save can be lost if the tab crashes.
+
+![Dark workspace with a zoomed partition detail, compact sheet list and the properties of A-101](docs/workspace.png)
 
 ## Review a drawing package
 
@@ -153,11 +165,11 @@ Press **V** or choose **Find → Visual search**. To practice, download the fict
 
 ## Run offline on Windows
 
-Install Node.js 24 LTS or newer once. Download the release ZIP named **plan-review-v0.8.0.zip**, extract the whole folder and double-click **Start.cmd**. Keep the console open. The launcher starts a loopback server on port 48737 by default and opens the viewer. Close it with Ctrl+C. The downloaded build includes the application, PDF.js worker, supporting resources, drawings and notices. No package installation or account is required for the extracted build.
+Install Node.js 24 LTS or newer once. Download the release ZIP named **plan-review-v0.9.0.zip**, extract the whole folder and double-click **Start.cmd**. Keep the console open. The launcher starts a loopback server on port 48737 by default and opens the viewer. Close it with Ctrl+C. The downloaded build includes the application, PDF.js worker, supporting resources, drawings and notices. No package installation or account is required for the extracted build.
 
 ## What happens to your files
 
-The hosted demo downloads application assets and fictional examples from GitHub Pages. Selected PDFs and the register are processed in the browser. The application has no upload endpoint, analytics, external fonts or runtime CDN. It does not send or log selected file names, page content, extracted text or screenshots. By default, edits stay in the tab. Saving a project opts into IndexedDB storage of the source files, active pages, register, text recognized by OCR, bookmarks, review decisions, alignment, markups, images, custom tools, calibration, takeoffs, pricing, issue fields, discussions and recorded drawing versions. Browser storage is shared with other pages on the same origin and accessible to people using the same profile. Browser cleanup or quota limits can remove data or prevent saving. Use one editing session per project. If a second tab changes or forgets a project, a stale tab will stop saving. Save your work as a new copy or reopen the latest version. Temporary zoom, comparison filters and page arrangements are excluded from recovery. Exported files may contain sensitive project information.
+The hosted demo downloads application assets and fictional examples from GitHub Pages. Selected PDFs and the register are processed in the browser. The application has no upload endpoint, analytics, external fonts or runtime CDN. It does not send or log selected file names, page content, extracted text or screenshots. By default, edits stay in the tab. Changing workspace settings stores only validated panel, tool and appearance preferences in localStorage. Workspace reset restores defaults. This leaves saved projects intact. Saving a project opts into IndexedDB storage of the source files, active pages, register, text recognized by OCR, bookmarks, review decisions, alignment, markups, images, custom tools, calibration, takeoffs, pricing, issue fields, discussions and recorded drawing versions. Browser storage is shared with other pages on the same origin and accessible to people using the same profile. Browser cleanup or quota limits can remove data or prevent saving. Use one editing session per project. If a second tab changes or forgets a project, a stale tab will stop saving. Save your work as a new copy or reopen the latest version. Temporary zoom, comparison filters and page arrangements are excluded from recovery. Exported files may contain sensitive project information.
 
 For offline work, use the release package and keep drawings outside the server folder. Follow your organization’s document-handling requirements.
 
@@ -200,11 +212,11 @@ npx playwright install chromium --only-shell
 npm test
 ```
 
-The [five reference tests](samples/test_check_set.py) cover the supplied set and validation rules. The [browser tests](tests/review.spec.mjs) run at the server root and under `/plan-review/`. They check the exported fields, visible changes, a second synthetic package, manual pairing, blocked network access, bad imports, original file hashes and narrow screens. They also exercise a known transform, touch input, local OCR, session recovery, linked views and a generated 240-sheet set. The suite reopens generated PDFs with pypdf and the viewer. [Markup tests](tests/markup-session.spec.mjs) check placement, project recovery and PDF round trips. The [comparison tests](tests/comparison.spec.mjs) check classification, report totals, filters, cancellation and skipped pages. Reopened PDF image pixels must match the preview. [Takeoff tests](tests/takeoff-field.spec.mjs) verify pricing and parse the exported spreadsheet files independently. [Issue tests](tests/issues-session.spec.mjs) check project recovery, numbering, navigation and report cancellation. [Control tests](tests/control-pdf.spec.mjs) inspect reference destinations, stamps, labels, sheet isolation and revisions. [Visual search tests](tests/symbol-accuracy.spec.mjs) check known positions and lookalikes. CI deploys the tested static output from main.
+The [five reference tests](samples/test_check_set.py) cover the supplied set and validation rules. The [browser tests](tests/review.spec.mjs) run at the server root and under `/plan-review/`. They check the exported fields, visible changes, a second synthetic package, manual pairing, blocked network access, bad imports, original file hashes and narrow screens. They also exercise a known transform, touch input, local OCR, session recovery, linked views and a generated 240-sheet set. The suite reopens generated PDFs with pypdf and the viewer. [Markup tests](tests/markup-session.spec.mjs) check placement, project recovery and PDF round trips. The [comparison tests](tests/comparison.spec.mjs) check classification, report totals, filters, cancellation and skipped pages. Reopened PDF image pixels must match the preview. [Takeoff tests](tests/takeoff-field.spec.mjs) verify pricing and parse the exported spreadsheet files independently. [Issue tests](tests/issues-session.spec.mjs) check project recovery, numbering, navigation and report cancellation. [Control tests](tests/control-pdf.spec.mjs) inspect reference destinations, stamps, labels, sheet isolation and revisions. [Visual search tests](tests/symbol-accuracy.spec.mjs) check known positions and lookalikes. [Workspace checks](tests/workspace-layout.spec.mjs) cover the layout, preferences and project recovery. CI deploys the tested static output from main.
 
 ## Roadmap
 
-The next phase covers workspace customization, accessibility and performance. See the [phase roadmap](ROADMAP.md), [changelog](CHANGELOG.md) and [development record](PROGRESS.md) for remaining work and release requirements.
+The next phase covers collaboration, project organization and optional self-hosting. See the [phase roadmap](ROADMAP.md), [changelog](CHANGELOG.md) and [development record](PROGRESS.md) for remaining work and release requirements.
 
 Developers can start with the [architecture](ARCHITECTURE.md), [test guide](TESTING.md) and [release checklist](RELEASE_CHECKLIST.md).
 

@@ -22,6 +22,9 @@
     <link rel="stylesheet" href="./control.css" />
     <link rel="stylesheet" href="./symbols.css" />
     <link rel="stylesheet" href="./symbol-canvas.css" />
+    <link rel="stylesheet" href="./workspace.css" />
+    <link rel="stylesheet" href="./workspace-menu.css" />
+    <link rel="stylesheet" href="./theme.css" />
     <script type="module" src="./main.js"></script>
   </head>
   <body>
@@ -38,6 +41,28 @@
       <h1>Plan Review</h1>
       <span class="bar"></span><strong id="project">Alder Court Learning Center</strong>
       <span id="kind">Demo</span><span class="stretch"></span>
+      <div id="wsPins" role="group" aria-label="Pinned tools"></div>
+      <button id="wsSavedStatus" hidden title="Project recovery" aria-label="Project recovery">
+        <span role="status"></span>
+      </button>
+      <button
+        id="wsPropsToggle"
+        class="icon"
+        title="Sheet properties (P)"
+        aria-label="Sheet properties"
+        aria-controls="wsProps"
+        aria-expanded="false"
+        data-icon="panel"
+      ></button>
+      <button
+        id="wsOpen"
+        class="icon"
+        title="Workspace settings and tools (Shift+W)"
+        aria-label="Workspace settings and tools"
+        aria-haspopup="dialog"
+        data-icon="settings"
+      ></button>
+      <span class="bar wsDivider"></span>
       <button id="example" hidden title="Return to Alder Court" data-icon="back">Example</button>
       <button id="open" class="primary" data-icon="folder">Open PDFs</button>
       <button id="export" aria-label="Export CSV" title="Export review CSV" data-icon="download" disabled>
@@ -52,8 +77,18 @@
       ></button>
     </header>
     <main>
-      <button id="veil" aria-label="Close sheet index" hidden></button>
-      <aside id="index">
+      <button tabindex="-1" id="veil" aria-label="Close sheet index" hidden></button>
+      <aside id="index" aria-label="Drawing index">
+        <div
+          class="wsGrip"
+          id="wsLeft"
+          role="separator"
+          tabindex="0"
+          aria-label="Sheet index width"
+          aria-orientation="vertical"
+          aria-controls="index"
+          title="Drag or use Left and Right to resize. Double-click to reset."
+        ></div>
         <div id="libraryBar">
           <button id="projects" title="Recent projects and session recovery">Projects</button>
           <button id="find" title="Search all PDFs, OCR and drawing register">Find</button>
@@ -188,6 +223,54 @@
           <div id="swipeKey" hidden><span>Original</span><span>Incoming</span></div>
         </div>
       </section>
+      <button tabindex="-1" id="wsShade" hidden aria-label="Dismiss properties"></button>
+      <section id="wsProps" hidden aria-labelledby="wsTitle">
+        <div
+          class="wsGrip"
+          id="wsRight"
+          role="separator"
+          tabindex="0"
+          aria-label="Properties width"
+          aria-orientation="vertical"
+          aria-controls="wsProps"
+          title="Drag or use Left and Right to resize. Double-click to reset."
+        ></div>
+        <div class="wsPanelHead">
+          <h2 id="wsTitle">Sheet properties</h2>
+          <button
+            id="wsHide"
+            data-icon="close"
+            class="icon"
+            aria-label="Close properties"
+            title="Close properties"
+          ></button>
+        </div>
+        <div class="wsScroll">
+          <div class="wsIdentity">
+            <div id="wsSource"></div>
+            <strong id="wsNumber"></strong>
+            <div id="wsName"></div>
+          </div>
+          <dl id="wsMeta"></dl>
+          <div class="wsSection">
+            <h3>Drawing review</h3>
+            <p id="wsAdvice"></p>
+            <div class="wsPair">
+              <button id="wsReview">Review page</button><button id="wsAlign">Align</button>
+            </div>
+          </div>
+          <div class="wsSection">
+            <h3>Quantities and markups</h3>
+            <p id="wsScale"></p>
+            <dl id="wsCounts"></dl>
+            <div class="wsPair">
+              <button id="wsMarkup" data-icon="edit">Mark up</button
+              ><button id="wsTakeoff" data-icon="measure">Measure</button>
+            </div>
+            <button id="wsSymbols" data-icon="search">Visual search</button>
+          </div>
+        </div>
+      </section>
     </main>
     <footer>
       <button id="prev" class="icon" aria-label="Previous sheet" data-icon="prev"></button
@@ -199,6 +282,53 @@
       <button id="details" data-icon="edit" disabled>Review</button>
     </footer>
 
+    <dialog id="wsDialog" aria-labelledby="wsHeading">
+      <div class="dialogTitle">
+        <h2 id="wsHeading">Workspace</h2>
+        <button
+          id="wsDone"
+          class="icon"
+          data-icon="close"
+          title="Close settings"
+          aria-label="Close workspace settings"
+        ></button>
+      </div>
+      <div class="wsSection">
+        <h3>Quick tools</h3>
+        <div id="wsLaunch"></div>
+      </div>
+      <div class="wsSection">
+        <h3>Pinned tools</h3>
+        <p>Choose up to four tools in order. On smaller screens, the tools stay available here.</p>
+        <div id="wsSlots"></div>
+      </div>
+      <div class="wsSection">
+        <h3>Appearance</h3>
+        <div class="wsPair">
+          <label
+            >Theme<select id="wsTheme">
+              <option value="light">Light</option>
+              <option value="dark">Dark</option>
+              <option value="system">Use system</option>
+            </select></label
+          >
+          <label
+            >Sheet list<select id="wsDensity">
+              <option value="regular">Standard</option>
+              <option value="compact">Compact</option>
+            </select></label
+          >
+        </div>
+        <label class="wsCheck"
+          ><input type="checkbox" id="wsKeys" />Enable single-key drawing shortcuts</label
+        >
+        <div class="wsFoot">
+          <button id="wsHelp" data-icon="help">Shortcuts</button>
+          <button id="wsReset">Reset layout</button>
+        </div>
+        <p id="wsSaved" role="status"></p>
+      </div>
+    </dialog>
     <dialog id="importer" aria-labelledby="importTitle">
       <form id="importForm">
         <div class="dialogTitle">

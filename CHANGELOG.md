@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.9.0](https://github.com/BenIskander/plan-review/releases/tag/v0.9.0) · Workspace and performance
+
+- Resize and collapse the sheet list and sheet properties, pin tools in any order, switch to a compact sheet list, and choose light, dark or system appearance. Desktop layout preferences stay in the local browser.
+- Open menus with a right-click, touch hold or keyboard. Sheet rows target the named revision and drawing commands target the visible source. Check page dimensions, calibration and counts before editing.
+- Show save state for opt-in projects, add save and workspace shortcuts and let users disable single-key viewer commands. Keep narrow panels keyboard accessible.
+- Reuse two fit rasters within a document and redraw only when pans expose new pixels. Keep zoom and center while resizing panels. Refresh at a new display density.
+
 ## [0.8.0](https://github.com/BenIskander/plan-review/releases/tag/v0.8.0) · Visual search and symbol recognition
 
 - Select a symbol or detail and search a page, PDF or open set locally. Adjust similarity, rotation and scale. Try two original Alder Court practice PDFs with five types of building symbols.
