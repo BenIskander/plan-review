@@ -2,9 +2,9 @@
 
 Read [AGENTS.md](AGENTS.md) before beginning a cycle. The sole authority for release status is the actual Git tag, public release and verified deployment. The [roadmap](ROADMAP.md) and [tasks](TASKS.md) track scope and ownership.
 
-## Phase 1 · v0.2.0 candidate
+## Phase 1 · v0.2.0 published
 
-The original public release is v0.1.0. Initial candidate 42c5f25 passed [CI](https://github.com/BenIskander/plan-review/actions/runs/49735079177), 18 live browser scenarios, a comparison of all 66 deployed files and tests on the extracted ZIP. Independent inspection subsequently found defects. This first candidate is superseded. Use the corrected release only.
+The original release was v0.1.0. Initial candidate 42c5f25 passed [CI](https://github.com/BenIskander/plan-review/actions/runs/49735079177), 18 live browser scenarios, a comparison of all 66 deployed files and tests on the extracted ZIP. Independent inspection subsequently found defects. This first candidate is superseded. Use the corrected release only.
 
 ### Alignment checkpoint
 
@@ -27,8 +27,15 @@ The PDF, workspace and geometry specialists implemented fixes. The independent v
 
 ### Corrected candidate
 
-All 23 Phase 1 criteria have passing evidence. Six specialist agents took part across successive waves. Local lint, strict type checks, the production build, five Python tests and all 46 Chromium executions passed. Pan and zoom inspection measured a maximum 0.0181 CSS pixel anchor drift over nine wheel events. A 432 pixel drag exposed 312 pixels beyond the detailed tile in the earlier candidate. Independent frame inspection verified that a retained preview covered the entire gap in the correction. A mode switch at high zoom can show temporary hatching until a full view is available.
+All 23 Phase 1 criteria have passing evidence. Seven specialist agents took part across successive waves, including a separate release auditor. Local lint, strict type checks, the production build, five Python tests and all 46 Chromium executions passed. Pan and zoom inspection measured a maximum 0.0181 CSS pixel anchor drift over nine wheel events. A 432 pixel drag exposed 312 pixels beyond the detailed tile in the earlier candidate. Independent frame inspection verified that a retained preview covered the entire gap in the correction. A mode switch at high zoom can show temporary hatching until a full view is available.
 
-### Resume
+### Published verification
 
-Verify the corrected commit against [all release gates](RELEASE_CHECKLIST.md), including CI, Pages, tag, independent download and Windows startup. Until those checks pass, remain in Phase 1. When complete, update this record and begin the next phase on a separate development branch.
+- [v0.2.0](https://github.com/BenIskander/plan-review/releases/tag/v0.2.0) points to [50ff437](https://github.com/BenIskander/plan-review/commit/50ff437158b6347d74928caf38a70f012722f715). All 23 Phase 1 criteria and 12 release gates passed. [CI and Pages](https://github.com/BenIskander/plan-review/actions/runs/49737883188) passed 46 browser runs on Linux and deployed the corrected candidate. The final local runs took 421 ms and 373 ms to first frame on the 248-page fixture. CI measured 841 ms and 845 ms.
+- All 67 deployed files matched the local build after normalizing text line endings. All 23 signed-out browser cases passed at the [live site](https://beniskander.github.io/plan-review/). The extracted package also passed in Chromium, Chrome and Edge on Windows. Both Windows launch paths passed using a browser harness in place of the desktop handoff.
+- Downloaded the [public ZIP](https://github.com/BenIskander/plan-review/releases/download/v0.2.0/plan-review-v0.2.0.zip) and checksum anonymously. SHA-256 `532a86266e3f2ba846a6df836e36d4d8c81c4ff7da7114de12cb0ca651d8fae8`. All 67 files matched byte for byte and 23 browser cases passed again. Physical printing and hardware tablet operation remain manual field checks.
+- Refresh any old demo tab and recreate PDF extracts from pre-release builds. The corrected version omits link destinations and checks for hidden page objects. Static extraction is unsuitable for redaction.
+
+## Resume · Phase 2
+
+Start with layer controls, automatic alignment proposals and a single comparison pipeline for reports and the active drawing. Keep v0.2.0 public until all of Phase 2 passes the [release checklist](RELEASE_CHECKLIST.md). See [tasks](TASKS.md) for dependencies.

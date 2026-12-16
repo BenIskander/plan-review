@@ -13,4 +13,4 @@ See [progress](PROGRESS.md) for the current checkpoint, [testing](TESTING.md) fo
 | Field acceptance and UX | Construction workflow reviewer | Fictional A-101 and review packet | Reviewed narrow layouts, touch coverage, alignment, packet contents and reopening. |
 | Module contracts and readiness | Architect | Source and test matrix | Architecture and acceptance coverage reviewed. |
 | Privacy, recovery, accuracy and regression inspection | Independent verifier | Implementers' fixes | Require passing integration suite and independent verification for every correction. |
-| Final distribution | Lead | All preceding items | Follow [release gates](RELEASE_CHECKLIST.md). Record public verification before advancing. |
+| Final distribution | Lead | All preceding items | Published and independently downloaded. See [verified results](PROGRESS.md). |
