@@ -65,7 +65,7 @@ Geometry, estimating and interaction specialists delivered the modules above. In
 
 ## Phase 5 · Markup and issue management
 
-Active in development/markup-issues. The [contracts](src/issue-types.ts) isolate private data by PDF within each tab. Keep the released v0.5.0 package available. Specialists have exclusive write ownership in the same tree, with no publication permissions.
+Published v0.6.0 after all 22 criteria and 12 release gates passed. The [contracts](src/issue-types.ts) isolate private data by PDF within each tab. Earlier packages remain available. Specialists have exclusive write ownership in the same tree, with no publication permissions.
 
 | Owner | Files | Prerequisites and acceptance |
 | --- | --- | --- |

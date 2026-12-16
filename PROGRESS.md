@@ -91,7 +91,7 @@ All [24 Phase 4 acceptance checks](TESTING.md) have passing local evidence. Eigh
 - The extracted candidate passed 61 browser tests in each of Chromium, Chrome and Edge. All 92 [deployed files](https://beniskander.github.io/plan-review/) matched after normalizing text line endings. An initial signed-out test timed out waiting for the drawing at startup. Three new sessions loaded A-101 in 1,451–1,462 ms. A full two-worker rerun passed 61 of 61 without changes to the application, assertions or timeouts. The initial timeout’s cause is unconfirmed.
 - Anonymous HTTPS [download](https://github.com/BenIskander/plan-review/releases/download/v0.5.0/plan-review-v0.5.0.zip) and checksum matched SHA-256 `26123a7d29c48d149f38ded9a996630119d38380b027e324431eafdc350f1fec`. All 92 extracted files matched, and all 61 browser tests passed again. Both Windows launcher paths delivered working loopback URLs via an automated browser standing in for the desktop handoff. The estimates stay separate from exported drawing PDFs. Review material quantities, field dimensions, rates and precision warnings before ordering.
 
-## Phase 5 · v0.6.0 candidate
+## Phase 5 · v0.6.0 published
 
 All [22 Phase 5 criteria](TESTING.md) have passing local evidence. Three implementation specialists and four independent reviewers contributed across three concurrent slots. The lead integrated project storage, issue properties, discussion, sheet navigation and release tooling.
 
@@ -100,6 +100,12 @@ All [22 Phase 5 criteria](TESTING.md) have passing local evidence. Three impleme
 - Independent readers verified multipage PDF continuation and typed spreadsheet reports. Two filtered punch items totaled $92.30. A 13-field edit changed the issue sheet label to A-101.B and total to $6.25 without changing the A-101 source. Layer visibility, shared boundaries and moving leaders were checked separately. Updated screenshots use fictional examples.
 - A saved v0.5.0 estimate still showed 30 ft at $5 per foot after upgrade. Inspecting the register retained format 3. The first report or edit committed stable numbers to format 4. Older viewers refused the newer data, stale writes stopped and all nine damaged records failed safely. Drawing PDFs excluded issue details. The [defect register](BUGS.md) documents corrections and retests.
 
-### Resume
+### Published verification
 
-Verify packaging, CI, signed-out Pages, release, public ZIP and Windows launchers. Record all release gates before v0.7.0. Keep v0.5.0 available.
+- [v0.6.0](https://github.com/BenIskander/plan-review/releases/tag/v0.6.0) points to [200ebed](https://github.com/BenIskander/plan-review/commit/200ebede23fa4362144f856d3c905a1100fe779d). All 22 Phase 5 checks and 12 release gates passed. The [Linux workflow](https://github.com/BenIskander/plan-review/actions/runs/49759168000) passed the Python reference, install, lint, type checks, build and 146 Chromium executions. First frame measurements were 844 and 837 ms on the 248-page fixture.
+- The extracted candidate passed 73 browser checks in each of Chromium, Chrome and Edge. The [live app](https://beniskander.github.io/plan-review/) matched all 101 files after normalizing text line endings and passed 73 signed-out browser tests.
+- The anonymous [ZIP download](https://github.com/BenIskander/plan-review/releases/download/v0.6.0/plan-review-v0.6.0.zip) matched the published checksum `bb7d33bff4f48dee0353a611978f1d6e8c0f221b2ce74790da428e829cabeea2` and all 101 files. The downloaded build passed the same 73 tests. Both Windows launcher paths passed with a test browser receiving the generated loopback URL. Physical tablets and desktop Excel were not tested. Use CSV or XML when exact searchable non-Latin text is needed. Reports include all fields and comments of matching rows.
+
+## Resume · Phase 6
+
+Begin v0.7.0 batch processing and document control on development/document-control. Start with a non-destructive revision plan and explicit handling of ambiguous and conflicting sheet identities. Reuse the organizer, markup, comparison and OCR modules. Keep v0.6.0 available until every gate passes.
