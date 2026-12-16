@@ -1,0 +1,286 @@
+.pageActions {
+  display: flex;
+  gap: 5px;
+}
+.pageActions #review {
+  flex: 1;
+  padding: 0 6px;
+}
+#markup {
+  color: var(--blue);
+  border-color: #b4c6da;
+  background: #fff;
+  flex: auto;
+  padding: 0 8px;
+}
+#sourceWarning {
+  color: #874814;
+}
+#paper svg.userMarks {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+#markDialog[open] {
+  border-radius: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr);
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+}
+.markBar,
+.markFoot,
+.mExport,
+.mCommands {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+#markDialog button {
+  font-size: 12px;
+  height: 30px;
+  padding: 0 9px;
+  border-color: var(--line);
+}
+.markBar,
+.markFoot {
+  padding: 8px 12px;
+}
+.markBar {
+  border-bottom: 1px solid var(--line);
+  background: #f5f8fb;
+}
+#markTitle {
+  font-size: 16px;
+  margin: 0 6px 0 0;
+}
+#markDialog label {
+  font-size: 12px;
+  margin: 0;
+}
+#markDialog :is(input, select, textarea) {
+  font-size: 12px;
+  padding: 5px;
+  margin-top: 3px;
+  min-width: 0;
+  accent-color: var(--blue);
+}
+#markDialog :is(.markBar, .mExport) select {
+  margin: 0;
+  width: auto;
+  max-width: 200px;
+  height: 30px;
+}
+#markDialog .markBar label {
+  margin: 0 4px;
+}
+#markDialog input[type="checkbox"] {
+  width: 15px;
+  height: 15px;
+  margin: 0 4px 0 0;
+  vertical-align: middle;
+}
+#markDesk {
+  display: flex;
+  min-height: 0;
+  position: relative;
+}
+#markHost {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  background: #354354;
+  touch-action: none;
+  isolation: isolate;
+  outline-offset: -2px;
+}
+#markTools,
+#markInspector {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: #fff;
+  scrollbar-width: thin;
+}
+#markTools {
+  width: 136px;
+  padding: 5px;
+  flex: none;
+}
+#markDialog #markTools button {
+  width: 100%;
+  justify-content: flex-start;
+  border-color: transparent;
+  font-size: 12px;
+  gap: 10px;
+  height: 34px;
+  padding: 0 6px;
+}
+#markTools svg {
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.75;
+}
+#markDialog #markTools button[aria-pressed="true"],
+#markDialog button[aria-pressed="true"] {
+  color: #074f9e;
+  background: #e3effd;
+  border-color: #a1c2f2;
+}
+#markInspector {
+  width: 250px;
+  flex: none;
+}
+#markInspector h3,
+#markInspector summary {
+  font-size: 12px;
+  background: #eef3f9;
+  font-weight: 650;
+  padding: 8px 12px;
+  margin: 0;
+}
+#markInspector summary {
+  cursor: pointer;
+  border-top: 1px solid var(--line);
+}
+.mGroup {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: minmax(0, 1fr);
+  padding: 10px 12px;
+}
+.mGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 9px;
+  align-items: center;
+}
+#markDialog input[type="color"] {
+  display: block;
+  height: 28px;
+  padding: 2px;
+}
+#markDialog input[type="range"] {
+  display: block;
+  margin: 0;
+  padding: 2px 0;
+}
+#markDialog output {
+  float: right;
+  color: #0c5397;
+}
+#markDialog #markInspector button {
+  font-size: 11.5px;
+  padding: 0 7px;
+  flex: auto;
+  height: 28px;
+}
+#markInspector p {
+  font-size: 12px;
+  margin: 0;
+}
+#markDialog #mDelete {
+  color: #ac2235;
+}
+.markFoot {
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+  justify-content: space-between;
+}
+#mMessage {
+  flex: 1;
+  min-width: 140px;
+  overflow-wrap: anywhere;
+}
+#mScope {
+  font-size: 11px;
+  color: var(--muted);
+}
+#mLink {
+  font-weight: 600;
+  margin-left: 5px;
+}
+#mImgInfo {
+  font-size: 11px;
+  margin-left: 5px;
+}
+@media (max-width: 1060px) {
+  #markTools {
+    width: 48px;
+  }
+  #markDialog #markTools button {
+    justify-content: center;
+  }
+  #markTools button span,
+  #markTitle {
+    display: none;
+  }
+  .markBar,
+  .markFoot {
+    padding: 5px 7px;
+  }
+  #markDialog button {
+    padding: 0 6px;
+  }
+  #markDialog .markBar select {
+    max-width: 144px;
+  }
+}
+@media (max-width: 760px) {
+  #markInspector {
+    position: absolute;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    box-shadow: -2px 2px 10px #17253955;
+    z-index: 3;
+    max-width: calc(100% - 50px);
+  }
+  .markFoot,
+  .markBar,
+  .mExport {
+    gap: 4px;
+  }
+  #markDialog .markBar label {
+    margin: 0;
+  }
+  #mScope {
+    width: 100%;
+  }
+  #markDialog .markBar select {
+    max-width: 114px;
+  }
+}
+@media (max-height: 500px) {
+  #markDialog[open] {
+    grid-template-rows: auto minmax(160px, 1fr) auto;
+    overflow-y: auto;
+  }
+}
+
+#paper svg.userMarks * {
+  pointer-events: none !important;
+}
+#mMessage {
+  min-height: 32px;
+  display: flex;
+  align-items: center;
+}
+@media (max-width: 760px) {
+  #mMessage {
+    min-height: 42px;
+  }
+}

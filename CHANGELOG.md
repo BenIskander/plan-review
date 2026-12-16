@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.0](https://github.com/BenIskander/plan-review/releases/tag/v0.4.0) · Professional markup tools
+
+- Place text, callouts, revision clouds, cloud callouts, arrows, lines, polylines, rectangles, ellipses, polygons, freehand marks, highlights, notes, stamps, images and paper-point dimensions.
+- Style, snap, constrain, select, move, resize, rotate, group and lock marks. Undo or redo changes. Organize page layers and save custom tools with a project.
+- Export all pages with visible marks as editable stamp annotations or flattened artwork. Preserve unchanged geometry across nonzero crops, page rotation and PDF user units. Preserve external stamp edits as native annotations.
+- Keep editable source marks out of static page assembly. Remove unreachable objects from temporary markup exports. Retain read support for older saved projects and guard against stale edits.
+
 ## [0.3.0](https://github.com/BenIskander/plan-review/releases/tag/v0.3.0) · Advanced comparison
 
 - Suggest reference points and a third check for compatible vector drawings. Review, refine or undo the proposal before applying.

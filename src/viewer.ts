@@ -1,3 +1,4 @@
+import { renderMark } from "./mark-render.js";
 import { aligned, dimensions, difference, maskOutside, raster, type Sheet } from "./pdf.js";
 import { apply, frameFor, type Registration } from "./geometry.js";
 
@@ -66,6 +67,28 @@ function clip() {
     const r = layer.getBoundingClientRect();
     layer.style.clipPath = "inset(0 0 0 " + percent(clamp((dividerX - r.left) / r.width, 0, 1)) + ")";
   }
+}
+export function refreshMarks() {
+  paper.querySelector("svg.userMarks")?.remove();
+  const sheet = visible();
+  const data = sheet?.marks;
+  if (!data || !data.marks.length || mode === "changes" || mode === "swipe") return;
+  const view = frame() ?? frameFor(sheet, sheet, { a: 1, b: 0, x: 0, y: 0 }, angle);
+  const t = mode === "original" ? view.original : view.incoming;
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  svg.classList.add("userMarks");
+  svg.setAttribute("viewBox", "0 0 " + view.w + " " + view.h);
+  const crop = document.createElementNS(svg.namespaceURI!, "svg");
+  crop.setAttribute("width", String(sheet.width));
+  crop.setAttribute("height", String(sheet.height));
+  crop.setAttribute("overflow", "hidden");
+  const g = document.createElementNS(svg.namespaceURI!, "g");
+  g.setAttribute("transform", "matrix(" + [t.a, t.b, -t.b, t.a, t.x, t.y].join(" ") + ")");
+  for (const m of data.marks)
+    if (data.layers.some((l) => l.id === m.layer && l.visible)) crop.append(renderMark(m));
+  g.append(crop);
+  svg.append(g);
+  paper.append(svg);
 }
 function locate() {
   const { W, H } = bounds();
@@ -146,6 +169,7 @@ async function paint() {
       preview.replaceChildren(paper.firstElementChild);
     }
     paper.replaceChildren(part);
+    refreshMarks();
     if (mode === "swipe") clip();
     stage.dataset.ready = "true";
     stage.dataset.mode = mode;

@@ -87,6 +87,41 @@ Score **17 equally weighted criteria** independently of the original 23. Award o
 
 Run [comparison scenarios](tests/comparison.spec.mjs), [frame rejection](tests/landmarks.spec.mjs), [PDF memory checks](tests/report-memory.spec.mjs) and [viewer integration](tests/review.spec.mjs) together. The memory metric counts RGB arrays held by the pinned image embedder. Reassess the instrumentation after library upgrades.
 
+## Phase 3 acceptance
+
+Score one point for each independently verified row out of **28**. Each row needs all listed actions and its integration evidence. Keep the [release gates](RELEASE_CHECKLIST.md) and the earlier 40 criteria separate. Run [editor workflows](tests/markup-tools.spec.mjs), [session tests](tests/markup-session.spec.mjs) and [PDF verification](tests/markup-pdf.spec.mjs) alongside earlier tests.
+
+| ID | Acceptance | Evidence |
+| --- | --- | --- |
+| M01 | Place and edit a text box without losing a focused edit. | All tools, reload before blur |
+| M02 | Point a callout at a feature and retain its label and leader. | All tools, PDF round trip |
+| M03 | Draw a revision cloud over a change. | All tools, cloud path |
+| M04 | Combine cloud and callout without obscuring the change by default. | Cloud and note, A-101 |
+| M05 | Place directional arrows and preserve leader endpoints. | Arrow, callout and PDF |
+| M06 | Draw straight and multi-segment lines and finish a path. | All tools |
+| M07 | Place rectangles, ellipses including equal axes, and closed polygons. | All tools, selection |
+| M08 | Retain a multi-point freehand path. | Pen and PDF |
+| M09 | Highlight and retain opacity. | Highlight and PDF |
+| M10 | Place a stamp and read it back. | Editable stamp cycle |
+| M11 | Save a custom stamp and reuse it. | Library |
+| M12 | Insert an image and check its orientation with distinct colors. | Four rotations and two user unit values |
+| M13 | Place a sticky note by touch and move it. | Narrow-screen test |
+| M14 | Give a 3 by 4 paper-point diagonal a 5 pt paper label. Never infer site scale. | PDF and independent diagonal |
+| M15 | Change color, font, line weight and opacity. | Styled text and PDF |
+| M16 | Snap to known PDF line and markup positions. | Endpoint checks |
+| M17 | Constrain drawing to an axis. | Ortho and keyboard |
+| M18 | Copy, paste, duplicate, rotate, resize, group and ungroup. Guard oversized rotations. | Selection and geometry |
+| M19 | Select multiple marks by marquee or Shift and move them together. | Selection |
+| M20 | Lock, reject changes, unlock and retry. | Selection, locked PDF stamps |
+| M21 | Undo and redo drawing and property edits. | Editor and session |
+| M22 | Exercise keyboard shortcuts, movement under rotation and touch. | Session and touch |
+| M23 | Save, reopen and place a custom tool on another sheet. | Project and library |
+| M24 | Place a reusable construction symbol and verify components. | Detail reference |
+| M25 | Create, hide, show, lock and move between layers. Preserve group integrity. | Layer tests |
+| M26 | Reopen editable PDFs and revise or remove stamps. Preserve native edits, exclude hidden and deleted records. | Independent PDF parser, external edit and extraction tests |
+| M27 | Flatten the active file to a new PDF and verify rendered pixels without editable copies of Plan Review marks. | PDF and image checks |
+| M28 | Verify stable coordinates when zooming, rotating, resizing, exporting, saving and reopening. Protect older projects. | Session, rotated crop, four orientations and same-origin migration |
+
 ## Field checks
 
 - **Superintendent, morning addendum.** Open Alder Court A-101. Confirm incoming page 2 against original page 5. Align at grid intersections A/1 and A/5 and verify D/1. Inspect the red and blue partition and door between Commons 102 and Storage 103 with Swipe and Changes. Compare another unchanged corner. Confirm that paper-point tolerance conveys no building scale or approval.

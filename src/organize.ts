@@ -1,4 +1,5 @@
 import type { Book } from "./session.js";
+import { importMarked } from "./mark-pdf.js";
 import { raster } from "./pdf.js";
 import { el, btn } from "./viewer.js";
 
@@ -82,7 +83,10 @@ async function write(groups: Page[][]) {
   const sources = new Map<Book, import("pdf-lib").PDFDocument>();
   for (const { book } of groups.flat())
     if (!sources.has(book)) {
-      sources.set(book, await PDFDocument.load(await book.file.arrayBuffer(), { updateMetadata: false }));
+      // Read the same clean drawing as the preview. The raw source may still
+      // contain an editable stamp the user has since deleted or hidden.
+      const { data } = await importMarked(await book.file.arrayBuffer());
+      sources.set(book, await PDFDocument.load(data, { updateMetadata: false }));
     }
   const result: Blob[] = [];
   for (const group of groups) {

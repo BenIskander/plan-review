@@ -28,3 +28,21 @@ Published v0.3.0 after verification of the 17 comparison criteria and the prior 
 | Independent QA, field and code reviewers | Acceptance and regression checks | Reopened reports, checked cancellation, changed settings during preview, exercised narrow screens and reopened 0.2.0 projects. |
 | Landmark and report engineers | Frame rejection and eager image embedding | Addressed independent findings PR-11 and PR-13. See [defect evidence](BUGS.md). |
 | Lead | Integration and release | All [17 checks](TESTING.md) and [12 release gates](RELEASE_CHECKLIST.md) passed. |
+
+## Phase 3 · Professional markups
+
+Work on development/professional-markups only. Keep v0.3.0 live. The shared [types](src/mark-types.ts) use upright paper points and clockwise angles. Preserve previous projects with optional fields.
+
+| Owner | Files | Deliverable |
+| --- | --- | --- |
+| Lead | Shared contracts, document model, persistence, integration, tool libraries, dialogs, properties, styles and release | Validate local inputs and preserve saved data. Review every integration. |
+| SVG engineer | src/mark-render.ts | Shared renderer for shapes, callouts, stamps, text, clouds, dimensions, images and PDF appearances. |
+| Interaction engineer | src/mark-editor.ts | Pan, zoom, page rotation, placement, selection, hit testing, drag, resize, orthogonal constraints and PDF geometry snaps. |
+| PDF engineer | src/mark-pdf.ts | Editable and flattened PDF output, reimport, crop and rotation checks. |
+| Independent QA and release auditor | tests and inspection | Verify complete workflows, construction usability, exported coordinates, data integrity, security and performance before release. |
+
+### Inspection evidence
+
+- Distinct rendering, editor and PDF specialists delivered their modules. The lead integrated model, recovery, UI, keyboard operations and export.
+- Separate authors supplied [tool tests](tests/markup-tools.spec.mjs) and [PDF tests](tests/markup-pdf.spec.mjs). The lead supplied [session and integration tests](tests/markup-session.spec.mjs).
+- Independent field, privacy and release reviewers checked all four sheet edges, migration, stale writers, typed edits, layer boundaries and exported files. See the [defect register](BUGS.md) and [28 acceptance rows](TESTING.md).

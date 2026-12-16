@@ -56,6 +56,18 @@ An independent distribution audit caught a missing register warning on individua
 - The [live site](https://beniskander.github.io/plan-review/) passed all 33 signed-out cases. All 74 files matched after normalizing text line endings. An anonymous [download](https://github.com/BenIskander/plan-review/releases/download/v0.3.0/plan-review-v0.3.0.zip) matched the published checksum and all 74 extracted files. SHA-256 `0f7f367602852541424f2206bd92fcfd1d7bf794c61eb8adbc3726be1755ad03`. Repeated all 33 tests on that download. Tested the Windows launchers by directing the desktop handoff URL to a clean browser.
 - Check the source sheets before relying on change suggestions. See the [comparison guide](README.md) for coverage, filters, simplified PDF text and image limits. Markups, scale calibration, physical printing and hardware tablet verification remain outside these results.
 
-## Resume · Phase 3
+## Phase 3 · v0.4.0 candidate
 
-Develop v0.4.0 professional markups off main. Start with the page-space model and a saved-project round trip using a rotated crop. Preserve the earlier review and comparison workflows. Complete the full markup phase before publishing.
+The [28 markup criteria](TESTING.md) extend the 40 previous checks. The lead integrated the page model, validation, history, tool library, properties, recovery and viewer. Separate specialists built interactive drawing, SVG rendering and PDF input/output. Independent engineers tested the tools, release package requirements, PDF results, field workflows, privacy and migration.
+
+- The editor and main viewer were checked at four rotations and three zoom levels. Maximum rectangle position error against independent projection was 0.000052 CSS pixels in the editor and 0.00151 pixels in the viewer. A 604.8 by 216 paper-point diagonal displayed 642.21 pt. These results describe paper coordinates only.
+- Sixteen tools passed appearance and round-trip checks. The PDF tests used a known color in each corner of an image. Under four rotations, two values of UserUnit and nonzero crop offsets the expected bounds at 2× were within one pixel. An independent parser examined annotations, flags and streams after edits, flattening and deletion. See the [defect register](BUGS.md) for earlier failures.
+- The field reviewer exported a synthetic 240-page set with 128 marks in 2.328 s editable and 2.265 s flattened on Windows. The outputs had 128 and zero stamps respectively. A previous attempt timed out during concurrent rebuilding. These measurements are for the sample only. The first complete local suite passed 94 browser executions before adding the dedicated circle regression.
+- On the same browser origin a project saved with v0.3.0 retained its bookmark, hold, note, alignment, 1.4 pt tolerance and all 847 review CSV characters. A rectangle and locked note survived the upgrade. The older viewer refused to read the version 2 project. A stale tab could not overwrite it.
+- File operations and SVG rendering use local resources. External rewrites can keep stamps native without editable controls. Inspect dense labels and image quality. Never assume page extraction or flattening removes confidential information.
+
+All 28 acceptance rows have passing evidence. A clean install, lint, strict type checking, production build and five Python tests passed. A Windows lock interrupted one rebuild. The retry succeeded. After adding separate checks for Shift-constrained circles and rotated bounds the local suite passed all 98 browser executions without retries. Independent checks verified clip prevention at all four edges on both Chromium and Edge.
+
+### Resume
+
+Verify the candidate archive, CI, live site, release and public download before moving to v0.5.0. Keep the current phase on its own branch until ready for distribution.

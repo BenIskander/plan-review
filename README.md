@@ -2,7 +2,7 @@
 
 **Compare construction drawings before distributing an addendum.** Open the original set and the incoming PDF, find a revised sheet, then follow a moved wall or door across both versions. Keep a record of every incoming page, including duplicates and scans that still need a person to identify them.
 
-[Open the live viewer](https://beniskander.github.io/plan-review/) · [Download the offline build](https://github.com/BenIskander/plan-review/releases/tag/v0.3.0) · [Windows instructions](OFFLINE.md)
+[Open the live viewer](https://beniskander.github.io/plan-review/) · [Download the offline build](https://github.com/BenIskander/plan-review/releases/tag/v0.4.0) · [Windows instructions](OFFLINE.md)
 
 ![A-101 Changes view showing the previous partition in red and the revised partition in blue between Commons 102 and Storage 103](docs/a101-comparison.png)
 
@@ -53,6 +53,22 @@ The first seven CSV columns preserve the detected findings. Manual edits add sep
 4. Choose **CSV report** for settings, page summaries and top-left pixel bounds or **Comparison PDF** for an index and raster overlays. Click the download link before changing settings or closing the window. The PDF uses simplified label text and can shorten long values. Keep the CSV and source PDFs. Never scale the report.
 5. **All incoming pages** compares the active tab sequentially. The index includes skipped pages. Check every skip. Holds, issuer queries, duplicate or inconsistent identities, unverified bases, stale revisions and unaligned geometry need attention. A corrected label requires a matching manual pair, a higher numeric revision and a **Reviewed** decision for batch use. One-off visual checks can still inspect a disputed pair. **Stop** cancels generation. If accumulated PNGs exceed 96 MiB, export individual pages or use CSV.
 
+## Mark up a drawing
+
+Press **M** or choose **Mark up** below the sheet list. The page picker stays within one source PDF. Original mode edits the original file’s review layer. Changes and Swipe start on the incoming PDF. Comparisons exclude markups, so finishing an edit from either comparison mode reveals Incoming.
+
+![Alder Court review cloud with a wall coordination note and an arrow](docs/markups.png)
+
+1. Choose a tool. Drag across the sheet for shapes, highlights, freehand strokes and arrows. Click vertices for a polyline or polygon and double-click or press Enter to finish. Hold Shift while drawing with **Ellipse** for a circle. **Snap** uses nearby markup geometry and visible-page coordinates of straight PDF stroke endpoints and midpoints. Check each target. **Ortho** or Shift constrains lines and movement.
+2. Set properties before drawing or select a mark to restyle it. Use text, sticky notes, callouts or **Cloud + note** to explain a coordination issue. Drag a callout from the leader tip toward its label. For a custom stamp, set the stamp text, size, style and color. **Image** accepts local PNG and JPEG files up to 16 MiB. Inserted copies are re-encoded as PNG up to 1,600 pixels per side. On narrow screens close Properties to draw.
+3. A **Dimension** shows the length in paper points unless you enter a custom label. A typed label is user-supplied. There is no calibrated construction scale or quantity takeoff in this version.
+4. Press **V** for selection, drag a marquee or Shift-click to select multiple items. Drag a corner to resize. Use **Rotate 90°** to rotate the selection or **Rotate view** to turn the paper. Nudge with arrow keys. Shift increases the step. Press **H** to pan. Use Ctrl or Cmd with C, V, D, G, Z or Y for copy, paste, duplicate, group, undo or redo. Clipboard scope is the open editor. History retains up to 80 steps per page in memory.
+5. Group items on a single layer. Choose a destination layer and **Move selection here** first when necessary. Lock individual marks or layers to prevent accidental edits. Use **Tool library** for detail references, section symbols or custom tools. **Save selection** stores a reusable copy in the current tab. **Done** returns to the workspace. Save a project under Projects to keep edits and custom tools across sessions.
+6. **Export PDF** includes all pages of the selected PDF and only visible Plan Review layers. Choose **Editable stamps** to reopen marks here or **Flatten markups** to draw them permanently into a new copy. Click **Download** before closing the editor. Both outputs use transparent raster appearances up to approximately four megapixels per mark. Editable output carries the mark data, including image bytes and text. Verify the file in a separate viewer. Edited or rewritten native stamps may remain visible without Plan Review editing controls.
+7. **Pages** uses the clean drawing without editable Plan Review marks. To assemble a package with markups, open your flattened output first. Other annotations and attachments can remain in exported PDFs. Never use flattening, hidden layers or extraction for redaction. Retain the original PDFs and an independent backup.
+
+Projects with markup data use version 2. They open in this version or later compatible viewers. Version 1 projects remain readable. Older versions refuse version 2 projects to prevent loss of edits.
+
 ## Organize and find drawings
 
 - **Find** searches open documents, including extracted text, labels, titles and review notes. Star a page in the index and use **Bookmarks** in Find to revisit it. **OCR current page** runs English recognition locally. Verify the results against the scan. Recognized text stays separate from sheet identity.
@@ -72,11 +88,11 @@ The first seven CSV columns preserve the detected findings. Manual edits add sep
 
 ## Run offline on Windows
 
-Install Node.js 24 LTS or newer once. Download the release ZIP named **plan-review-v0.3.0.zip**, extract the whole folder and double-click **Start.cmd**. Keep the console open. The launcher starts a loopback server on port 48737 by default and opens the viewer. Close it with Ctrl+C. The downloaded build includes the application, PDF.js worker, supporting resources, drawings and notices. No package installation or account is required for the extracted build.
+Install Node.js 24 LTS or newer once. Download the release ZIP named **plan-review-v0.4.0.zip**, extract the whole folder and double-click **Start.cmd**. Keep the console open. The launcher starts a loopback server on port 48737 by default and opens the viewer. Close it with Ctrl+C. The downloaded build includes the application, PDF.js worker, supporting resources, drawings and notices. No package installation or account is required for the extracted build.
 
 ## What happens to your files
 
-The hosted demo downloads application assets and fictional examples from GitHub Pages. Selected PDFs and the register are processed in the browser. The application has no upload endpoint, analytics, external fonts or runtime CDN. It does not send or log selected file names, page content, extracted text or screenshots. By default, edits stay in the tab. Saving a project opts into IndexedDB storage of the source files, active pages, register, text recognized by OCR, bookmarks, review decisions and alignment. Browser storage is shared with other pages on the same origin and accessible to people using the same profile. Browser cleanup or quota limits can remove data or prevent saving. Use one editing session per project. If a second tab changes or forgets a project, a stale tab will stop saving. Save your work as a new copy or reopen the latest version. Temporary zoom, comparison filters and page arrangements are excluded from recovery. Exported files may contain sensitive project information.
+The hosted demo downloads application assets and fictional examples from GitHub Pages. Selected PDFs and the register are processed in the browser. The application has no upload endpoint, analytics, external fonts or runtime CDN. It does not send or log selected file names, page content, extracted text or screenshots. By default, edits stay in the tab. Saving a project opts into IndexedDB storage of the source files, active pages, register, text recognized by OCR, bookmarks, review decisions, alignment, markups, images and custom tools. Browser storage is shared with other pages on the same origin and accessible to people using the same profile. Browser cleanup or quota limits can remove data or prevent saving. Use one editing session per project. If a second tab changes or forgets a project, a stale tab will stop saving. Save your work as a new copy or reopen the latest version. Temporary zoom, comparison filters and page arrangements are excluded from recovery. Exported files may contain sensitive project information.
 
 For offline work, use the release package and keep drawings outside the server folder. Follow your organization’s document-handling requirements.
 
@@ -119,11 +135,11 @@ npx playwright install chromium --only-shell
 npm test
 ```
 
-The [five reference tests](samples/test_check_set.py) cover the supplied set and validation rules. The [browser tests](tests/review.spec.mjs) run at the server root and under `/plan-review/`. They check the exported fields, visible changes, a second synthetic package, manual pairing, blocked network access, bad imports, original file hashes and narrow screens. They also exercise a known transform, touch input, local OCR, session recovery, linked views and a generated 240-sheet set. The suite reopens generated PDFs with pypdf and the viewer. The [comparison tests](tests/comparison.spec.mjs) check classification, report totals, filters, cancellation and skipped pages. Reopened PDF image pixels must match the preview. CI deploys the tested static output from main.
+The [five reference tests](samples/test_check_set.py) cover the supplied set and validation rules. The [browser tests](tests/review.spec.mjs) run at the server root and under `/plan-review/`. They check the exported fields, visible changes, a second synthetic package, manual pairing, blocked network access, bad imports, original file hashes and narrow screens. They also exercise a known transform, touch input, local OCR, session recovery, linked views and a generated 240-sheet set. The suite reopens generated PDFs with pypdf and the viewer. [Markup tests](tests/markup-session.spec.mjs) check placement, project recovery and PDF round trips. The [comparison tests](tests/comparison.spec.mjs) check classification, report totals, filters, cancellation and skipped pages. Reopened PDF image pixels must match the preview. CI deploys the tested static output from main.
 
 ## Roadmap
 
-The next phase covers persistent, editable drawing markups and flattened output. See the [phase roadmap](ROADMAP.md), [changelog](CHANGELOG.md) and [development record](PROGRESS.md) for subsequent work on markups, measurements, document control and visual search.
+The next phase covers calibrated measurements and construction takeoffs. See the [phase roadmap](ROADMAP.md), [changelog](CHANGELOG.md) and [development record](PROGRESS.md) for subsequent work on markups, measurements, document control and visual search.
 
 Developers can start with the [architecture](ARCHITECTURE.md), [test guide](TESTING.md) and [release checklist](RELEASE_CHECKLIST.md).
 

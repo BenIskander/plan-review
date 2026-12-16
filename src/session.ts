@@ -1,4 +1,7 @@
 import type { PDFDocumentLoadingTask } from "pdfjs-dist";
+import type { PageMarks, Preset } from "./mark-types.js";
+import { validateLibrary, validatePage } from "./mark-model.js";
+import { importMarked } from "./mark-pdf.js";
 import { openDocument, type Sheet } from "./pdf.js";
 import { compare, readRegister, type Register, type Decision } from "./review.js";
 import { assess, type Registration } from "./geometry.js";
@@ -17,6 +20,7 @@ export type Tab = {
   lastIncoming: number;
   showingBase: boolean;
   dirty: boolean;
+  library: Preset[];
 };
 export type Book = { tab: Tab; original: boolean; name: string; pages: Sheet[]; file: File };
 export function books(tabs: Tab[]): Book[] {
@@ -43,11 +47,12 @@ export function books(tabs: Tab[]): Book[] {
 }
 export const release = (tasks: PDFDocumentLoadingTask[]) =>
   Promise.allSettled(tasks.map((t) => t.destroy()));
-type PageNotes = { bookmark?: boolean; ocr?: string };
+type PageNotes = { bookmark?: boolean; ocr?: string; marks?: PageMarks };
 function snapshot(t: Tab) {
-  const notes = (p: Sheet): PageNotes => ({ bookmark: p.bookmark, ocr: p.ocr });
+  const notes = (p: Sheet): PageNotes => ({ bookmark: p.bookmark, ocr: p.ocr, marks: p.marks });
   return {
     source: t.source,
+    library: t.library,
     decisions: t.decisions,
     alignments: t.alignments,
     lastBase: t.lastBase,
@@ -63,7 +68,7 @@ export type Project = {
   name: string;
   updated: number;
   revision?: string;
-  version: 1;
+  version: 1 | 2;
   active: number;
   tabs: Snapshot[];
 };
@@ -76,8 +81,14 @@ export async function readTab(
   try {
     const { csv, original: base, incoming: file, demo } = source;
     const register = csv ? readRegister(await csv.text()) : undefined;
-    const original = base ? await openDocument(await base.arrayBuffer(), tasks, update, "base") : [];
-    const incoming = await openDocument(await file.arrayBuffer(), tasks, update, "incoming");
+    async function open(file: File, role: string) {
+      const { data, pages } = await importMarked(await file.arrayBuffer());
+      const sheets = await openDocument(data, tasks, update, role);
+      for (const sheet of sheets) sheet.marks = pages.get(sheet.page);
+      return sheets;
+    }
+    const original = base ? await open(base, "base") : [];
+    const incoming = await open(file, "incoming");
     const result = compare(
       original.map((p) => p.label),
       incoming.map((p) => p.label),
@@ -98,6 +109,7 @@ export async function readTab(
       lastIncoming: Math.max(0, first),
       showingBase: false,
       dirty: false,
+      library: validateLibrary(saved?.library ?? []),
     };
     if (saved) {
       if (
@@ -109,6 +121,7 @@ export async function readTab(
         throw Error();
       const restore = (p: Sheet, n: PageNotes) => {
         p.bookmark = !!n.bookmark;
+        if (n.marks !== undefined) p.marks = validatePage(n.marks);
         p.ocr = typeof n.ocr === "string" ? n.ocr : undefined;
       };
       original.forEach((p, i) => {
@@ -173,7 +186,7 @@ export const recent = async () =>
   );
 export const recover = async (id: string) => {
   const project = await access<Project>("readonly", (tx) => tx.objectStore("projects").get(id));
-  if (project?.version !== 1 || !project.tabs[project.active]) throw Error();
+  if ((project?.version !== 1 && project?.version !== 2) || !project.tabs[project.active]) throw Error();
   return project;
 };
 // IndexedDB serializes overlapping read/write transactions across browser tabs.
@@ -208,7 +221,10 @@ export async function save(id: string, name: string, tabs: Tab[], active: Tab, e
   const updated = Date.now();
   const revision = crypto.randomUUID();
   const data: Project = {
-    version: 1,
+    // Earlier viewers must refuse projects whose edits they would discard.
+    version: tabs.some((t) => t.library.length || [...t.incoming, ...t.original].some((p) => p.marks))
+      ? 2
+      : 1,
     id,
     name,
     updated,

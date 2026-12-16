@@ -17,6 +17,7 @@ import { find } from "./find.js";
 import { split } from "./split.js";
 import { organize } from "./organize.js";
 import { icons } from "./icons.js";
+import { openMarkups } from "./markups.js";
 import { openComparison } from "./comparison.js";
 import { startAlignment } from "./alignment.js";
 import type { Registration } from "./geometry.js";
@@ -24,6 +25,7 @@ import { dimensions, InputError, raster } from "./pdf.js";
 import { exportCSV, selectedBase, type Decision, type Review } from "./review.js";
 import {
   activeMode,
+  refreshMarks,
   btn,
   direction,
   display,
@@ -211,6 +213,10 @@ function describe() {
     page = pages()[selected];
   const base = selectedBase(r, d);
   const shown = activeMode() === "original" && base !== null ? data.original[base] : page;
+  const count = shown.marks?.marks.length ?? 0;
+  btn("markup").textContent = count ? "Markups (" + count + ")" : "Mark up";
+  btn("markup").title =
+    "Mark up " + (activeMode() === "original" ? "original" : "incoming") + " p. " + shown.page + " (M)";
   const { w, h } = dimensions(shown, direction());
   const inches = (n: number) => Number((n / 72).toFixed(2));
   el("size").textContent = inches(w) + " × " + inches(h) + " in";
@@ -392,6 +398,8 @@ function changed() {
 }
 const hasNotes = (tab: Tab) =>
   tab.dirty ||
+  tab.library.length > 0 ||
+  [...tab.incoming, ...tab.original].some((p) => p.marks) ||
   tab.original.some((p) => p.ocr || p.bookmark) ||
   tab.incoming.some((p) => p.ocr || p.bookmark);
 const atRisk = () => !!pending || failed || (!project && tabs.some(hasNotes));
@@ -438,6 +446,7 @@ function activate(tab: Tab, initial = false) {
     el(key).querySelector("b")!.textContent = String(count);
   }
   btn("export").disabled = false;
+  btn("markup").disabled = false;
   el("noticeText").textContent = "";
   el("detected").textContent = "";
   btn("reset").click();
@@ -598,9 +607,34 @@ btn("find").onclick = () => {
     });
   }
 };
+btn("markup").onclick = () => {
+  if (!data || loading) return;
+  const original = activeMode() === "original";
+  const pair = showingBase ? selected : selectedBase(rows()[selected], decisions.get(selected));
+  const book = allBooks().find((b) => b.tab === data && b.original === original);
+  if (!book || (original && pair === null)) return;
+  let edited = false;
+  openMarkups(book, original ? pair! : selected, () => {
+    edited = true;
+    changed();
+    refreshMarks();
+    describe();
+  });
+  dialog("markDialog").addEventListener(
+    "close",
+    () => {
+      // Comparisons intentionally exclude markups. Reveal the edited layer.
+      if (edited && (activeMode() === "changes" || activeMode() === "swipe")) {
+        document.querySelector<HTMLButtonElement>('button[data-mode="incoming"]')!.click();
+      }
+    },
+    { once: true },
+  );
+};
 btn("pagesTool").onclick = () => {
   if (!data) return;
   const docs = allBooks();
+  el("sourceWarning").hidden = !docs.some((b) => b.pages.some((p) => p.marks));
   organize(
     docs,
     docs.find((b) => b.pages === pages())!,
@@ -832,6 +866,7 @@ document.addEventListener("keydown", (e) => {
     w: () => fit(true),
     t: () => btn("rotate").click(),
     a: () => btn("align").click(),
+    m: () => btn("markup").click(),
     i: () => btn("drawer").click(),
     r: () => btn("focus").click(),
     "?": () => btn("help").click(),

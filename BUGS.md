@@ -20,6 +20,14 @@ Critical and high defects block release. A correction remains open until an inde
 | PR-14 | Low | Region counts clipped at 320 px. | Wrap region details. Closed after testing widths from 320 to 1024 px. |
 | PR-15 | Medium | Fractionally offset stacked panes produced an 11.192 pt residual from equal touch picks at 320 by 810. | Use whole CSS pixel offsets between panes. Assert zero residual on the same input. Closed after independent verification at ten viewport sizes. |
 | PR-16 | Medium | A single comparison omitted a known base/register warning. | Put register uncertainty and holds before routine status text. Show alignment first in each PDF overlay header. Closed after independently checking incomplete, conflicting and valid registers in Chromium, CSV and both PDF pages. |
+| PR-17 | High | Deleting or hiding a reimported stamp left it in the organizer’s raw source. | Use the same cleaned drawing for preview and output. Closed after independent deletion, hidden-layer and indirect-object checks. |
+| PR-18 | High | External deletion of a stamp could leave an unreachable image and private text in a later PDF. | Follow the live trailer graph and prune unreachable objects before saving the temporary copy. Closed after independent inspection of both PDF exports including the detached image streams. |
+| PR-19 | Medium | A third-party appearance change could revert to the earlier stored markup. | Check stamp appearance, image and mask bytes as well as the metadata before detaching it. Preserve changed annotations as native. Closed after checking the replacement image and its pixel color. |
+| PR-20 | Medium | Rotating a wide group could move a member off paper. A hidden member on another layer could stay behind during a move. | Bound rotations and require one layer per group. Closed after independent geometry and layer rechecks. |
+| PR-21 | Medium | A text area saved only on blur, losing typing on reload. | Commit input immediately, grouping typing into one undo step. Independent reload and focused input checks passed. Closed. |
+| PR-22 | Medium | Default cloud callout obscured the underlying revision. Invalid XML characters in user text could also block appearance generation. | Keep the cloud transparent, give the label a background and replace invalid XML characters in the appearance only. Closed after interactive and serialized SVG checks. |
+| PR-23 | Low | Returning from an edit in Changes could hide all edits. Phone properties could cover the drawing. | Reveal the edited layer and prompt the user to close Properties before drawing. Closed after independent touch and mode checks. |
+| PR-24 | Medium | Duplicate and nudge on a 90° rectangle near an edge could clip the visible copy by 6.76 and 10.14 CSS pixels respectively. | Test the rotated stroke bounds. Copy inward when necessary and refuse nudges that would clip. Closed after eight independent Chromium and Edge cases at all four edges. |
 
 ## Scope limits
 

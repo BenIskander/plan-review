@@ -15,8 +15,16 @@ closing Compare. Its filters are temporary. Never scale a comparison report.
 Inspect the result before issuing it. Stop the server with Ctrl+C. No npm install,
 internet connection or account is needed after setup.
 
+Use **Mark up** (M) to add comments and graphics on the current sheet.
+Choose **Export PDF** for the full source PDF with visible Plan Review layers.
+Choose editable stamps for further work or flatten markups for a static copy.
+The Pages organizer excludes editable marks. To include them, open the
+flattened PDF first. Markup exports can retain original attachments and
+third-party annotations. Never rely on this workflow for redaction.
+Dimensions show paper points or your own label. No drawing scale is assumed.
+
 **Projects → Save new project** enables recovery in this browser profile. Saved
-copies include PDFs, OCR text and edits. Use a trusted device and retain backups.
+copies include PDFs, OCR text, markups and custom tools. Older viewers cannot open projects saved with version 2 markup data. Use a trusted device and retain backups.
 Reopen in the same browser at the same address and port, then choose **Projects**.
 The Windows launcher defaults to port 48737. Running `node serve.mjs` defaults to
 4173. If the port is busy, close the previous server. Changing ports creates a

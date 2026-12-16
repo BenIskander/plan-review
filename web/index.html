@@ -15,6 +15,7 @@
     <link rel="stylesheet" href="./alignment.css" />
     <link rel="stylesheet" href="./library.css" />
     <link rel="stylesheet" href="./comparison.css" />
+    <link rel="stylesheet" href="./markups.css" />
     <script type="module" src="./main.js"></script>
   </head>
   <body>
@@ -80,7 +81,10 @@
         <section class="info">
           <div class="eyebrow" id="findingTitle">Review</div>
           <p id="reason"></p>
-          <button id="review" data-icon="edit" disabled>Review page</button>
+          <div class="pageActions">
+            <button id="review" data-icon="edit" disabled>Review page</button
+            ><button id="markup" disabled>Mark up</button>
+          </div>
         </section>
       </aside>
       <section class="workspace" aria-label="Drawing viewer">
@@ -317,6 +321,10 @@
         Build a new PDF from open tabs. Choose output rows to move, replace, remove or extract. Originals
         stay intact.
       </p>
+      <p id="sourceWarning" hidden>
+        Pages omits editable Plan Review marks, including marks in reopened files. To include current
+        markups, export a flattened copy in Mark up and open it first.
+      </p>
       <div class="commandBar">
         <label>Source PDF<select id="fromBook"></select></label>
         <label>Pages<input id="ranges" placeholder="1-3, 6, 8" autocomplete="off" /></label>
@@ -352,6 +360,122 @@
         ><span>Drag to pan · Scroll to zoom · Linked by relative page position</span>
       </div>
       <div id="splitPanels"></div>
+    </dialog>
+    <dialog id="markDialog" aria-labelledby="markTitle">
+      <div class="markBar">
+        <h2 id="markTitle">Mark up</h2>
+        <select id="markSheet" aria-label="Page to mark up"></select>
+        <button id="mUndo" title="Undo (Ctrl+Z)" aria-label="Undo (Ctrl+Z)">Undo</button>
+        <button id="mRedo" title="Redo (Ctrl+Y)" aria-label="Redo (Ctrl+Y)">Redo</button>
+        <button id="mOut" title="Zoom out" aria-label="Zoom out">−</button>
+        <button id="mFit" title="Fit to page (0)" aria-label="Fit to page (0)">Fit</button>
+        <button id="mIn" title="Zoom in" aria-label="Zoom in">+</button>
+        <button id="mTurn">Rotate view</button>
+        <label><input id="mSnap" type="checkbox" />Snap</label
+        ><label><input id="mOrtho" type="checkbox" />Ortho</label> <span class="stretch"></span
+        ><button id="mProps" aria-pressed="true">Properties</button
+        ><button class="primary" id="mDone">Done</button>
+      </div>
+      <div id="markDesk">
+        <div id="markTools" role="group" aria-label="Markup tools"></div>
+        <div id="markHost" tabindex="0" aria-label="Drawing markup surface"></div>
+        <section id="markInspector" aria-label="Markup properties">
+          <h3 id="mHeading">Selection</h3>
+          <div class="mGroup">
+            <label id="mTextLabel">Text<textarea rows="2" maxlength="5000" id="mText"></textarea></label>
+            <div id="mPic" hidden>
+              <button id="mBrowse">Choose image</button
+              ><input id="mFile" type="file" accept="image/png,image/jpeg" hidden /><span
+                id="mImgInfo"
+              ></span>
+            </div>
+            <div class="mGrid">
+              <label>Color<input id="mColor" type="color" /></label
+              ><label>Fill<input id="mFill" type="color" /></label>
+              <label><input type="checkbox" id="mClear" />No fill</label>
+              <label
+                >Weight (pt)<input id="mWeight" type="number" min="0.1" max="100" step="any"
+              /></label>
+              <label
+                >Font<select id="mFont">
+                  <option value="sans-serif">Sans</option>
+                  <option value="serif">Serif</option>
+                  <option value="monospace">Mono</option>
+                </select></label
+              >
+              <label>Size (pt)<input type="number" id="mSize" min="1" max="512" step="any" /></label>
+            </div>
+            <label
+              >Opacity <output id="mOpacityLabel"></output
+              ><input id="mOpacity" type="range" min="1" max="100"
+            /></label>
+            <button id="mFinish" hidden>Finish path (Enter)</button>
+          </div>
+          <details open>
+            <summary>Selection</summary>
+            <div class="mGroup">
+              <select id="mList" aria-label="Select a markup"></select>
+              <div class="mCommands">
+                <button id="mCopy">Copy</button>
+                <button id="mPaste">Paste</button>
+                <button id="mDuplicate">Duplicate</button>
+                <button id="mRotate">Rotate 90°</button>
+                <button id="mGroup">Group</button>
+                <button id="mLock">Lock</button>
+                <button id="mDelete">Delete</button>
+                <button id="mAll">Select all</button>
+              </div>
+            </div>
+          </details>
+          <details open>
+            <summary>Layers</summary>
+            <div class="mGroup">
+              <select id="mLayer" aria-label="Active layer"></select>
+              <div class="mCommands">
+                <button id="mAddLayer">New</button>
+                <button id="mShow">Hide</button>
+                <button id="mFreeze">Lock layer</button>
+                <button id="mMove">Move selection here</button>
+              </div>
+            </div>
+          </details>
+          <details open>
+            <summary>Tool library</summary>
+            <div class="mGroup">
+              <select id="mLibrary" aria-label="Library item"></select>
+              <div class="mCommands">
+                <button id="mUse">Place</button>
+                <button id="mStore">Save selection</button>
+                <button id="mForget">Remove</button>
+              </div>
+              <p>Save a project to keep this tab’s custom tools.</p>
+            </div>
+          </details>
+          <details>
+            <summary>Shortcuts and help</summary>
+            <div class="mGroup">
+              <p>
+                Select with V, pan with H or the middle button. Shift adds to your selection or constrains
+                lines. Drag a corner to resize. Arrow keys nudge, Shift increases the step. Use Ctrl+C, V,
+                D, G, Z or Y to copy, paste, duplicate, group, undo or redo. Press Esc to cancel drawing.
+                Snap targets straight PDF strokes and existing markup geometry. Verify all snaps visually.
+              </p>
+            </div>
+          </details>
+        </section>
+      </div>
+      <div class="markFoot">
+        <span id="mMessage" role="status"></span>
+        <div class="mExport">
+          <span id="mScope"></span>
+          <select id="mFormat" aria-label="Export format">
+            <option value="editable">Editable stamps</option>
+            <option value="flat">Flatten markups</option>
+          </select>
+          <button class="primary" id="mExport">Export PDF</button
+          ><a hidden id="mLink" download>Download</a>
+        </div>
+      </div>
     </dialog>
     <dialog id="comparison" aria-labelledby="comparisonTitle">
       <div class="dialogTitle">
