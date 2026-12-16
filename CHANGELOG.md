@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.0](https://github.com/BenIskander/plan-review/releases/tag/v0.3.0) · Advanced comparison
+
+- Suggest reference points and a third check for compatible vector drawings. Review, refine or undo the proposal before applying.
+- Compare matching coverage with adjustable layers, incoming opacity, noise filters, automatic clouds and a navigable list of added, removed and mixed ink regions.
+- Generate single-sheet or batch CSV and PDF reports. Include source pages, alignment evidence, filter settings and skipped sheets. Preserve the earlier review CSV and project format.
+- Block unverified corrected matches in batches, release decoded PDF images between pages and support cancellation. Keep equal tap positions consistent across stacked alignment panes.
+
 ## [0.2.0](https://github.com/BenIskander/plan-review/releases/tag/v0.2.0) · Drawing management
 
 - Align a pair using two independent reference locations and check the fit at a third landmark. Adjust the tolerance in paper points. Export alignment evidence in the review CSV.

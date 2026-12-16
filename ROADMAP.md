@@ -24,4 +24,4 @@ Each minor version owns the full phase in its row. Fixes and refinements follow 
 
 ## Acceptance
 
-Phase 1 has [23 individually testable criteria](TESTING.md). Each phase must pass the [release checklist](RELEASE_CHECKLIST.md) before the next one starts. See [current tasks](TASKS.md) for owners, dependencies and handoffs.
+[Acceptance matrices](TESTING.md) define 23 Phase 1 criteria and 17 Phase 2 criteria. Each phase must pass the [release checklist](RELEASE_CHECKLIST.md) before the next one starts. See [current tasks](TASKS.md) for owners, dependencies and handoffs.

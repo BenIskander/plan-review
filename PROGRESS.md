@@ -36,6 +36,17 @@ All 23 Phase 1 criteria have passing evidence. Seven specialist agents took part
 - Downloaded the [public ZIP](https://github.com/BenIskander/plan-review/releases/download/v0.2.0/plan-review-v0.2.0.zip) and checksum anonymously. SHA-256 `532a86266e3f2ba846a6df836e36d4d8c81c4ff7da7114de12cb0ca651d8fae8`. All 67 files matched byte for byte and 23 browser cases passed again. Physical printing and hardware tablet operation remain manual field checks.
 - Refresh any old demo tab and recreate PDF extracts from pre-release builds. The corrected version omits link destinations and checks for hidden page objects. Static extraction is unsuitable for redaction.
 
-## Resume · Phase 2
+## Phase 2 · v0.3.0 candidate
 
-Start with layer controls, automatic alignment proposals and a single comparison pipeline for reports and the active drawing. Keep v0.2.0 public until all of Phase 2 passes the [release checklist](RELEASE_CHECKLIST.md). See [tasks](TASKS.md) for dependencies.
+All [17 comparison criteria](TESTING.md) have passing evidence alongside the 23 previous criteria. This checkpoint covers the tested local candidate. Record the final tag and public verification after delivery.
+
+- Geometry, change analysis and PDF engineers built proposals, classification and reports. The lead connected the viewer, comparison worker, batch and controls. Independent field, QA and code reviewers challenged matching, memory, UX and persistence. Further specialist fixes are recorded in [BUGS.md](BUGS.md).
+- The first complete pass had 63 successes in 66 executions. Two failures exposed the half-pixel pane offset. A newly expanded border test also caught an old build. After the corrections, a fresh install, lint, strict types, build, five Python tests and all 66 local Chromium executions passed without retries. The 248-page import took 471 and 418 ms to first frame. Independent touch checks gave 0.000 pt error at ten viewport sizes.
+- The rotated fixture recovered −14.036243° and scale 1.212678. A shifted plan with a fixed border, split frame, double border or title strip no longer produced a proposal. Inspect every suggested pair. Similar layouts can still mislead a geometric match.
+- Independent analysis checked 400 synthetic masks. Default A-101 produced 12 regions on the local build. The PDF reader compared all decoded image pixels against the preview. A synthetic 14-pair batch took 3.524 seconds locally to generate 16 PDF pages including the index. These measurements do not predict large-scan performance.
+- Six 1834 × 1310 overlays retained 43,245,720 decoded RGB bytes with deferred embedding. Eager embedding peaked at 7,207,620 bytes and retained zero at save. This metric covers the image embedder, excluding compressed data and other browser memory.
+- Two reviewers saved a project with v0.2.0, switched builds on the same origin, and reopened it. A saved hold, bookmark, manual note, alignment and tolerance were retained. One review CSV matched all 858 characters. Batch export skipped the held revision. Requests during an independent batch remained local to the serving origin.
+
+### Resume
+
+Verify the candidate archive, CI, Pages deployment, public release and independent download as described in [release gates](RELEASE_CHECKLIST.md). Do not enter Phase 3 until these steps pass.

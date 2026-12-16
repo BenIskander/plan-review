@@ -11,6 +11,7 @@ import {
 } from "./geometry.js";
 import { raster, type Sheet } from "./pdf.js";
 import { btn, el } from "./viewer.js";
+import { suggest } from "./automatic.js";
 
 const dialog = el("alignDialog") as HTMLDialogElement;
 const tolerance = el("tolerance") as HTMLInputElement;
@@ -294,6 +295,7 @@ export function startAlignment(
   commit: (value: Registration | undefined) => void,
 ) {
   const pages: [Sheet, Sheet] = [original, incoming];
+  const stop = new AbortController();
   let points: Draft = saved ? structuredClone(saved.points) : empty(),
     step = saved ? 2 : 0;
   let adjustment: [number, number] = [step, step];
@@ -391,6 +393,33 @@ export function startAlignment(
     select(0);
   };
   btn("alignCancel").onclick = () => dialog.close();
+  const auto = btn("autoAlign");
+  const lock = (active: boolean) => {
+    for (const element of dialog.querySelectorAll<HTMLElement>(
+      "#panes,.steps,.alignmentReadout,.alignActions",
+    ))
+      element.inert = active;
+    auto.textContent = active ? "Matching…" : "Auto align";
+  };
+  auto.onclick = async () => {
+    lock(true);
+    el("alignPrompt").textContent = "Looking for matching drawing features…";
+    try {
+      const candidate = await suggest(original, incoming, stop.signal);
+      if (stop.signal.aborted || !dialog.open) return;
+      if (!candidate) throw Error();
+      remember();
+      points = candidate;
+      select(2);
+      for (const pane of panes) pane.fit(false);
+      el("alignPrompt").textContent = "Suggested points · Verify all three landmarks before applying.";
+    } catch {
+      if (!stop.signal.aborted && dialog.open)
+        el("alignPrompt").textContent = "No reliable match. Choose the three points manually.";
+    } finally {
+      if (!stop.signal.aborted) lock(false);
+    }
+  };
   btn("alignRemove").onclick = () => {
     dialog.close();
     commit(undefined);
@@ -402,6 +431,8 @@ export function startAlignment(
     commit(result.fit);
   };
   dialog.onclose = () => {
+    stop.abort();
+    lock(false);
     for (const pane of panes) pane.dispose();
     for (const b of dialog.querySelectorAll("button")) b.onclick = null;
     tolerance.oninput = null;

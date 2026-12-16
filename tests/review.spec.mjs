@@ -385,6 +385,83 @@ test("Label parsing and register checks reject misleading evidence", async ({ pa
   expect(result.csv).toContain("'@test,'-5,1,Hold,'\t=2");
 });
 
+test("Automatic alignment · human verification, undo, report and refusal on an image", async ({
+  page: p,
+}, info) => {
+  const original = await download(p);
+  await click(p, "align");
+  await panels(p);
+  const propose = async () => {
+    await click(p, "autoAlign");
+    await expect(loc(p, "alignPrompt")).toContainText("Verify all three");
+    await expect(p.locator(".landmark")).toHaveCount(6);
+    await expect(loc(p, "alignApply")).toBeEnabled();
+    await expect(loc(p, "alignError")).toHaveText("0.000 pt");
+  };
+  await propose();
+  await click(p, "alignUndo");
+  await expect(loc(p, "alignApply")).toBeDisabled();
+  await propose();
+  await p.keyboard.press("Escape");
+  expect(await download(p)).toEqual(original);
+  await click(p, "align");
+  await panels(p);
+  await propose();
+  await click(p, "alignApply");
+  await ready(p);
+  expect(await download(p)).toContain("check_error_pt");
+  await click(p, "compare");
+  await expect(loc(p, "compareMessage")).toContainText("Point 3 error 0.000 pt");
+  await expect(p.locator("#regions button").first()).toBeVisible();
+  if (process.env.CAPTURE && info.project.name === "prefix") {
+    await p.mouse.move(0, 0);
+    await p.screenshot({ path: "docs/comparison.png" });
+  }
+  await click(p, "compareClose");
+  await row(p, 4).click();
+  await ready(p);
+  await click(p, "review");
+  await loc(p, "pair").selectOption("10");
+  await p.getByText("Save review").click();
+  await ready(p);
+  await click(p, "align");
+  await panels(p);
+  await click(p, "autoAlign");
+  await expect(loc(p, "alignPrompt")).toContainText("No reliable match");
+  await expect(loc(p, "alignApply")).toBeDisabled();
+});
+
+test("Automatic alignment · rotated crop, measured scale, and gated comparison", async ({ page: p }) => {
+  await load(p, "offset.pdf", "reference.pdf", null);
+  await click(p, "review");
+  await loc(p, "pair").selectOption("1");
+  await p.getByText("Save review").click();
+  await ready(p);
+  await click(p, "compare");
+  await expect(loc(p, "compareMessage")).toContainText("Different page geometry");
+  await expect(loc(p, "changesCSV")).toBeDisabled();
+  await click(p, "compareAlign");
+  await panels(p);
+  await click(p, "autoAlign");
+  await expect(loc(p, "alignPrompt")).toContainText("Verify all three");
+  await expect(loc(p, "alignScale")).toHaveText("121.268%");
+  await expect(loc(p, "alignAngle")).toHaveText("-14.036°");
+  await expect(loc(p, "alignError")).toHaveText("0.000 pt");
+  await click(p, "alignApply");
+  await ready(p);
+  await click(p, "compare");
+  await expect(loc(p, "compareMessage")).toContainText("Point 3 error 0.000 pt");
+  await expect(loc(p, "resultsHeading")).toHaveText(/\b[1-9]\d* added \/ [1-9]\d* removed pixels/);
+  await click(p, "changesCSV");
+  const [file] = await Promise.all([
+    p.waitForEvent("download"),
+    p.locator("#compareDownloads a").click(),
+  ]);
+  const report = await readFile(await file.path(), "utf8");
+  expect(report).toContain("Point 3 error 0.000 pt");
+  expect(report).toContain("Manual pair");
+});
+
 const panels = async (p) => {
   await expect(loc(p, "alignDialog")).toBeVisible();
   await expect(p.locator(".pickSurface[data-ready=true]")).toHaveCount(2);
@@ -758,6 +835,8 @@ test("Alignment · narrow panes and touch input", async ({ browser, baseURL }) =
     }
     await expect(p.locator(".landmark")).toHaveCount(6);
     expect(await fits()).toBe(true);
+    // Stacked panes must have the same subpixel origin for identical taps.
+    await expect(loc(p, "alignError")).toHaveText("0.000 pt");
     await loc(p, "alignApply").tap({ timeout: 4000 });
     await ready(p);
     await expect(loc(p, "align")).toHaveText("Aligned");

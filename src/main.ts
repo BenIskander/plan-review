@@ -17,6 +17,7 @@ import { find } from "./find.js";
 import { split } from "./split.js";
 import { organize } from "./organize.js";
 import { icons } from "./icons.js";
+import { openComparison } from "./comparison.js";
 import { startAlignment } from "./alignment.js";
 import type { Registration } from "./geometry.js";
 import { dimensions, InputError, raster } from "./pdf.js";
@@ -427,6 +428,7 @@ function activate(tab: Tab, initial = false) {
       : "Single document";
   btn("example").hidden = demo && tabs.length === 1;
   btn("base").disabled = !original.length;
+  btn("compare").disabled = !original.length;
   btn("incoming").disabled = false;
   for (const [key, caption, count] of [
     ["base", demo ? "Bid set" : "Original", original.length],
@@ -610,6 +612,15 @@ btn("split").onclick = () => {
   const pair = selectedBase(rows()[selected], edit(selected));
   if (!showingBase && pair !== null) split(allBooks(), data.original[pair], pages()[selected]);
   else split(allBooks(), pages()[selected]);
+};
+btn("compare").onclick = () => {
+  if (!data || loading || !data.original.length) return;
+  openComparison(data, lastIncoming, (index) => {
+    lastIncoming = index;
+    showSet(false);
+    if (narrow.matches) drawer(false);
+    btn("align").click();
+  });
 };
 btn("bookmark").onclick = () => {
   if (!data) return;

@@ -8,6 +8,10 @@ On other systems, run `node serve.mjs` from this folder and open the displayed U
 Use **Open PDFs** or drop PDFs onto the viewer. Additional files open as tabs.
 Use **Align** for two references and a third independent check. **Find** includes
 on-device English OCR and a register export. **Pages** creates new static PDFs.
+**Auto align** suggests landmarks for compatible vector sheets. Check each one.
+**Compare** creates a filtered overlay, change list and downloadable CSV or PDF.
+Check page identities, any skips and the fit across the sheet. Download before
+closing Compare. Its filters are temporary. Never scale a comparison report.
 Inspect the result before issuing it. Stop the server with Ctrl+C. No npm install,
 internet connection or account is needed after setup.
 

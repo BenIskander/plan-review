@@ -14,6 +14,7 @@
     <link rel="stylesheet" href="./app.css" />
     <link rel="stylesheet" href="./alignment.css" />
     <link rel="stylesheet" href="./library.css" />
+    <link rel="stylesheet" href="./comparison.css" />
     <script type="module" src="./main.js"></script>
   </head>
   <body>
@@ -51,6 +52,7 @@
           <button id="find" title="Search all PDFs, OCR and drawing register">Find</button>
           <button id="pagesTool" title="Organize, merge or split PDFs">Pages</button>
           <button id="split" title="Synchronized split view">Split</button>
+          <button id="compare" title="Inspect changes and export comparisons" disabled>Compare</button>
         </div>
         <nav aria-label="Document set">
           <button id="base" disabled><span>Bid set</span><b>0</b></button>
@@ -351,6 +353,60 @@
       </div>
       <div id="splitPanels"></div>
     </dialog>
+    <dialog id="comparison" aria-labelledby="comparisonTitle">
+      <div class="dialogTitle">
+        <h2 id="comparisonTitle" data-icon="layers">Drawing comparison</h2>
+        <select id="comparisonSheet" aria-label="Incoming page"></select>
+        <button id="compareAlign">Align</button>
+        <button id="compareClose" class="icon" data-icon="close" aria-label="Close comparison"></button>
+      </div>
+      <div class="comparisonStatus" role="status">
+        <span id="compareMessage"></span> <strong id="reportStatus"></strong>
+      </div>
+      <div id="compareContent">
+        <div id="compareViewport" tabindex="0">
+          <div id="comparePaper"></div>
+        </div>
+        <section id="comparisonPanel" aria-label="Change settings">
+          <fieldset id="settings">
+            <legend>Drawing layers</legend>
+            <div class="checks">
+              <label><input type="checkbox" id="layerOld" checked />Original</label>
+              <label><input type="checkbox" id="layerNew" checked />Incoming</label>
+            </div>
+            <label
+              >Incoming opacity <output id="opacityValue"></output
+              ><input type="range" id="opacity" min="0" max="100" value="100"
+            /></label>
+            <label
+              >Contrast threshold <output id="thresholdValue"></output
+              ><input type="range" id="threshold" min="0" max="254" value="20"
+            /></label>
+            <label
+              >Minimum change <output id="minPixelsValue"></output
+              ><input type="range" id="minPixels" min="1" max="500" value="12"
+            /></label>
+            <label><input type="checkbox" id="clouds" checked />Revision clouds</label>
+            <button id="compareReset">Reset settings</button>
+          </fieldset>
+          <div id="resultsHeading"></div>
+          <div id="regions" aria-label="Suggested change regions"></div>
+          <p>
+            Review suggested regions against both sheets. Nearby added and removed ink may indicate a
+            modification. Filters can hide small edits.
+          </p>
+        </section>
+      </div>
+      <div id="compareActions">
+        <button id="compareFit">Fit</button><button id="compareZoom">Actual pixels</button>
+        <span class="stretch"></span>
+        <label><input id="batch" type="checkbox" />All incoming pages</label>
+        <button id="changesCSV">CSV report</button>
+        <button id="changesPDF" class="primary">Comparison PDF</button>
+        <button id="cancelExport" hidden>Stop</button>
+      </div>
+      <div id="compareDownloads" hidden></div>
+    </dialog>
     <dialog id="alignDialog" aria-labelledby="alignTitle">
       <div class="alignHeader">
         <h2 id="alignTitle" data-icon="align">Align drawings</h2>
@@ -397,6 +453,7 @@
         <p id="alignResult" role="status"></p>
       </div>
       <div class="alignActions">
+        <button id="autoAlign" title="Suggest matching drawing landmarks">Auto align</button>
         <button id="alignUndo">Undo</button>
         <button id="alignRestart">Start over</button>
         <button id="alignRemove">Remove alignment</button>

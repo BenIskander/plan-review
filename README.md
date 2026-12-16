@@ -2,7 +2,7 @@
 
 **Compare construction drawings before distributing an addendum.** Open the original set and the incoming PDF, find a revised sheet, then follow a moved wall or door across both versions. Keep a record of every incoming page, including duplicates and scans that still need a person to identify them.
 
-[Open the live viewer](https://beniskander.github.io/plan-review/) · [Download the offline build](https://github.com/BenIskander/plan-review/releases/tag/v0.2.0) · [Windows instructions](OFFLINE.md)
+[Open the live viewer](https://beniskander.github.io/plan-review/) · [Download the offline build](https://github.com/BenIskander/plan-review/releases/tag/v0.3.0) · [Windows instructions](OFFLINE.md)
 
 ![A-101 Changes view showing the previous partition in red and the revised partition in blue between Commons 102 and Storage 103](docs/a101-comparison.png)
 
@@ -41,6 +41,18 @@ The first seven CSV columns preserve the detected findings. Manual edits add sep
 
 ![Two matched grid crossings and a third check on the Alder Court plan](docs/alignment.png)
 
+**Auto align** proposes three pairs using matching lines in vector PDFs. Inspect each point on both sheets and adjust or undo the picks before applying. The third pair measures the fit and does not determine it. Repeated grids, title blocks or moved equipment can produce a plausible but incorrect fit. Confirm against separate fixed features. Use manual picks for scans, ambiguous results and rotations of 45° or more.
+
+## Compare and report a revision
+
+![Comparison of Alder Court A-101 with automatic clouds around the changed partition, dimensions and title block](docs/comparison.png)
+
+1. Open **Compare**. Select an incoming page and check the original page and alignment notice. Identical page sizes alone do not confirm alignment. For a shifted origin or different page boxes choose **Align**, check the fit, apply and reopen Compare.
+2. Toggle **Original** and **Incoming** or reduce incoming opacity to isolate a change. These controls affect the preview and exported image. Counts always compare both sources. Red marks removals and blue marks additions. Clouds highlight suggested regions. **Modified** means added and removed ink occurred near each other. It cannot identify design intent.
+3. Select a result for an actual-pixel view, then choose **Fit**. Increase **Contrast threshold** to reject faint differences or **Minimum change** to suppress speckles. Reset settings to check for lost details. The full-sheet image is limited to about 2.4 million pixels and 2,600 pixels along the longest edge. Inspect fine work at higher zoom in the main viewer. The largest 200 regions are listed and clouded. Pixel totals include changes beyond that limit.
+4. Choose **CSV report** for settings, page summaries and top-left pixel bounds or **Comparison PDF** for an index and raster overlays. Click the download link before changing settings or closing the window. The PDF uses simplified label text and can shorten long values. Keep the CSV and source PDFs. Never scale the report.
+5. **All incoming pages** compares the active tab sequentially. The index includes skipped pages. Check every skip. Holds, issuer queries, duplicate or inconsistent identities, unverified bases, stale revisions and unaligned geometry need attention. A corrected label requires a matching manual pair, a higher numeric revision and a **Reviewed** decision for batch use. One-off visual checks can still inspect a disputed pair. **Stop** cancels generation. If accumulated PNGs exceed 96 MiB, export individual pages or use CSV.
+
 ## Organize and find drawings
 
 - **Find** searches open documents, including extracted text, labels, titles and review notes. Star a page in the index and use **Bookmarks** in Find to revisit it. **OCR current page** runs English recognition locally. Verify the results against the scan. Recognized text stays separate from sheet identity.
@@ -60,11 +72,11 @@ The first seven CSV columns preserve the detected findings. Manual edits add sep
 
 ## Run offline on Windows
 
-Install Node.js 24 LTS or newer once. Download the release ZIP named **plan-review-v0.2.0.zip**, extract the whole folder and double-click **Start.cmd**. Keep the console open. The launcher starts a loopback server on port 48737 by default and opens the viewer. Close it with Ctrl+C. The downloaded build includes the application, PDF.js worker, supporting resources, drawings and notices. No package installation or account is required for the extracted build.
+Install Node.js 24 LTS or newer once. Download the release ZIP named **plan-review-v0.3.0.zip**, extract the whole folder and double-click **Start.cmd**. Keep the console open. The launcher starts a loopback server on port 48737 by default and opens the viewer. Close it with Ctrl+C. The downloaded build includes the application, PDF.js worker, supporting resources, drawings and notices. No package installation or account is required for the extracted build.
 
 ## What happens to your files
 
-The hosted demo downloads application assets and fictional examples from GitHub Pages. Selected PDFs and the register are processed in the browser. The application has no upload endpoint, analytics, external fonts or runtime CDN. It does not send or log selected file names, page content, extracted text or screenshots. By default, edits stay in the tab. Saving a project opts into IndexedDB storage of the source files, active pages, register, text recognized by OCR, bookmarks, review decisions and alignment. Browser storage is shared with other pages on the same origin and accessible to people using the same profile. Browser cleanup or quota limits can remove data or prevent saving. Use one editing session per project. If a second tab changes or forgets a project, a stale tab will stop saving. Save your work as a new copy or reopen the latest version. Temporary zoom and page arrangements are excluded from recovery. Exported files may contain sensitive project information.
+The hosted demo downloads application assets and fictional examples from GitHub Pages. Selected PDFs and the register are processed in the browser. The application has no upload endpoint, analytics, external fonts or runtime CDN. It does not send or log selected file names, page content, extracted text or screenshots. By default, edits stay in the tab. Saving a project opts into IndexedDB storage of the source files, active pages, register, text recognized by OCR, bookmarks, review decisions and alignment. Browser storage is shared with other pages on the same origin and accessible to people using the same profile. Browser cleanup or quota limits can remove data or prevent saving. Use one editing session per project. If a second tab changes or forgets a project, a stale tab will stop saving. Save your work as a new copy or reopen the latest version. Temporary zoom, comparison filters and page arrangements are excluded from recovery. Exported files may contain sensitive project information.
 
 For offline work, use the release package and keep drawings outside the server folder. Follow your organization’s document-handling requirements.
 
@@ -107,11 +119,11 @@ npx playwright install chromium --only-shell
 npm test
 ```
 
-The [five reference tests](samples/test_check_set.py) cover the supplied set and validation rules. The [browser tests](tests/review.spec.mjs) run at the server root and under `/plan-review/`. They check the exported fields, visible changes, a second synthetic package, manual pairing, blocked network access, bad imports, original file hashes and narrow screens. They also exercise a known transform, touch input, local OCR, session recovery, linked views and a generated 240-sheet set. The suite reopens generated PDFs with pypdf and the viewer. CI deploys the tested static output from main.
+The [five reference tests](samples/test_check_set.py) cover the supplied set and validation rules. The [browser tests](tests/review.spec.mjs) run at the server root and under `/plan-review/`. They check the exported fields, visible changes, a second synthetic package, manual pairing, blocked network access, bad imports, original file hashes and narrow screens. They also exercise a known transform, touch input, local OCR, session recovery, linked views and a generated 240-sheet set. The suite reopens generated PDFs with pypdf and the viewer. The [comparison tests](tests/comparison.spec.mjs) check classification, report totals, filters, cancellation and skipped pages. Reopened PDF image pixels must match the preview. CI deploys the tested static output from main.
 
 ## Roadmap
 
-Next is advanced comparison with overlay controls, automatic alignment proposals and reviewable change reports. See the [phase roadmap](ROADMAP.md), [changelog](CHANGELOG.md) and [development record](PROGRESS.md) for subsequent work on markups, measurements, document control and visual search.
+The next phase covers persistent, editable drawing markups and flattened output. See the [phase roadmap](ROADMAP.md), [changelog](CHANGELOG.md) and [development record](PROGRESS.md) for subsequent work on markups, measurements, document control and visual search.
 
 Developers can start with the [architecture](ARCHITECTURE.md), [test guide](TESTING.md) and [release checklist](RELEASE_CHECKLIST.md).
 

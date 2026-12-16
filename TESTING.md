@@ -61,6 +61,32 @@ The final column identifies an automated scenario by a distinctive phrase in its
 | F22 | Two references recover translation, rotation and uniform scale. Verify the two wall locations on the cropped fixture and shared coverage after rotation. | Alignment math, cropped |
 | F23 | A third off-axis point independently detects a 3 by 4 pt displacement as 5 pt. Accept a 5 pt tolerance, reject 4.999 pt, and block degenerate picks. | Alignment math, reject bad landmarks |
 
+## Phase 2 acceptance
+
+Score **17 equally weighted criteria** independently of the original 23. Award one point per row only after tests and a separate inspection pass. An unanswered check earns zero. Release gates remain separate.
+
+| ID | Required result | Evidence |
+| --- | --- | --- |
+| C01 | Pick two references, undo edits, cancel and save without altering inputs. | Manual alignment tests |
+| C02 | A third landmark checks the fit without changing either reference. | Independent 3-4-5 test |
+| C03 | Propose three real pairs for compatible vector plans. Require Apply. Refuse image-only and print-frame-only evidence. | Automatic alignment, shared print frame |
+| C04 | Recover translation, rotation and scale with nonzero crop. Confirm wall displacement under rotation. | Offset fixture and four orientations |
+| C05 | Show error in points, tolerance and visible failure guidance. Keep identity warnings. | Bad landmarks, comparison review |
+| C06 | Color removed and added ink separately. Keep shared content gray and exclude non-overlap. | Pixel counts, crop mask |
+| C07 | Change incoming opacity without changing the counts. | Comparison controls |
+| C08 | Toggle each layer independently and reject fully invisible output. | Controls and race |
+| C09 | Link side-by-side views, then navigate independently. | Split view |
+| C10 | Drag the comparison divider and verify the clipping position. | Swipe |
+| C11 | Detect change locations on known images and the addendum. | Analysis and Alder Court |
+| C12 | Draw clouds, hide them, locate a selected region and fit again. | Controls and overlay inspection |
+| C13 | Report added, removed and mixed regions with exact extents and pixel totals. | Synthetic mask and CSV |
+| C14 | Run a batch. Explain skips including holds, duplicate IDs, corrected labels and geometry. Allow cancellation. | Batch, race and issuer queries |
+| C15 | Reconcile report rows to inputs and preserve originals. | Alder Court and second set CSV |
+| C16 | Reopen comparison PDFs, check page labels, settings, decoded image and bounded memory during assembly. | pypdf hash and six-overlay test |
+| C17 | Filter faint or small changes, cap dense scan results and flag truncation. | Analysis and controls |
+
+Run [comparison scenarios](tests/comparison.spec.mjs), [frame rejection](tests/landmarks.spec.mjs), [PDF memory checks](tests/report-memory.spec.mjs) and [viewer integration](tests/review.spec.mjs) together. The memory metric counts RGB arrays held by the pinned image embedder. Reassess the instrumentation after library upgrades.
+
 ## Field checks
 
 - **Superintendent, morning addendum.** Open Alder Court A-101. Confirm incoming page 2 against original page 5. Align at grid intersections A/1 and A/5 and verify D/1. Inspect the red and blue partition and door between Commons 102 and Storage 103 with Swipe and Changes. Compare another unchanged corner. Confirm that paper-point tolerance conveys no building scale or approval.

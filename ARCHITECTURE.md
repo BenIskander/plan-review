@@ -32,6 +32,12 @@ The default workspace lives in memory. Selected files are read locally. The host
 
 **Page assembly.** [organize.ts](src/organize.ts) previews ordered source references and loads pdf-lib on demand. It strips links and interactive references from temporary copies, then verifies that indirect page dictionaries match the output page tree. Static output can lose interactive features and retain shared resources. Extraction provides no redaction guarantee. Reopen the generated PDF before issue.
 
-## Next comparison work
+## Advanced comparison
 
-Reuse the shared frame, coverage mask and registration checks. The current difference worker has a single response handler. Serialize comparisons or introduce a request dispatcher with cancellation before adding concurrent batch work. Preserve raw evidence separately from display filters. Exercise known transforms, both deployment paths, recovery and independent output checks in [TESTING.md](TESTING.md).
+[Automatic alignment](src/automatic.ts) examines long stroked segments in the pinned PDF.js operator format. It scores unique matches under candidate similarity transforms, rejects ambiguous and perimeter-only evidence, and checks ink overlap in both directions. Three observed point pairs feed the existing geometry checks. The operator encoding is version-specific. Re-run the positive and refusal cases when changing PDF.js. Apply is always explicit.
+
+[Comparison](src/comparison.ts) resolves selected original pages through the same decision map as the viewer. Corrected labels never rewrite detected findings. Batch checks are stricter than individual inspection. The active page caches one shared raster pair. Each new preview aborts its predecessor. A pending preview blocks report generation. Each batch processes one pair at a time.
+
+[The analysis worker](src/change-worker.ts) uses [shared types](src/comparison-types.ts) and a [pixel classifier](src/analysis.ts). Only fully covered pixels participate. Brightness and component size reject noise before nearby changes are grouped. Mixed evidence suggests modification. Layer visibility and opacity affect drawing color independently of totals. Region bounds use zero-based image pixels, distinct from paper coordinates.
+
+[Reports](src/reports.ts) use the same settings and raster output as the preview. CSV preserves Unicode. The PDF uses standard fonts and includes a source index with skipped pages. Compress each overlay before processing the next to release the decoded RGB buffer. Limit retained PNG inputs to 96 MiB. Compressed objects and final output require additional memory. Stop is cooperative between page operations and discards cancelled results. Revoke local links on close or settings changes. No new persisted project fields are required.
