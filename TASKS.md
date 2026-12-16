@@ -116,7 +116,7 @@ The release reviewer identified a numbering risk when adding earlier sheets to a
 
 ## Phase 8 · Workspace and performance
 
-Active on development/workspace-performance after v0.8.0. Preserve the classic default layout, accessible tool names, prior project formats and original paper colors. Work in exclusive files in the shared checkout. The lead owns integration and publication.
+Published v0.9.0 after all 15 criteria and 12 release gates passed. Preserve the classic default layout, accessible tool names, prior project formats and original paper colors. Work in exclusive files in the shared checkout. The lead owns integration and publication.
 
 | Owner | Scope | Dependencies and acceptance |
 | --- | --- | --- |
