@@ -1,0 +1,357 @@
+.pageActions button {
+  white-space: nowrap;
+  font-size: 12px;
+}
+.pageActions #review {
+  width: auto;
+  padding: 0 5px;
+  gap: 3px;
+}
+.pageActions #review svg {
+  display: none;
+}
+#takeoff,
+#markup {
+  background: white;
+  color: #144f8d;
+  border-color: #b4c6da;
+  flex: auto;
+  padding: 0 5px;
+}
+#takeoff:hover,
+#markup:hover {
+  background: #e7effa;
+}
+#takeoff.quantified {
+  background: #ddf4ec;
+  color: #106450;
+  border-color: #80bfb4;
+}
+#takeDialog[open] {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr);
+  border-radius: 0;
+  width: 100%;
+  height: 100dvh;
+  max-height: none;
+  max-width: none;
+  overflow: hidden;
+  padding: 0;
+  margin: 0;
+  font-size: 12px;
+}
+.takeBar,
+.takeFoot,
+#tTools,
+.tLine {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.takeBar,
+.takeFoot {
+  padding: 7px 12px;
+  flex-wrap: wrap;
+  background: #f5f8fb;
+}
+.takeBar h2 {
+  font-size: 16px;
+  margin-right: 4px;
+}
+#takeDialog button {
+  font-size: 12px;
+  padding: 0 9px;
+  height: 30px;
+  border-color: var(--line);
+}
+#takeDialog label {
+  font-size: 12px;
+  margin: 0 3px;
+}
+#takeDialog input[type="checkbox"] {
+  width: auto;
+  vertical-align: middle;
+  accent-color: var(--blue);
+  margin: 0 4px 0 0;
+}
+#takeDialog select {
+  height: 30px;
+  min-width: 0;
+  width: auto;
+  margin: 0;
+  padding: 3px 4px;
+  font-size: 12px;
+}
+#takeDialog #tSheet {
+  min-width: 155px;
+  flex: 1;
+  max-width: 320px;
+}
+.tSep {
+  border-left: 1px solid var(--line);
+  height: 18px;
+  margin: 0 4px;
+}
+#tView {
+  font: 12px var(--mono);
+  text-align: center;
+  min-width: 58px;
+}
+#tPanel {
+  margin-left: auto;
+}
+#tTools {
+  padding: 5px 10px;
+  flex-wrap: wrap;
+  background: var(--navy);
+  gap: 3px;
+}
+#tTools button {
+  background: transparent;
+  color: #edf3fc;
+  border: 1px solid transparent;
+  height: 28px;
+  padding: 0 10px;
+  gap: 5px;
+}
+#tTools button:hover {
+  background: #35475d;
+}
+#tTools button[aria-pressed="true"] {
+  background: #c1e9fb;
+  color: #0d3d61;
+  font-weight: 600;
+}
+#tTools svg {
+  width: 17px;
+  height: 17px;
+}
+.tDesk {
+  min-height: 0;
+  position: relative;
+  display: flex;
+}
+#takeCanvas {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  isolation: isolate;
+  touch-action: none;
+  background: #354354;
+  outline-offset: -2px;
+  user-select: none;
+}
+#tInspector {
+  width: 316px;
+  max-width: 100%;
+  background: white;
+  overflow: auto;
+  border-left: 1px solid var(--line);
+  overscroll-behavior: contain;
+}
+.tBlock {
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--line);
+}
+.tBlock h3 {
+  margin: 0;
+  font-size: 13px;
+}
+.tBlock p {
+  margin: 10px 0 0;
+}
+.tLine {
+  justify-content: space-between;
+}
+.tLine button {
+  white-space: nowrap;
+}
+.tBlock .tLine + .tLine {
+  margin-top: 7px;
+}
+.tLine label {
+  flex: 1;
+  min-width: 0;
+}
+#tTarget {
+  flex: 1;
+}
+#tRatio,
+#tDetail,
+#tList,
+#tGroups,
+#tMessage,
+#tPreview {
+  overflow-wrap: anywhere;
+}
+#tRatio,
+#tDetail:not(:empty) {
+  margin: 7px 0 0;
+  padding: 7px 8px;
+  background: #e6f5ef;
+  color: #135944;
+  border-radius: 5px;
+  white-space: pre-line;
+}
+#tRatio[data-alert="true"] {
+  background: #fff2d9;
+  color: #81430c;
+}
+#tRemove,
+#tDelete {
+  color: #a22a2a;
+}
+#tActions,
+#tRemove {
+  margin-top: 7px;
+}
+#tList,
+#tGroups {
+  margin: 8px 0;
+  color: var(--muted);
+  max-height: 190px;
+  overflow: auto;
+}
+#tList button,
+#tGroups div {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  justify-content: space-between;
+  font-weight: 400;
+  text-align: left;
+  width: 100%;
+  padding: 5px 4px;
+  height: auto;
+  border: none;
+}
+#tList button[aria-pressed="true"] {
+  background: #e0efff;
+  color: #144f8d;
+}
+#tList span,
+#tGroups span {
+  flex: 1;
+}
+#tList i {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+}
+#tList b,
+#tGroups b,
+.tTotal strong {
+  max-width: 55%;
+  font: 600 12px var(--mono);
+  text-align: right;
+}
+#tGroups div {
+  border-bottom: 1px solid #eef1f4;
+}
+.tTotal strong {
+  font-size: 15px;
+  color: #126650;
+}
+.tTotal {
+  font-weight: 600;
+}
+#tMessage {
+  flex: 1;
+  overflow: auto;
+  height: 36px;
+  align-content: center;
+}
+.tError {
+  color: #a32f20;
+  font-weight: 600;
+}
+#tFinish:not(:disabled),
+#tScale {
+  color: #105fb6;
+  background: #e7effa;
+}
+#cResult {
+  background: #edf6ff;
+  padding: 9px;
+  color: #0e456f;
+  font-weight: 600;
+}
+#cVars {
+  font-size: 12px;
+}
+#tPreview {
+  max-height: 50vh;
+  overflow: auto;
+}
+@media (max-width: 760px) {
+  #tInspector {
+    position: absolute;
+    inset: 0 0 0 auto;
+    z-index: 2;
+  }
+  #takeDialog button {
+    padding: 0 6px;
+  }
+  #tTools {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding: 4px;
+  }
+  #tTools button {
+    flex-shrink: 0;
+  }
+  .takeBar,
+  .takeFoot {
+    padding: 5px;
+    gap: 3px;
+  }
+  #takeDialog #tSheet {
+    min-width: 125px;
+  }
+  .takeBar h2,
+  .tSep {
+    display: none;
+  }
+  #tMessage {
+    height: 54px;
+    overflow: auto;
+  }
+}
+@media (max-width: 430px) {
+  #tMessage {
+    flex: 1 0 100%;
+  }
+  .takeFoot {
+    justify-content: end;
+  }
+  #tTools button {
+    height: 32px;
+  }
+}
+
+#cCheck {
+  font-size: 12px;
+  color: #804109;
+  background: #fff3db;
+  padding: 8px;
+  border-radius: 5px;
+}
+#cWarning {
+  display: block;
+  overflow-wrap: anywhere;
+  margin-bottom: 6px;
+}
+#cReviewed {
+  width: auto;
+  margin: 0 4px 0 0;
+}
+#cResult {
+  overflow-wrap: anywhere;
+}
+#cForm .tLine label {
+  flex: 1 1 0;
+}

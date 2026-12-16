@@ -295,13 +295,13 @@ test("Failed imports retain the good set and incomplete registers warn", async (
   ]) {
     await load(p, file, null, null, false);
     await expect(loc(p, "importMessage")).toContainText(reason);
-    await p.getByText("Cancel", { exact: true }).click();
+    await loc(p, "importer").getByRole("button", { name: "Cancel", exact: true }).click();
     expect(await download(p)).toBe(before);
     await expect(loc(p, "sheet")).toHaveText("A-101");
   }
   await load(p, "incoming.pdf", "base.pdf", "bad.csv", false);
   await expect(loc(p, "importMessage")).toContainText("duplicate");
-  await p.getByText("Cancel", { exact: true }).click();
+  await loc(p, "importer").getByRole("button", { name: "Cancel", exact: true }).click();
   await load(p, "incoming.pdf", "base.pdf", "short.csv");
   await expect(loc(p, "warning")).toContainText("incomplete");
   expect(await download(p)).toContain("base_validation");

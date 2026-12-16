@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.0](https://github.com/BenIskander/plan-review/releases/tag/v0.5.0) · Advanced measurements and takeoffs
+
+- Calibrate a drawing from a known length or preset. Define independent detail viewports. Refuse uncalibrated distances, ambiguous boundaries and incomplete circles.
+- Measure lengths, polylines, areas, perimeters, volumes, angles, radii, diameters, counts and slopes. Subtract openings, enter thickness, and review pitch, labels and legends.
+- Estimate material quantities and costs in USD with bounded decimal formulas, unit rates, per-line cents and page or document totals. Check threshold and unit changes. Export CSV and Excel 2003 XML.
+- Retain page-specific takeoffs in project format 3 and read earlier formats. Review recalculation before changing existing results. Keep estimates out of drawing PDF exports.
+
 ## [0.4.0](https://github.com/BenIskander/plan-review/releases/tag/v0.4.0) · Professional markup tools
 
 - Place text, callouts, revision clouds, cloud callouts, arrows, lines, polylines, rectangles, ellipses, polygons, freehand marks, highlights, notes, stamps, images and paper-point dimensions.

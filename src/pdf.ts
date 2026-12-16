@@ -1,4 +1,5 @@
 import type { PDFDocumentLoadingTask, PDFDocumentProxy, PDFPageProxy } from "pdfjs-dist";
+import type { TakePage } from "./takeoff-types.js";
 import type { PageMarks } from "./mark-types.js";
 import { corners, type Transform } from "./geometry.js";
 import { parsePage, type Label } from "./review.js";
@@ -35,6 +36,7 @@ export interface Sheet {
   ocr?: string;
   bookmark?: boolean;
   marks?: PageMarks;
+  takeoff?: TakePage;
 }
 
 // PDF text runs can break inside words, or omit spaces between adjacent words.

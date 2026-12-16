@@ -23,6 +23,13 @@ flattened PDF first. Markup exports can retain original attachments and
 third-party annotations. Never rely on this workflow for redaction.
 Dimensions show paper points or your own label. No drawing scale is assumed.
 
+Use **Measure** (Q) for takeoffs. Choose **Set scale** and pick a known length
+or a printed full-size scale. Check another dimension. Add separate viewports
+for enlarged details and split any measurement that would cross a boundary.
+Check rates and units before applying Properties. Export CSV or Excel XML.
+Save completed estimates through Projects. Takeoffs stay out of PDF exports.
+Older viewers refuse projects containing takeoffs to protect them from edit loss.
+
 **Projects → Save new project** enables recovery in this browser profile. Saved
 copies include PDFs, OCR text, markups and custom tools. Older viewers cannot open projects saved with version 2 markup data. Use a trusted device and retain backups.
 Reopen in the same browser at the same address and port, then choose **Projects**.

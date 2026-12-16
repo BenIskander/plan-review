@@ -46,3 +46,19 @@ Published v0.4.0 after all 28 acceptance criteria and 12 release gates passed. T
 - Distinct rendering, editor and PDF specialists delivered their modules. The lead integrated model, recovery, UI, keyboard operations and export.
 - Separate authors supplied [tool tests](tests/markup-tools.spec.mjs) and [PDF tests](tests/markup-pdf.spec.mjs). The lead supplied [session and integration tests](tests/markup-session.spec.mjs).
 - Independent field, privacy and release reviewers checked all four sheet edges, migration, stale writers, typed edits, layer boundaries and exported files. See the [defect register](BUGS.md) and [28 acceptance rows](TESTING.md).
+
+## Phase 4 · Advanced measurements and takeoffs
+
+Active on development/measurements-takeoffs. Public v0.4.0 stays available. The lead owns [contracts](src/takeoff-types.ts) and integration. All collaborators share one checkout with exclusive file ownership. No publication by specialists.
+
+| Owner | Scope | Dependencies and acceptance |
+| --- | --- | --- |
+| Geometry engineer | src/takeoff-geometry.ts | Shared contracts. Calibration, scales, geometry, holes, quantity and boundary checks against independent measurements. |
+| Estimating engineer | src/takeoff-cost.ts | Shared contracts. Bounded arithmetic, item pricing, grouped totals, safe CSV and Excel-compatible workbook. |
+| Interaction engineer | src/takeoff-editor.ts | Shared contracts and existing PDF raster. Pointer, keyboard, zoom, rotation, feedback, labels and viewport rendering. |
+| Lead | Shared types, validation, storage, controls, integration, end-to-end tests, guides and releases | Review each contribution. Require known scales, deliberate calibration edits and lossless reopening. |
+| Independent specialists | Dedicated tests and assessments after integration | Inspect geometry, field workflows, privacy, usability, regressions, performance and exports. Require all checks before publishing. |
+
+### Phase 4 verification
+
+Geometry, estimating and interaction specialists delivered the modules above. Independent QA engineers supplied [math](tests/takeoff-math.spec.mjs) and [field](tests/takeoff-field.spec.mjs) checks. The lead wrote [session regressions](tests/takeoff-session.spec.mjs). Independent code, migration and performance reviewers verified fixes to counting, monetary calculations, dialog cleanup, unit review, coordinate mapping, corrected IDs and paper stability. See [evidence](PROGRESS.md).

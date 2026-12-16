@@ -16,6 +16,7 @@
     <link rel="stylesheet" href="./library.css" />
     <link rel="stylesheet" href="./comparison.css" />
     <link rel="stylesheet" href="./markups.css" />
+    <link rel="stylesheet" href="./takeoff.css" />
     <script type="module" src="./main.js"></script>
   </head>
   <body>
@@ -83,7 +84,7 @@
           <p id="reason"></p>
           <div class="pageActions">
             <button id="review" data-icon="edit" disabled>Review page</button
-            ><button id="markup" disabled>Mark up</button>
+            ><button id="markup" disabled>Mark up</button><button id="takeoff" disabled>Measure</button>
           </div>
         </section>
       </aside>
@@ -279,8 +280,8 @@
       </div>
       <p>
         Save only on a trusted device. This browser profile will keep copies of the PDFs, register, OCR
-        text, bookmarks, review edits and alignment. Other users of this profile and pages on the same
-        origin can access them. Use the offline build for sensitive projects.
+        text, bookmarks, review edits, alignment, markups and takeoffs. Other users of this profile and
+        pages on the same origin can access them. Use the offline build for sensitive projects.
       </p>
       <label>Project name<input id="projectName" maxlength="90" autocomplete="off" /></label>
       <button class="primary" id="saveProject">Save new project</button>
@@ -360,6 +361,169 @@
         ><span>Drag to pan · Scroll to zoom · Linked by relative page position</span>
       </div>
       <div id="splitPanels"></div>
+    </dialog>
+    <dialog id="takeDialog" aria-labelledby="takeTitle">
+      <div class="takeBar">
+        <h2 id="takeTitle">Takeoff</h2>
+        <select id="tSheet" aria-label="Sheet to measure"></select>
+        <button id="tUndo" title="Undo (Ctrl+Z)">Undo</button
+        ><button id="tRedo" title="Redo (Ctrl+Y)">Redo</button> <span class="tSep"></span
+        ><button id="tFit">Fit</button> <button id="tOut" aria-label="Zoom out">−</button
+        ><span id="tView"></span><button id="tIn" aria-label="Zoom in">+</button
+        ><button id="tTurn">Rotate</button> <label><input id="tSnap" type="checkbox" />Snap</label
+        ><label><input id="tLabels" type="checkbox" checked />Labels</label>
+        <button id="tPanel" aria-controls="tInspector">Estimate</button>
+        <button class="primary" id="tDone">Done</button>
+      </div>
+      <div id="tTools" role="group" aria-label="Measurement tools"></div>
+      <div class="tDesk">
+        <div
+          id="takeCanvas"
+          tabindex="0"
+          aria-label="Takeoff drawing. Place points on the sheet, then press Enter to finish paths."
+        ></div>
+        <section id="tInspector" aria-label="Measurement settings and estimate">
+          <div class="tBlock">
+            <div class="tLine">
+              <h3>Drawing scale</h3>
+              <button id="tZone" title="Draw two corners of an independent detail">+ Viewport</button>
+            </div>
+            <div class="tLine">
+              <select id="tTarget" aria-label="Scale region"></select
+              ><button id="tScale">Set scale</button>
+            </div>
+            <div id="tRatio"></div>
+            <button id="tRemove" hidden>Remove viewport</button>
+          </div>
+          <div class="tBlock">
+            <div class="tLine">
+              <h3>Measurements</h3>
+              <select id="tUnit" aria-label="Units for new measurements">
+                <option value="ft">Feet</option>
+                <option value="m">Metres</option>
+              </select>
+            </div>
+            <div id="tList" aria-label="Page legend"></div>
+            <div id="tDetail"></div>
+            <div class="tLine" id="tActions">
+              <button id="tEdit">Properties</button><button id="tDeduct">Cutout</button
+              ><button id="tDelete">Delete</button>
+            </div>
+          </div>
+          <div class="tBlock">
+            <div class="tLine">
+              <h3>Quantity summary</h3>
+              <select id="tScope" aria-label="Summary and export scope">
+                <option value="page">Page</option>
+                <option value="file">Whole PDF</option>
+              </select>
+            </div>
+            <div id="tGroups"></div>
+            <div class="tLine tTotal"><span>Total · USD</span><strong id="tCost"></strong></div>
+            <div class="tLine">
+              <button id="tCSV">Export CSV</button
+              ><button id="tExcel" title="Excel 2003 XML workbook">Excel XML</button>
+            </div>
+            <p>
+              Check dimensions against the issued drawings. Save through Projects to keep this takeoff.
+              PDF exports exclude measurements.
+            </p>
+          </div>
+        </section>
+      </div>
+      <div class="takeFoot">
+        <span role="status" id="tMessage"></span>
+        <button id="tBack" title="Remove last point">Back</button><button id="tCancel">Cancel</button
+        ><button id="tFinish" title="Finish drawing (Enter)">Finish</button>
+      </div>
+    </dialog>
+
+    <dialog id="scaleDialog" aria-labelledby="sTitle">
+      <form id="sForm">
+        <h2 id="sTitle">Drawing scale</h2>
+        <label id="sNameRow">Viewport name<input id="sName" maxlength="80" /></label>
+        <label
+          >Calibration method<select id="sPreset">
+            <option value="">Two points with a known distance</option>
+          </select></label
+        >
+        <div class="tLine" id="sKnownRow">
+          <label>Known distance<input id="sKnown" type="number" step="any" min="0" /></label>
+          <label
+            >Unit<select id="sUnit">
+              <option value="ft">feet</option>
+              <option value="in">inches</option>
+              <option value="m">metres</option>
+              <option value="mm">mm</option>
+            </select></label
+          >
+        </div>
+        <p id="sHint"></p>
+        <p class="tError" id="sError" role="alert"></p>
+        <div class="tLine">
+          <button type="button" id="sCancel">Cancel</button
+          ><button class="primary" id="sApply">Pick reference</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="costDialog" aria-labelledby="cTitle">
+      <form id="cForm">
+        <h2 id="cTitle">Measurement properties</h2>
+        <label>Name for grouping<input id="cName" required maxlength="80" /></label>
+        <div class="tLine">
+          <label id="cDepthRow"
+            ><span id="cDepthTitle">Depth / thickness</span
+            ><input id="cDepth" type="number" min="0" step="any"
+          /></label>
+          <label id="cDepthUnitRow"
+            >Input unit<select id="cDepthUnit">
+              <option value="ft">ft</option>
+              <option value="in">in</option>
+              <option value="m">m</option>
+              <option value="mm">mm</option>
+            </select></label
+          >
+          <label
+            >Measure in<select id="cUnit">
+              <option value="ft">Feet</option>
+              <option value="m">Metres</option>
+            </select></label
+          >
+        </div>
+        <label
+          >Quantity formula · optional<input
+            id="cFormula"
+            placeholder="Example: ceil(base * 1.1)"
+            maxlength="200"
+            autocomplete="off"
+            spellcheck="false"
+        /></label>
+        <p id="cVars"></p>
+        <div class="tLine">
+          <label
+            >Formula output unit<input id="cMaterial" maxlength="24" placeholder="e.g. boxes"
+          /></label>
+          <label>Unit price · USD<input type="number" required id="cPrice" min="0" step="any" /></label>
+        </div>
+        <p id="cResult"></p>
+        <label id="cCheck" hidden
+          ><span id="cWarning"></span><input type="checkbox" id="cReviewed" /> I checked the inputs, units
+          and rate.</label
+        >
+        <p role="alert" class="tError" id="cError"></p>
+        <div class="tLine">
+          <button type="button" id="cCancel">Cancel</button
+          ><button class="primary" id="cApply">Apply</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="tConfirm" aria-labelledby="tConfirmTitle">
+      <h2 id="tConfirmTitle">Check recalculation</h2>
+      <p id="tPreview"></p>
+      <div class="tLine">
+        <button id="tNo">Cancel</button><button class="primary" id="tYes">Apply scale</button>
+      </div>
     </dialog>
     <dialog id="markDialog" aria-labelledby="markTitle">
       <div class="markBar">

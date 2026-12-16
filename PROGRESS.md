@@ -75,6 +75,16 @@ All 28 acceptance rows have passing evidence. A clean install, lint, strict type
 - [The live viewer](https://beniskander.github.io/plan-review/) passed 49 signed-out tests. All 84 deployed files matched after text line ending normalization. The [public ZIP](https://github.com/BenIskander/plan-review/releases/download/v0.4.0/plan-review-v0.4.0.zip) and checksum were downloaded anonymously. SHA-256 `fbbeaa3b0b1d682bc61cb732365a8f76912677518c35fb0ba4ee328056b9577f`. All 84 extracted files matched and 49 tests passed again.
 - The earlier project format remains readable. Save through Projects for recovery. Dimensions remain paper values or manual text, without takeoff calibration. The PDF organizer requires a reopened flattened copy to include Plan Review marks. Physical prints and hardware tablet verification remain manual field checks.
 
-## Resume · Phase 4
+## Phase 4 · v0.5.0 candidate
 
-Develop v0.5.0 Advanced measurements and takeoffs on development/measurements-takeoffs. Begin with page-specific scale calibration, conflict handling and independent known-dimension fixtures before pricing or export. Keep v0.4.0 available until the new release passes all gates.
+All [24 Phase 4 acceptance checks](TESTING.md) have passing local evidence. Eight specialists worked in three concurrent slots across implementation and independent verification. The lead integrated the editor, project versioning, quantity workflows and release.
+
+- A clean install, lint, strict TypeScript, production build, five Python tests and 122 Chromium executions on Windows passed without retries. The 248-page test reached first frame in 412 ms at root and 413 ms at the project path. An earlier full run passed 116 of 118 executions. The import test was matching hidden Cancel buttons. Scoping both clicks to the import dialog retained the failed-file and original-data assertions. Targeted tests and the subsequent full suite passed.
+- A-101 calibrated at 90 ft verified an independent 30 ft dimension and 630 ft² room. With 10% waste and 24 ft² per box, 29 boxes at $68.50 yielded $1,986.50. A 6 in slab less a 4 × 3 ft opening yielded 144 ft³. With waste, six whole cubic yards at $185.255 yielded $1,111.53. Independent readers parsed the CSV and Excel XML. No desktop Excel test was performed.
+- Separate math checks included 50,000 segment versus viewport classifications, 6,000 rotated footprints, 2,040 decimal spacing cases and 30,000 signed formula comparisons. Maximum volume error against the independent synthetic reference was 9.1 × 10⁻¹² ft³. The [defect register](BUGS.md) tracks rounding, duplicate counting, changed units, input privacy, recalculation and mobile layout fixes.
+- Nine screen sizes, five touch workflows and 12 integrated rotation and zoom combinations passed. Maximum known 10 ft line discrepancy was 0.0000068 ft. In one E-201 sample, 500 count placements took 11.606 s. Median pointer handler time rose from 3.9 ms for the first hundred to 23.5 ms for the last hundred. Dense labels and redraws warrant future work. Hardware tablets and physical print accuracy still need field checks.
+- Both earlier payloads opened and saved with takeoffs. The v0.4.0 build refused the newer format. Stale writers stopped without altering saved quantities. Four malformed records failed safely. Fresh local contexts found no unexpected transmissions or estimate content in the two exported markup PDFs. Closed controls released private form contents and references.
+
+### Resume
+
+Verify the extracted ZIP, Windows launcher, protected deployment, signed-out demo and public release download. Keep v0.4.0 available until completion. Advance to v0.6.0 only after recording all release gates.

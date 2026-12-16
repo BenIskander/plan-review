@@ -122,6 +122,37 @@ Score one point for each independently verified row out of **28**. Each row need
 | M27 | Flatten the active file to a new PDF and verify rendered pixels without editable copies of Plan Review marks. | PDF and image checks |
 | M28 | Verify stable coordinates when zooming, rotating, resizing, exporting, saving and reopening. Protect older projects. | Session, rotated crop, four orientations and same-origin migration |
 
+## Phase 4 acceptance
+
+These 24 checks cover the active phase. Compare computed values with independent dimensions. Test checks in the [math suite](tests/takeoff-math.spec.mjs), [estimating workflow](tests/takeoff-field.spec.mjs) and [project workflow](tests/takeoff-session.spec.mjs) are distinct from [release gates](RELEASE_CHECKLIST.md).
+
+| ID | Acceptance condition | Evidence |
+| --- | --- | --- |
+| T01 | Set a known real dimension from two distinct points. Check a different dimension. | A-101 grid 90 ft and bay 30 ft |
+| T02 | Use a stated architectural scale with correct paper units. | ¼″ per foot slab |
+| T03 | Apply a civil engineering scale. | 1″ per 10 ft and path |
+| T04 | Use imperial and metric input, result and conversion units. | Inches, feet, millimetres and metres |
+| T05 | Maintain independent scales on one page using user-defined viewports. | Two details and sheet picker |
+| T06 | Block unknown linear scale, invalid baselines and conflicting boundaries. | Endpoint, crossing, tangency, enclosure and no-scale cases |
+| T07 | Measure a single length. | Grid spacing |
+| T08 | Sum open polyline runs. | Engineering scale path |
+| T09 | Calculate polygon area. | 30 × 21 ft room |
+| T10 | Sum closed perimeter. | Known footprint |
+| T11 | Calculate volume from depth or thickness. | Slab with 6 in thickness |
+| T12 | Measure an angle at a selected vertex. | Three-point angle |
+| T13 | Measure a radius and diameter. Reject clipped circles. | Full disks, edge contact and bounds |
+| T14 | Count individual placements. Protect against accidental duplicates. | A-101 and E-201 |
+| T15 | Subtract cutouts. Reject unsafe intersections and overlaps. | 20 × 15 slab less 4 × 3 opening |
+| T16 | Calculate slope, pitch and sloped length. | 5:12 roof, 13 ft |
+| T17 | Convert measurements to material quantities. | Boxes and cubic yards with waste |
+| T18 | Display labels and a keyed legend. | Toggled annotations and selection |
+| T19 | Evaluate user formulas. Reject invalid expressions and preserve decimal thresholds. | Spacing after deductions and invalid input |
+| T20 | Compute extended cost from a unit price. | Fractional cents and line rounding |
+| T21 | Summarize quantities by label and unit, per page and PDF. | Mixed units, fixture counts and 5,000 line items |
+| T22 | Export safe CSV with source and pricing evidence. | Independent CSV parser |
+| T23 | Export an Excel-compatible workbook with typed cells, summaries and details. | Independent XML parser |
+| T24 | Preview recalculations, support undo and redo, preserve older projects and reopen estimates. | Recalibration, local recovery, cross-version check |
+
 ## Field checks
 
 - **Superintendent, morning addendum.** Open Alder Court A-101. Confirm incoming page 2 against original page 5. Align at grid intersections A/1 and A/5 and verify D/1. Inspect the red and blue partition and door between Commons 102 and Storage 103 with Swipe and Changes. Compare another unchanged corner. Confirm that paper-point tolerance conveys no building scale or approval.

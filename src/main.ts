@@ -17,6 +17,7 @@ import { find } from "./find.js";
 import { split } from "./split.js";
 import { organize } from "./organize.js";
 import { icons } from "./icons.js";
+import { openTakeoff } from "./takeoff.js";
 import { openMarkups } from "./markups.js";
 import { openComparison } from "./comparison.js";
 import { startAlignment } from "./alignment.js";
@@ -104,7 +105,7 @@ btn("full").onclick = async () => {
 btn("help").onclick = () =>
   note(
     "Drawing controls",
-    "Drag to pan. Scroll or pinch to zoom. Double-click to enlarge or fit.\n\n← / →    Previous / next sheet\n+ / −    Zoom in / out\nF    Fit sheet\nW    Fit width\nT    Rotate clockwise\nA    Align a pair (two references plus one independent check)\nR    Zoom to revision or select area\nI    Toggle index\nEsc    Close or fit\n\nAlign with widely spaced fixed landmarks. In either pane, click or press Enter at center, then use arrows to adjust by 0.1 pt (Shift for 1 pt).\n\nChanges compares pixels on aligned pages. Review each difference against the issued dimensions, notes and revision history.",
+    "Drag to pan. Scroll or pinch to zoom. Double-click to enlarge or fit.\n\n← / →    Previous / next sheet\n+ / −    Zoom in / out\nF    Fit sheet\nW    Fit width\nT    Rotate clockwise\nA    Align a pair (two references plus one independent check)\nR    Zoom to revision or select area\nM    Mark up\nQ    Measure and estimate\nI    Toggle index\nEsc    Close or fit\n\nAlign with widely spaced fixed landmarks. In either pane, click or press Enter at center, then use arrows to adjust by 0.1 pt (Shift for 1 pt).\n\nChanges compares pixels on aligned pages. Review each difference against the issued dimensions, notes and revision history.",
   );
 for (const button of document.querySelectorAll<HTMLElement>("[data-close]")) {
   button.onclick = () => {
@@ -214,6 +215,9 @@ function describe() {
   const base = selectedBase(r, d);
   const shown = activeMode() === "original" && base !== null ? data.original[base] : page;
   const count = shown.marks?.marks.length ?? 0;
+  btn("takeoff").title =
+    "Measure " + (activeMode() === "original" ? "original" : "incoming") + " p. " + shown.page + " (Q)";
+  btn("takeoff").classList.toggle("quantified", !!shown.takeoff);
   btn("markup").textContent = count ? "Markups (" + count + ")" : "Mark up";
   btn("markup").title =
     "Mark up " + (activeMode() === "original" ? "original" : "incoming") + " p. " + shown.page + " (M)";
@@ -399,7 +403,7 @@ function changed() {
 const hasNotes = (tab: Tab) =>
   tab.dirty ||
   tab.library.length > 0 ||
-  [...tab.incoming, ...tab.original].some((p) => p.marks) ||
+  [...tab.incoming, ...tab.original].some((p) => p.marks || p.takeoff) ||
   tab.original.some((p) => p.ocr || p.bookmark) ||
   tab.incoming.some((p) => p.ocr || p.bookmark);
 const atRisk = () => !!pending || failed || (!project && tabs.some(hasNotes));
@@ -447,6 +451,7 @@ function activate(tab: Tab, initial = false) {
   }
   btn("export").disabled = false;
   btn("markup").disabled = false;
+  btn("takeoff").disabled = false;
   el("noticeText").textContent = "";
   el("detected").textContent = "";
   btn("reset").click();
@@ -606,6 +611,17 @@ btn("find").onclick = () => {
       }
     });
   }
+};
+btn("takeoff").onclick = () => {
+  if (!data || loading) return;
+  const original = activeMode() === "original";
+  const pair = showingBase ? selected : selectedBase(rows()[selected], decisions.get(selected));
+  const book = allBooks().find((b) => b.tab === data && b.original === original);
+  if (book && (!original || pair !== null))
+    openTakeoff(book, original ? pair! : selected, () => {
+      changed();
+      describe();
+    });
 };
 btn("markup").onclick = () => {
   if (!data || loading) return;
@@ -867,6 +883,7 @@ document.addEventListener("keydown", (e) => {
     t: () => btn("rotate").click(),
     a: () => btn("align").click(),
     m: () => btn("markup").click(),
+    q: () => btn("takeoff").click(),
     i: () => btn("drawer").click(),
     r: () => btn("focus").click(),
     "?": () => btn("help").click(),
