@@ -11,7 +11,16 @@
   display: flex;
   gap: 6px;
 }
+#wsPins button {
+  min-width: 32px;
+}
+#wsPins button span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 #wsPins {
+  min-width: 0;
   margin-right: 4px;
   gap: 2px;
 }
@@ -338,6 +347,9 @@ header .bar.wsDivider {
   }
 }
 @media (max-width: 1300px) {
+  #wsPins {
+    min-width: max-content;
+  }
   #wsPins button span {
     display: none;
   }
@@ -359,6 +371,12 @@ header .bar.wsDivider {
     display: none;
   }
 }
+@media (max-width: 1080px) {
+  body.local #kind,
+  body.local .logo {
+    display: none;
+  }
+}
 @media (max-width: 850px) {
   #wsSavedStatus span {
     position: absolute;
@@ -376,7 +394,7 @@ header .bar.wsDivider {
     gap: 4px;
   }
 }
-@media (max-width: 600px) {
+@media (max-width: 650px) {
   body.local h1 {
     display: none;
   }
@@ -417,7 +435,40 @@ header .bar.wsDivider {
     padding-inline: 6px;
   }
 }
+@media (max-width: 510px) {
+  #example span {
+    display: none;
+  }
+  #example svg {
+    display: block;
+  }
+  #example {
+    width: 32px;
+    padding: 0;
+  }
+}
 @media (max-width: 375px) {
+  #open span {
+    display: none;
+  }
+  #open svg {
+    display: block;
+  }
+  #open {
+    width: 34px;
+  }
+  .workspace .controls #focus {
+    width: 32px;
+    font-size: 0;
+    gap: 0;
+  }
+  .workspace .controls #focus svg {
+    display: block;
+  }
+  .workspace .controls .icon {
+    width: 30px;
+  }
+
   .workspace .tools {
     padding-inline: 4px;
   }

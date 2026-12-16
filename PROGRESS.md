@@ -159,7 +159,11 @@ The previous stable build is v0.8.0. This candidate implements workspace customi
 
 ### Candidate verification
 
-All 15 criteria passed locally. The clean Windows run passed installation with lifecycle scripts disabled, five Python reference cases, lint, strict types, production build, fixture generation and 246 Chromium executions (123 scenarios at two paths). First frame on the 248-page fixture took 409 and 427 ms. The production dependency audit reported no known vulnerabilities.
+The corrected candidate passed all 15 criteria locally. The clean Windows run passed installation with lifecycle scripts disabled, five Python reference cases, lint, strict types, production build, fixture generation and 246 Chromium executions (123 scenarios at two paths). First frame on the 248-page fixture took 437 and 429 ms. The production dependency audit reported no known vulnerabilities.
+
+### Header correction
+
+The [first Linux run](https://github.com/BenIskander/plan-review/actions/runs/49783284881) passed 244 of 246 checks. The saved-project toolbar clipped Full screen at 320 px on both hosting paths. Deployment was skipped. Reproduction with wider fonts showed that the save indicator could also obscure a pinned tool without extending the page. The correction uses accessible icons, a minimum width for the pin strip, additional viewport cases and actual hit tests.
 
 ### Resume · distribution
 

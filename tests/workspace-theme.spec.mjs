@@ -191,7 +191,7 @@ test.describe("Workspace on touch displays", () => {
     await p.getByRole("combobox", { name: "Pinned tool 4" }).selectOption("wsPropsToggle");
     await p.tap("#wsDone");
     await expect(p.locator("#wsSavedStatus")).toHaveAccessibleName(/saved/i);
-    for (const width of [1201, 981, 761, 511, 390, 320]) {
+    for (const width of [1301, 1201, 1081, 981, 941, 851, 761, 651, 601, 511, 390, 376, 375, 320]) {
       await p.setViewportSize({ width, height: 774 });
       await p.evaluate(
         () => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(() => done()))),
@@ -217,6 +217,35 @@ test.describe("Workspace on touch displays", () => {
       });
       expect(missing, "Controls at " + width + "px").toEqual([]);
     }
+    // Font metrics differ across systems. Exercise a wider header before touching it.
+    await p.addStyleTag({
+      content:
+        "header button {font-family:Verdana,sans-serif; font-size:14px!important;letter-spacing:1px}",
+    });
+    for (const width of [1301, 1081, 981, 761, 320]) {
+      await p.setViewportSize({ width, height: 774 });
+      await p.evaluate(
+        () => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(() => done()))),
+      );
+      const blocked = await p.locator("header button").evaluateAll((buttons) =>
+        buttons
+          .filter((b) => {
+            const r = b.getBoundingClientRect();
+            return (
+              r.width &&
+              (r.left < 0 ||
+                r.right > innerWidth ||
+                !b.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)))
+            );
+          })
+          .map((b) => b.id || b.dataset.command),
+      );
+      expect(blocked, "Wider header on " + width + "px").toEqual([]);
+    }
+    await expect(p.locator("#open")).toHaveAccessibleName("Open PDFs");
+    await expect(p.locator("#example")).toHaveAccessibleName("Example");
+    expect(await p.evaluate(() => document.body.scrollWidth)).toBe(320);
+    await expect(p.locator("#full")).toBeInViewport({ ratio: 1 });
     await p.tap("#wsSavedStatus");
     await expect(p.locator("#projectName")).toHaveValue("Alder Court · field copy");
     await p.keyboard.press("Escape");

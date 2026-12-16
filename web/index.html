@@ -63,8 +63,12 @@
         data-icon="settings"
       ></button>
       <span class="bar wsDivider"></span>
-      <button id="example" hidden title="Return to Alder Court" data-icon="back">Example</button>
-      <button id="open" class="primary" data-icon="folder">Open PDFs</button>
+      <button id="example" hidden aria-label="Example" title="Return to Alder Court" data-icon="back">
+        <span>Example</span>
+      </button>
+      <button id="open" class="primary" title="Open PDFs" aria-label="Open PDFs" data-icon="folder">
+        <span>Open PDFs</span>
+      </button>
       <button id="export" aria-label="Export CSV" title="Export review CSV" data-icon="download" disabled>
         <span>Export CSV</span>
       </button>

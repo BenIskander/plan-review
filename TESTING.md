@@ -238,7 +238,7 @@ For the count benchmark, use a single synthetic page with 5,000 accepted 12 × 1
 | W06 | Context menus | Exercise right-click, keyboard and touch on the sheet list, paper and tabs. Confirm focus, disabled actions and dismissal. |
 | W07 | Shortcuts | Check documented keys, typing, shortcut suppression, editor boundaries and user control over single-key shortcuts. |
 | W08 | Themes | Check light, dark and OS changes. Inspect dialogs and verify unchanged drawing pixels and color legends. |
-| W09 | Touch | Use tablet and phone layouts. Keep controls in reach and panning and pinch gestures available. |
+| W09 | Touch | Use tablet and phone layouts. Keep controls in reach and panning and pinch gestures available. Exercise 320 px, tablet and desktop breakpoints with a saved project, four pinned tools and wider fallback fonts. Hit-test each visible header command. |
 | W10 | High resolution | Verify raster bounds, readable tool icons and drawing coordinates at multiple pixel densities. |
 | W11 | Preferences | Persist valid appearance and layout preferences locally. Handle blocked storage and invalid settings. Never store drawings or file identifiers in settings. |
 | W12 | Accessibility | Check contrast, visible focus, accessible control names, reading order, keyboard escape paths and assistive status messages. |
