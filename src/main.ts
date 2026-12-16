@@ -1,15 +1,23 @@
-import type { PDFDocumentLoadingTask } from "pdfjs-dist";
-import { icons } from "./icons.js";
-import { dimensions, InputError, openDocument, raster, type Sheet } from "./pdf.js";
 import {
-  compare,
-  exportCSV,
-  readRegister,
-  selectedBase,
-  type Decision,
-  type Register,
-  type Review,
-} from "./review.js";
+  books,
+  readTab,
+  release,
+  save,
+  recent,
+  recover,
+  forget,
+  type Book,
+  type Project,
+  type Tab,
+} from "./session.js";
+import { find } from "./find.js";
+import { split } from "./split.js";
+import { organize } from "./organize.js";
+import { icons } from "./icons.js";
+import { startAlignment } from "./alignment.js";
+import type { Registration } from "./geometry.js";
+import { dimensions, InputError, raster } from "./pdf.js";
+import { exportCSV, selectedBase, type Decision, type Review } from "./review.js";
 import {
   activeMode,
   btn,
@@ -24,33 +32,26 @@ import {
 } from "./viewer.js";
 
 icons();
-type SetData = {
-  original: Sheet[];
-  incoming: Sheet[];
-  register?: Register;
-  result: ReturnType<typeof compare>;
-  tasks: PDFDocumentLoadingTask[];
-  demo: boolean;
-};
+let tabs: Tab[] = [];
 const dialog = (id: string) => el(id) as HTMLDialogElement;
 const field = (id: string) => el(id) as HTMLInputElement;
 const query = field("search"),
   sheets = el("sheets"),
   importer = dialog("importer");
-const decisions = new Map<number, Decision>();
-let data: SetData,
+let decisions = new Map<number, Decision>();
+let alignments = new Map<number, Registration>();
+let data: Tab,
   showingBase = false,
   selected = 0,
   lastBase = 0,
   lastIncoming = 0;
-let loading = false,
-  unsaved = false;
+let loading = false;
 const pages = () => (showingBase ? data.original : data.incoming);
 const rows = () => (showingBase ? data.result.base : data.result.list);
 const edit = (i: number) => (showingBase ? undefined : decisions.get(i));
 const title = (r: Review, i: number) => {
   if (r.id && data.register?.has(r.id)) return data.register.get(r.id)!.title;
-  if (data.demo && !showingBase && i === 2) return "Commons lighting";
+  if (pages()[i].title) return pages()[i].title;
   if (r.status === "UNREADABLE") return "Image only";
   return (showingBase ? "Original" : "Incoming") + " page " + (i + 1);
 };
@@ -97,7 +98,7 @@ btn("full").onclick = async () => {
 btn("help").onclick = () =>
   note(
     "Drawing controls",
-    "Drag to pan. Scroll or pinch to zoom. Double-click to enlarge or fit.\n\n← / →    Previous / next sheet\n+ / −    Zoom in / out\nF    Fit sheet\nW    Fit width\nT    Rotate clockwise\nR    Zoom to revision or select area\nI    Toggle index\nEsc    Close or fit\n\nChanges compares pixels on aligned pages. Review each difference against the issued dimensions, notes and revision history.",
+    "Drag to pan. Scroll or pinch to zoom. Double-click to enlarge or fit.\n\n← / →    Previous / next sheet\n+ / −    Zoom in / out\nF    Fit sheet\nW    Fit width\nT    Rotate clockwise\nA    Align a pair (two references plus one independent check)\nR    Zoom to revision or select area\nI    Toggle index\nEsc    Close or fit\n\nAlign with widely spaced fixed landmarks. In either pane, click or press Enter at center, then use arrows to adjust by 0.1 pt (Shift for 1 pt).\n\nChanges compares pixels on aligned pages. Review each difference against the issued dimensions, notes and revision history.",
   );
 for (const button of document.querySelectorAll<HTMLElement>("[data-close]")) {
   button.onclick = () => {
@@ -166,11 +167,13 @@ function list() {
     text.className = "meta";
     const id = document.createElement("strong");
     id.textContent = name;
+    if (current[i].bookmark) row.classList.add("starred");
     const descr = document.createElement("span");
     descr.textContent = caption;
     descr.title = caption;
     const tag = document.createElement("small");
-    tag.textContent = status(r) + (d ? " · Edited" : "");
+    tag.textContent =
+      status(r) + (d ? " · Edited" : "") + (!showingBase && alignments.has(i) ? " · Aligned" : "");
     tag.dataset.state = r.status;
     const page = document.createElement("span");
     page.className = "pageNum";
@@ -219,6 +222,8 @@ function describe() {
       : data.register
         ? "Register matched"
         : "Labels only";
+  btn("bookmark").textContent = page.bookmark ? "★" : "☆";
+  btn("bookmark").setAttribute("aria-pressed", String(!!page.bookmark));
   const rev = d?.rev || r.rev || "?";
   el("revision").textContent =
     base !== null ? "Rev " + (data.original[base].label.rev || "?") + " → " + rev : "Rev " + rev;
@@ -229,6 +234,8 @@ function describe() {
     detail = "Check the partition between Commons 102 and Storage 103 against original page 5.";
   else if (base !== null) detail += " Original page " + (base + 1) + ".";
   if (d) detail += " Manual edit saved.";
+  const alignment = !showingBase && alignments.get(selected);
+  if (alignment) detail += " Aligned · Point 3 error " + alignment.error.toFixed(3) + " pt.";
   el("reason").textContent = detail;
   el("pos").textContent = selected + 1 + " / " + pages().length;
   updateSteps();
@@ -236,7 +243,7 @@ function describe() {
   btn("review").hidden = showingBase;
   const warnings: string[] = [];
   if (data.result.issues.length) warnings.push("Base or register incomplete · Verify matches");
-  if (geometryWarning()) warnings.push("Geometry differs · Swipe and Changes unavailable");
+  if (geometryWarning()) warnings.push("Geometry differs · Choose Align to compare");
   btn("warning").textContent = warnings.join(" / ");
   btn("warning").hidden = !warnings.length;
   btn("warning").onclick = () =>
@@ -246,7 +253,7 @@ function describe() {
         ...data.result.issues,
         ...(geometryWarning()
           ? [
-              "The crop box, scale or rotation differs. Compare individually or align copies outside this viewer.",
+              "The crop box, scale or rotation differs. Choose Align and match two references, then check a third point to enable Swipe and Changes.",
             ]
           : []),
       ].join("\n"),
@@ -257,15 +264,29 @@ function choose(index: number, initial = false) {
   selected = index;
   if (showingBase) lastBase = index;
   else lastIncoming = index;
+  data.lastBase = lastBase;
+  data.lastIncoming = lastIncoming;
+  data.showingBase = showingBase;
+  void record();
   const r = rows()[index],
     pair = selectedBase(r, edit(index));
   const base = showingBase ? pages()[index] : pair === null ? undefined : data.original[pair];
-  let point;
+  let point: { x: number; y: number } | undefined;
   if (data.demo && !showingBase) {
     if (index === 1 && pair === 4) point = { x: 1496 / 3024, y: 715 / 2160 };
     if ((index === 0 || index === 3) && pair === 1) point = { x: 568 / 3024, y: 770 / 2160 };
   }
-  display(base, showingBase ? undefined : pages()[index], point, describe, initial);
+  const alignment = showingBase ? undefined : alignments.get(index);
+  const align = btn("align");
+  align.disabled = !base || showingBase;
+  align.querySelector("span")!.textContent = alignment ? "Aligned" : "Align";
+  align.dataset.applied = String(!!alignment);
+  align.title = align.disabled
+    ? "Pair an incoming sheet with an original to align"
+    : alignment
+      ? "Edit alignment (A) · Point 3 error " + alignment.error.toFixed(3) + " pt"
+      : "Align drawings (A)";
+  display(base, showingBase ? undefined : pages()[index], point, describe, initial, alignment);
   for (const row of sheets.querySelectorAll<HTMLElement>(".row")) {
     const active = Number(row.dataset.i) === index;
     row.setAttribute("aria-current", String(active));
@@ -281,6 +302,19 @@ function showSet(base: boolean, initial = false) {
   list();
   choose(selected, initial);
 }
+btn("align").onclick = () => {
+  if (!data || showingBase || loading) return;
+  const index = selected;
+  const base = selectedBase(rows()[index], decisions.get(index));
+  if (base === null) return;
+  startAlignment(data.original[base], data.incoming[index], alignments.get(index), (value) => {
+    if (value) alignments.set(index, value);
+    else alignments.delete(index);
+    data.dirty = true;
+    list();
+    choose(index, !!value);
+  });
+};
 btn("base").onclick = () => showSet(true);
 btn("incoming").onclick = () => showSet(false);
 function updateSteps() {
@@ -296,103 +330,349 @@ function step(delta: number) {
 }
 btn("prev").onclick = () => step(-1);
 btn("next").onclick = () => step(1);
-const release = (tasks: PDFDocumentLoadingTask[]) => Promise.allSettled(tasks.map((t) => t.destroy()));
+let project: { id: string; name: string } | undefined;
+let queued = Promise.resolve(),
+  generation = 0;
+let pending = 0,
+  failed = false;
+function record(manual = false) {
+  if (!project || !data) return Promise.resolve();
+  const current = project,
+    turn = ++generation,
+    active = data,
+    openTabs = tabs;
+  pending++;
+  btn("projects").title = "Saving on this device…";
+  queued = queued.then(async () => {
+    try {
+      await save(current.id, current.name, openTabs, active);
+      if (generation === turn) {
+        failed = false;
+        btn("projects").title = "Saved on this device · " + current.name;
+        btn("projects").classList.remove("failed");
+        if (manual) el("storageStatus").textContent = "Project saved. Recovery is on.";
+      }
+    } catch {
+      if (project === current) {
+        failed = true;
+        btn("projects").classList.add("failed");
+        btn("projects").title = "Save failed. Keep this tab open.";
+        el("storageStatus").textContent = "Could not save. Check browser storage. Keep this tab open.";
+        if (!manual && !dialog("notice").open)
+          note(
+            "Save failed",
+            "Keep this tab open. Export your review and check available browser storage.",
+          );
+      }
+    } finally {
+      pending--;
+    }
+  });
+  return queued;
+}
+function changed() {
+  data.dirty = true;
+  void record();
+}
+const hasNotes = (tab: Tab) =>
+  tab.dirty ||
+  tab.original.some((p) => p.ocr || p.bookmark) ||
+  tab.incoming.some((p) => p.ocr || p.bookmark);
+const atRisk = () => !!pending || failed || (!project && tabs.some(hasNotes));
+const allBooks = () => books(tabs);
+function refreshTabs() {
+  const strip = el("tabList");
+  strip.replaceChildren();
+  el("tabs").hidden = tabs.length === 1 && data.demo;
+  for (const t of tabs) {
+    const button = document.createElement("button");
+    button.textContent = t.source.incoming.name;
+    button.title = t.source.incoming.name;
+    button.setAttribute("aria-pressed", String(t === data));
+    button.onclick = () => {
+      if (!loading && data !== t) activate(t);
+    };
+    strip.append(button);
+    if (t === data) button.scrollIntoView({ block: "nearest", inline: "nearest" });
+  }
+}
+function activate(tab: Tab, initial = false) {
+  data = tab;
+  decisions = tab.decisions;
+  alignments = tab.alignments;
+  lastBase = tab.lastBase;
+  lastIncoming = tab.lastIncoming;
+  const { demo, original, incoming } = tab;
+  document.body.classList.toggle("local", !demo);
+  el("kind").textContent = demo ? "Demo" : "Local";
+  el("project").textContent = demo
+    ? "Alder Court Learning Center"
+    : original.length
+      ? "Drawing comparison"
+      : "Single document";
+  btn("example").hidden = demo && tabs.length === 1;
+  btn("base").disabled = !original.length;
+  btn("incoming").disabled = false;
+  for (const [key, caption, count] of [
+    ["base", demo ? "Bid set" : "Original", original.length],
+    ["incoming", demo ? "Addendum 01" : "Incoming", incoming.length],
+  ] as const) {
+    el(key).querySelector("span")!.textContent = caption;
+    el(key).querySelector("b")!.textContent = String(count);
+  }
+  btn("export").disabled = false;
+  el("noticeText").textContent = "";
+  el("detected").textContent = "";
+  btn("reset").click();
+  el("pair").replaceChildren();
+  refreshTabs();
+  drawer(!narrow.matches);
+  showSet(tab.showingBase, initial && demo);
+}
+function navigate(book: Book, i: number) {
+  book.tab.showingBase = book.original;
+  if (book.original) book.tab.lastBase = i;
+  else book.tab.lastIncoming = i;
+  activate(book.tab);
+}
 async function sample(name: string) {
   const res = await fetch(new URL("./samples/" + name, import.meta.url));
   if (!res.ok) throw Error();
-  return res;
+  return new File([await res.blob()], name);
 }
-
-async function open(demo: boolean, incoming?: File, base?: File, csv?: File) {
+async function open(
+  demo: boolean,
+  files: File[] = [],
+  base?: File,
+  csv?: File,
+  append = false,
+  saved?: Project,
+) {
   if (loading) return;
-  if (unsaved && !confirm("Replace this set and discard unexported review edits?")) return;
+  if (!append && atRisk() && !confirm("Replace this workspace and discard unsaved changes?")) return;
   loading = true;
-  const tasks: PDFDocumentLoadingTask[] = [];
+  const next: Tab[] = [];
   const update = (s: string) => {
-    if (demo) message(s);
-    else el("importMessage").textContent = s;
+    if (importer.open) el("importMessage").textContent = s;
+    else message(s);
   };
   for (const b of importer.querySelectorAll("button,input")) (b as HTMLButtonElement).disabled = true;
   btn("example").disabled = btn("open").disabled = true;
+  el("libraryBar").setAttribute("inert", "");
+  btn("add").disabled = btn("closeTab").disabled = true;
   try {
     update("Loading drawings…");
-    let register: Register | undefined;
-    if (demo || csv) {
-      const text = demo ? await (await sample("register.csv")).text() : await csv!.text();
+    if (demo) {
+      files = [await sample("addendum.pdf")];
+      base = await sample("original.pdf");
+      csv = await sample("register.csv");
+    }
+    const sources = saved
+      ? saved.tabs.map((t) => t.source)
+      : files.map((incoming, i) => ({
+          incoming,
+          original: i ? undefined : base,
+          csv: i ? undefined : csv,
+          demo,
+        }));
+    if (!sources.length) throw new InputError("Choose a PDF.");
+    for (const [i, source] of sources.entries()) {
       try {
-        register = readRegister(text);
+        next.push(await readTab(source, update, saved?.tabs[i]));
       } catch (err) {
-        throw new InputError((err as Error).message);
+        if (source.csv && err instanceof Error && !(err instanceof InputError) && !saved)
+          throw new InputError(err.message);
+        throw err;
       }
     }
-    const original =
-      demo || base
-        ? await openDocument(
-            await (demo ? await sample("original.pdf") : base!).arrayBuffer(),
-            tasks,
-            update,
-            "base",
-          )
-        : [];
-    const pages = await openDocument(
-      await (demo ? await sample("addendum.pdf") : incoming!).arrayBuffer(),
-      tasks,
-      update,
-      "incoming",
-    );
-    const result = compare(
-      original.map((p) => p.label),
-      pages.map((p) => p.label),
-      register,
-    );
-    const previous = data;
-    data = { original, incoming: pages, register, result, tasks, demo };
-    decisions.clear();
-    unsaved = false;
-    lastBase = 0;
-    const first = result.list.findIndex((r) => r.status === "CANDIDATE_REVISION");
-    lastIncoming = first < 0 ? 0 : first;
-    document.body.classList.toggle("local", !demo);
-    el("kind").textContent = demo ? "Demo" : "Local";
-    el("project").textContent = demo
-      ? "Alder Court Learning Center"
-      : original.length
-        ? "Drawing comparison"
-        : "Single document";
-    btn("example").hidden = demo;
-    btn("base").disabled = !original.length;
-    btn("incoming").disabled = false;
-    for (const [key, title, count] of [
-      ["base", demo ? "Bid set" : "Original", original.length],
-      ["incoming", demo ? "Addendum 01" : "Incoming", pages.length],
-    ] as const) {
-      el(key).querySelector("span")!.textContent = title;
-      el(key).querySelector("b")!.textContent = String(count);
+    const previous = tabs;
+    tabs = append ? [...tabs, ...next] : next;
+    if (!append) {
+      generation++;
+      project = saved ? { id: saved.id, name: saved.name } : undefined;
+      failed = false;
+      btn("projects").classList.remove("failed");
+      btn("projects").title = "Recent projects and session recovery";
     }
-    btn("export").disabled = false;
     importer.close();
     (el("importForm") as HTMLFormElement).reset();
     el("importMessage").textContent = "";
-    el("noticeText").textContent = "";
-    el("detected").textContent = "";
-    btn("reset").click();
-    el("pair").replaceChildren();
-    drawer(!narrow.matches);
-    showSet(false, demo);
-    if (previous) void release(previous.tasks);
+    activate(next[saved?.active ?? 0], !saved);
+    if (!append) for (const t of previous) void release(t.tasks);
   } catch (error) {
-    await release(tasks);
-    update(
+    for (const t of next) void release(t.tasks);
+    const reason =
       error instanceof InputError
         ? error.message
-        : "Unable to open this set. Check the files and try again.",
-    );
+        : "Unable to open this set. Check the files and try again.";
+    if (importer.open) update(reason);
+    else {
+      message();
+      note("Could not open documents", reason);
+    }
   } finally {
     loading = false;
     for (const b of importer.querySelectorAll("button,input")) (b as HTMLButtonElement).disabled = false;
-    btn("example").disabled = btn("open").disabled = false;
+    btn("example").disabled =
+      btn("open").disabled =
+      btn("add").disabled =
+      btn("closeTab").disabled =
+        false;
+    el("libraryBar").removeAttribute("inert");
   }
 }
+btn("closeTab").onclick = () => {
+  if (loading || !data) return;
+  if (tabs.length === 1) {
+    void open(true);
+    return;
+  }
+  if (
+    (project || hasNotes(data)) &&
+    !confirm("Remove this tab and its review from this workspace? Original PDFs stay intact.")
+  )
+    return;
+  const old = data,
+    index = tabs.indexOf(old);
+  tabs = tabs.filter((t) => t !== old);
+  activate(tabs[Math.min(tabs.length - 1, index)]);
+  void release(old.tasks);
+};
+btn("add").onclick = () => field("moreFiles").click();
+field("moreFiles").onchange = () => {
+  const files = Array.from(field("moreFiles").files ?? []);
+  field("moreFiles").value = "";
+  if (files.length) void open(false, files, undefined, undefined, true);
+};
+window.ondragover = (e) => {
+  if (e.dataTransfer?.types.includes("Files")) e.preventDefault();
+};
+window.ondrop = (e) => {
+  e.preventDefault();
+  if (loading || document.querySelector("dialog[open]:not(#importer)") || !e.dataTransfer) return;
+  const input =
+    e.target instanceof HTMLInputElement && e.target.type === "file" ? e.target : field("newFile");
+  const files = new DataTransfer();
+  for (const f of e.dataTransfer.files)
+    if (input.id === "regFile" ? /\.csv$/i.test(f.name) : /\.pdf$/i.test(f.name)) files.items.add(f);
+  if (!importer.open) btn("open").click();
+  if (!files.files.length || (!input.multiple && files.files.length > 1)) {
+    el("importMessage").textContent =
+      "Drop PDFs on Incoming, one base on Original or a CSV on Base register.";
+    return;
+  }
+  input.files = files.files;
+  el("importMessage").textContent = "Ready to open " + files.files.length + " file(s).";
+};
+btn("find").onclick = () => {
+  if (data) {
+    const owner = data;
+    find(allBooks(), pages()[selected], navigate, () => {
+      if (tabs.includes(owner)) {
+        owner.dirty = true;
+        void record();
+      }
+    });
+  }
+};
+btn("pagesTool").onclick = () => {
+  if (!data) return;
+  const docs = allBooks();
+  organize(
+    docs,
+    docs.find((b) => b.pages === pages())!,
+    selected,
+  );
+};
+btn("split").onclick = () => {
+  if (!data) return;
+  const pair = selectedBase(rows()[selected], edit(selected));
+  if (!showingBase && pair !== null) split(allBooks(), data.original[pair], pages()[selected]);
+  else split(allBooks(), pages()[selected]);
+};
+btn("bookmark").onclick = () => {
+  if (!data) return;
+  const p = pages()[selected];
+  p.bookmark = !p.bookmark;
+  changed();
+  list();
+  describe();
+};
+async function listRecent() {
+  const recentList = el("recent");
+  recentList.replaceChildren();
+  try {
+    await queued;
+    for (const item of await recent()) {
+      const div = document.createElement("div"),
+        resume = document.createElement("button"),
+        remove = document.createElement("button");
+      resume.textContent = item.name + " · " + new Date(item.updated).toLocaleString();
+      resume.onclick = async () => {
+        try {
+          await queued;
+          const stored = await recover(item.id);
+          dialog("projectDialog").close();
+          await open(false, [], undefined, undefined, false, stored);
+        } catch {
+          el("storageStatus").textContent = "Unable to read this saved project.";
+        }
+      };
+      remove.textContent = "Forget";
+      remove.onclick = async () => {
+        if (
+          !confirm("Remove this saved copy from this browser? Open tabs and original files stay intact.")
+        )
+          return;
+        try {
+          await queued;
+          await forget(item.id);
+          if (project?.id === item.id) {
+            project = undefined;
+            failed = false;
+            btn("projects").classList.remove("failed");
+            btn("projects").title = "Recent projects";
+            el("storageStatus").textContent = "Recovery is off.";
+          }
+          await listRecent();
+        } catch {
+          el("storageStatus").textContent = "Unable to remove this saved copy.";
+        }
+      };
+      div.append(resume, remove);
+      recentList.append(div);
+    }
+    if (!recentList.childElementCount) recentList.textContent = "No saved projects in this browser.";
+  } catch {
+    el("storageStatus").textContent = "Browser storage unavailable.";
+  }
+}
+btn("projects").onclick = () => {
+  if (!data) return;
+  field("projectName").value = project?.name ?? "";
+  el("storageStatus").textContent = failed
+    ? "Last save failed. Save another copy."
+    : project
+      ? "Recovery on · " + project.name
+      : "Recovery is off.";
+  dialog("projectDialog").showModal();
+  void listRecent();
+};
+btn("saveProject").onclick = async () => {
+  const name = field("projectName").value.trim();
+  if (!name) {
+    el("storageStatus").textContent = "Enter a name for this project.";
+    return;
+  }
+  const prior = project;
+  project = { id: crypto.randomUUID(), name };
+  btn("saveProject").disabled = true;
+  await record(true);
+  if (failed) project = prior;
+  await listRecent();
+  btn("saveProject").disabled = false;
+};
+
 importer.oncancel = (e) => {
   if (loading) e.preventDefault();
 };
@@ -409,7 +689,7 @@ el("importForm").onsubmit = (e) => {
     el("importMessage").textContent = "Choose the base PDF to check this register.";
     return;
   }
-  void open(false, file("newFile"), file("oldFile"), file("regFile"));
+  void open(false, Array.from(field("newFile").files ?? []), file("oldFile"), file("regFile"));
 };
 function inspect() {
   if (!data || showingBase) return;
@@ -436,14 +716,14 @@ function inspect() {
     ),
     new Option("No comparison", "none"),
   );
-  data.original.forEach((p, i) =>
+  data.original.forEach((p, i) => {
     pair.add(
       new Option(
         "Page " + p.page + " · " + (p.label.id || "Unknown") + " · Rev " + (p.label.rev || "?"),
         String(i + 1),
       ),
-    ),
-  );
+    );
+  });
   pair.disabled = !data.original.length;
   for (const [key, val] of Object.entries({
     manualId: d?.id,
@@ -469,9 +749,11 @@ el("inspectForm").onsubmit = (e) => {
     action: field("action").value,
     note: field("note").value,
   };
+  const row = rows()[selected];
+  if (selectedBase(row, d) !== selectedBase(row, decisions.get(selected))) alignments.delete(selected);
   if (Object.values(d).some(Boolean)) decisions.set(selected, d);
   else decisions.delete(selected);
-  unsaved = true;
+  data.dirty = true;
   dialog("inspector").close();
   query.value = "";
   list();
@@ -479,16 +761,16 @@ el("inspectForm").onsubmit = (e) => {
   if (narrow.matches) drawer(false);
 };
 btn("export").onclick = () => {
-  const csv = exportCSV(data.result.list, decisions, data.result.issues);
+  const csv = exportCSV(data.result.list, decisions, data.result.issues, alignments);
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
   a.download = "plan-review.csv";
   a.click();
-  unsaved = false;
+  data.dirty = false;
   setTimeout(() => URL.revokeObjectURL(a.href), 30000);
 };
 window.onbeforeunload = (e) => {
-  if (unsaved) {
+  if (atRisk()) {
     e.preventDefault();
     e.returnValue = true;
   }
@@ -496,6 +778,7 @@ window.onbeforeunload = (e) => {
 document.addEventListener("keydown", (e) => {
   if (
     !data ||
+    loading ||
     document.querySelector("dialog[open]") ||
     e.ctrlKey ||
     e.metaKey ||
@@ -509,6 +792,7 @@ document.addEventListener("keydown", (e) => {
     f: () => fit(),
     w: () => fit(true),
     t: () => btn("rotate").click(),
+    a: () => btn("align").click(),
     i: () => btn("drawer").click(),
     r: () => btn("focus").click(),
     "?": () => btn("help").click(),

@@ -1,3 +1,5 @@
+import { angleOf, scaleOf, type Registration } from "./geometry.js";
+
 export interface Label {
   id: string;
   rev: string;
@@ -162,13 +164,19 @@ export function selectedBase(row: Review, decision?: Decision) {
   return decision.pair === "none" ? null : Number(decision.pair) - 1;
 }
 
-function field(value: string) {
+export function field(value: string) {
   // Guard leading control characters and operators even after whitespace.
+  // biome-ignore lint/suspicious/noControlCharactersInRegex: CSV protection covers leading control bytes.
   const safe = /^(?:[\t\r\n]|[\s\u0000-\u001f]*[=+\-@＝＋－＠])/.test(value) ? "'" + value : value;
   return /[",\r\n]/.test(safe) ? '"' + safe.replace(/"/g, '""') + '"' : safe;
 }
 
-export function exportCSV(rows: Review[], decisions: Map<number, Decision>, warnings: string[] = []) {
+export function exportCSV(
+  rows: Review[],
+  decisions: Map<number, Decision>,
+  warnings: string[] = [],
+  alignments: ReadonlyMap<number, Registration> = new Map(),
+) {
   const head = [
     "addendum_page",
     "sheet_id",
@@ -181,6 +189,17 @@ export function exportCSV(rows: Review[], decisions: Map<number, Decision>, warn
   if (decisions.size)
     head.push("manual_sheet_id", "manual_revision", "manual_original_page", "decision", "note");
   if (warnings.length) head.push("base_validation");
+  const columns = [
+    "alignment_original_page",
+    "alignment_scale",
+    "rotation_clockwise_deg",
+    "check_error_pt",
+    "tolerance_pt",
+    "reference_1_pt",
+    "reference_2_pt",
+    "check_3_pt",
+  ];
+  if (alignments.size) head.push(...columns);
   const body = rows.map((r, i) => {
     const d = decisions.get(i);
     const cells = [
@@ -195,7 +214,23 @@ export function exportCSV(rows: Review[], decisions: Map<number, Decision>, warn
     if (decisions.size)
       cells.push(d?.id ?? "", d?.rev ?? "", d?.pair ?? "", d?.action ?? "", d?.note ?? "");
     if (warnings.length) cells.push("Unverified. Check base and register before using matches.");
-    return cells.map(field).join(",");
+    const safe = cells.map(field);
+    if (alignments.size) {
+      const fit = alignments.get(i),
+        base = selectedBase(r, d);
+      if (fit && base !== null) {
+        // Only internally generated numeric values. Pairs list original x y / incoming x y.
+        safe.push(
+          String(base + 1),
+          scaleOf(fit.transform).toFixed(8),
+          angleOf(fit.transform).toFixed(6),
+          fit.error.toFixed(6),
+          String(fit.tolerance),
+          ...fit.points.map((pair) => pair.map((p) => p.x.toFixed(5) + " " + p.y.toFixed(5)).join(" / ")),
+        );
+      } else safe.push(...columns.map(() => ""));
+    }
+    return safe.join(",");
   });
   return [head.join(","), ...body, ""].join("\r\n");
 }

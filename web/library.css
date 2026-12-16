@@ -1,0 +1,252 @@
+#libraryBar,
+#filterRow,
+#tabList,
+#tabs,
+.commandBar,
+#downloads,
+#recent > div {
+  display: flex;
+  align-items: center;
+}
+#libraryBar {
+  padding: 4px 7px;
+  gap: 3px;
+  background: #eff4f9;
+  border-bottom: 1px solid var(--line);
+}
+#libraryBar button {
+  padding: 0 6px;
+  flex: 1;
+  font-size: 12px;
+  color: #274364;
+}
+#libraryBar button.failed {
+  color: #a3261c;
+  background: #ffe7dc;
+}
+#filterRow .search {
+  flex: 1;
+  min-width: 0;
+  margin: 8px 0 8px 10px;
+}
+#bookmark {
+  color: var(--muted);
+  font-size: 21px;
+  margin: 0 5px;
+}
+#bookmark[aria-pressed="true"],
+.starred .pageNum {
+  color: #975504;
+}
+.starred .pageNum:before {
+  content: "★ ";
+  color: #a05a08;
+}
+.workspace {
+  min-width: 0;
+}
+#tabs {
+  background: #dfe6ee;
+  border-bottom: 1px solid #c6d0db;
+  padding: 3px 6px 0;
+  gap: 5px;
+}
+#tabList {
+  overflow: auto;
+  scrollbar-width: thin;
+  gap: 3px;
+}
+#tabList button {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 220px;
+  flex: none;
+  color: var(--muted);
+  border-radius: 4px 4px 0 0;
+  font-size: 12px;
+  padding: 0 14px;
+}
+#tabList [aria-pressed="true"] {
+  color: #154f89;
+  background: #fff;
+  box-shadow: inset 0 2px var(--blue);
+}
+#add {
+  font-size: 19px;
+}
+.wide {
+  width: min(880px, 96vw);
+}
+.commandBar,
+#downloads {
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.commandBar button {
+  border-color: var(--line);
+}
+.commandBar [aria-pressed="true"] {
+  color: #105092;
+  background: #e3f0ff;
+  border-color: #8ab5e2;
+}
+.commandBar label {
+  min-width: 110px;
+  flex: 1;
+  margin: 0;
+}
+.commandBar label:first-child {
+  flex: 2;
+}
+.commandBar:has(label) {
+  align-items: flex-end;
+}
+.commandBar label select {
+  min-width: 0;
+  text-overflow: ellipsis;
+}
+.commandBar button {
+  height: 36px;
+}
+#recent,
+#hits {
+  max-height: 42dvh;
+  overflow: auto;
+  border-top: 1px solid var(--line);
+  padding-top: 5px;
+}
+#recent > div,
+#hits button {
+  border-bottom: 1px solid var(--line);
+}
+#recent button:first-child,
+#hits button {
+  display: grid;
+  flex: 1;
+  text-align: left;
+  justify-content: stretch;
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  height: auto;
+  padding: 10px;
+}
+#hits button {
+  width: 100%;
+  gap: 3px;
+}
+#hits span {
+  font-weight: 400;
+  color: #546477;
+}
+#readNote,
+.commandBar span {
+  font-size: 12px;
+  color: var(--muted);
+}
+.pagePlan {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 12px 0;
+  height: clamp(155px, 32dvh, 360px);
+}
+#proof {
+  min-width: 0;
+  background: #435162;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  padding: 10px;
+  grid-template: 100% / 100%;
+}
+#proof canvas {
+  max-width: 100%;
+  max-height: 100%;
+  box-shadow: 0 1px 6px #0e2133;
+}
+#outputRows {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  min-width: 0;
+  padding: 3px;
+}
+#outputRows option {
+  padding: 6px;
+  border-bottom: 1px solid #e6edf3;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+#downloads a {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 7px;
+  color: var(--blue);
+  font-weight: 600;
+}
+#splitDialog[open] {
+  width: 97vw;
+  height: 95dvh;
+  max-width: none;
+  max-height: none;
+  display: grid;
+  grid-template: auto auto minmax(0, 1fr) / minmax(0, 1fr);
+  gap: 8px;
+  padding: 14px;
+}
+#splitPanels {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: minmax(0, 1fr);
+  gap: 4px;
+}
+#splitPanels > section {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
+}
+#splitPanels select {
+  margin: 0;
+  border-radius: 4px 4px 0 0;
+}
+#splitPanels .pickSurface {
+  cursor: grab;
+}
+#splitPanels .pickSurface:focus-visible:after {
+  display: none;
+}
+@media (max-width: 700px) {
+  #splitDialog[open] {
+    width: 100vw;
+    height: 100dvh;
+    gap: 4px;
+    padding: 5px;
+  }
+  #splitPanels {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+  }
+  .wide {
+    padding: 12px;
+  }
+  .commandBar {
+    gap: 4px;
+  }
+  .commandBar button {
+    font-size: 12px;
+    padding: 0 6px;
+    height: 32px;
+  }
+  .commandBar span {
+    display: none;
+  }
+  #tabList button {
+    max-width: 145px;
+  }
+  .pagePlan {
+    grid-template-columns: 1.4fr 1fr;
+  }
+}

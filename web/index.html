@@ -12,6 +12,8 @@
     <title>Plan Review · Drawing comparison</title>
     <link rel="icon" href="./mark.svg" />
     <link rel="stylesheet" href="./app.css" />
+    <link rel="stylesheet" href="./alignment.css" />
+    <link rel="stylesheet" href="./library.css" />
     <script type="module" src="./main.js"></script>
   </head>
   <body>
@@ -44,18 +46,34 @@
     <main>
       <button id="veil" aria-label="Close sheet index" hidden></button>
       <aside id="index">
+        <div id="libraryBar">
+          <button id="projects" title="Recent projects and session recovery">Projects</button>
+          <button id="find" title="Search all PDFs, OCR and drawing register">Find</button>
+          <button id="pagesTool" title="Organize, merge or split PDFs">Pages</button>
+          <button id="split" title="Synchronized split view">Split</button>
+        </div>
         <nav aria-label="Document set">
           <button id="base" disabled><span>Bid set</span><b>0</b></button>
           <button id="incoming" disabled><span>Addendum 01</span><b>0</b></button>
         </nav>
-        <label class="search" data-icon="search"
-          ><input
-            id="search"
-            type="search"
-            aria-label="Find sheet or title"
-            placeholder="Find sheet or title"
-            autocomplete="off"
-        /></label>
+        <div id="filterRow">
+          <label class="search" data-icon="search"
+            ><input
+              id="search"
+              type="search"
+              aria-label="Find sheet or title"
+              placeholder="Find sheet or title"
+              autocomplete="off" /></label
+          ><button
+            id="bookmark"
+            class="icon"
+            aria-label="Bookmark page"
+            title="Bookmark current page"
+            aria-pressed="false"
+          >
+            ☆
+          </button>
+        </div>
         <div id="sheets" aria-label="Sheet list"></div>
         <section class="info">
           <div class="eyebrow" id="findingTitle">Review</div>
@@ -64,6 +82,18 @@
         </section>
       </aside>
       <section class="workspace" aria-label="Drawing viewer">
+        <div id="tabs" hidden aria-label="Open documents">
+          <div id="tabList"></div>
+          <button
+            id="closeTab"
+            class="icon"
+            aria-label="Close active tab"
+            title="Close active tab"
+            data-icon="close"
+          ></button
+          ><button id="add" aria-label="Add PDF tabs" title="Add PDFs">+</button
+          ><input type="file" id="moreFiles" accept=".pdf,application/pdf" multiple hidden />
+        </div>
         <div class="tools">
           <div class="modes" role="group" aria-label="Comparison mode">
             <button data-mode="original">Original</button><button data-mode="incoming">Incoming</button>
@@ -72,6 +102,9 @@
           </div>
           <div class="controls">
             <button id="focus" data-icon="focus" title="Zoom to revision (R)">Zoom to revision</button>
+            <button id="align" data-icon="align" title="Align drawings (A)" disabled>
+              <span>Align</span>
+            </button>
             <span class="stretch"></span>
             <button
               id="minus"
@@ -159,9 +192,12 @@
           <h2 id="importTitle">Open PDFs</h2>
           <button type="button" data-close class="icon" data-icon="close" aria-label="Close"></button>
         </div>
-        <p>Open one drawing set or compare it with an earlier issue. Your files stay in this tab.</p>
+        <p>
+          Drop PDFs here or select files. The first incoming PDF can be compared with an original.
+          Additional PDFs open in their own tabs. Files stay in this browser.
+        </p>
         <label
-          >Incoming PDF<input type="file" id="newFile" accept=".pdf,application/pdf" required
+          >Incoming PDFs<input type="file" multiple id="newFile" accept=".pdf,application/pdf" required
         /></label>
         <label
           >Original PDF <small>Optional base for comparison</small
@@ -213,8 +249,8 @@
           ></textarea>
         </label>
         <p>
-          Edits are separate from detected results. They never approve or replace a sheet. Export before
-          leaving this tab.
+          Edits never approve or replace a sheet. Changing the original page clears its alignment. Export
+          before leaving this tab.
         </p>
         <div class="actions">
           <button type="button" id="reset">Clear edits</button
@@ -228,6 +264,146 @@
         <button class="icon" data-close data-icon="close" aria-label="Close"></button>
       </div>
       <p id="noticeText"></p>
+    </dialog>
+
+    <dialog id="projectDialog" aria-labelledby="projectTitle">
+      <div class="dialogTitle">
+        <h2 id="projectTitle">Projects on this device</h2>
+        <button class="icon" data-close data-icon="close" aria-label="Close"></button>
+      </div>
+      <p>
+        Save only on a trusted device. This browser profile will keep copies of the PDFs, register, OCR
+        text, bookmarks, review edits and alignment. Other users of this profile and pages on the same
+        origin can access them. Use the offline build for sensitive projects.
+      </p>
+      <label>Project name<input id="projectName" maxlength="90" autocomplete="off" /></label>
+      <button class="primary" id="saveProject">Save new project</button>
+      <p id="storageStatus" role="status"></p>
+      <h3>Recent projects</h3>
+      <div id="recent"></div>
+      <p>
+        Saved projects recover changes automatically on this browser and site. Clearing site data removes
+        them. Keep independent backups.
+      </p>
+    </dialog>
+    <dialog class="wide" id="finder" aria-labelledby="findTitle">
+      <div class="dialogTitle">
+        <h2 id="findTitle">Find across drawings</h2>
+        <button class="icon" data-close data-icon="close" aria-label="Close"></button>
+      </div>
+      <label
+        >Sheet, title or drawing text<input
+          id="allText"
+          placeholder="Search all open PDFs"
+          type="search"
+          autocomplete="off"
+      /></label>
+      <div class="commandBar">
+        <button id="stars" aria-pressed="false">Bookmarks</button>
+        <button id="ocr">OCR current page</button>
+        <button id="registerOut">Export register</button>
+      </div>
+      <p id="readNote" role="status"></p>
+      <div id="hits"></div>
+    </dialog>
+    <dialog id="organizer" class="wide" aria-labelledby="pagesTitle">
+      <div class="dialogTitle">
+        <h2 id="pagesTitle">Organize pages</h2>
+        <button class="icon" data-close data-icon="close" aria-label="Close"></button>
+      </div>
+      <p>
+        Build a new PDF from open tabs. Choose output rows to move, replace, remove or extract. Originals
+        stay intact.
+      </p>
+      <div class="commandBar">
+        <label>Source PDF<select id="fromBook"></select></label>
+        <label>Pages<input id="ranges" placeholder="1-3, 6, 8" autocomplete="off" /></label>
+        <button id="appendPages">Append</button><button id="insertPages">Insert before</button
+        ><button id="replacePages">Replace</button>
+      </div>
+      <div class="pagePlan">
+        <select multiple id="outputRows" aria-label="Output pages"></select>
+        <div id="proof"><canvas></canvas></div>
+      </div>
+      <div class="commandBar">
+        <button id="moveUp">Move up</button><button id="moveDown">Move down</button
+        ><button id="removePages">Remove</button><button id="undoPlan">Undo</button>
+      </div>
+      <p id="planStatus" role="status"></p>
+      <p>
+        For static drawings. Check the result before use. Signatures, forms, links, layers and document
+        outlines may be lost. Each export makes a new copy.
+      </p>
+      <div class="commandBar">
+        <button id="extract">Extract selected</button><button id="separate">Split before selected</button
+        ><button class="primary" id="assemble">Save PDF</button>
+      </div>
+      <div id="downloads"></div>
+    </dialog>
+    <dialog id="splitDialog" aria-labelledby="splitTitle">
+      <div class="dialogTitle">
+        <h2 id="splitTitle">Split view</h2>
+        <button class="icon" data-close data-icon="close" aria-label="Close"></button>
+      </div>
+      <div class="commandBar">
+        <button id="sync" aria-pressed="true">Link views</button><button id="splitFit">Fit both</button
+        ><span>Drag to pan · Scroll to zoom · Linked by relative page position</span>
+      </div>
+      <div id="splitPanels"></div>
+    </dialog>
+    <dialog id="alignDialog" aria-labelledby="alignTitle">
+      <div class="alignHeader">
+        <h2 id="alignTitle" data-icon="align">Align drawings</h2>
+        <div class="steps" role="group" aria-label="Point pairs">
+          <button data-step="0"><b>1</b> Reference</button>
+          <button data-step="1"><b>2</b> Reference</button>
+          <button data-step="2"><b>3</b> Verify</button>
+        </div>
+        <button
+          id="alignCancel"
+          data-icon="close"
+          class="icon"
+          aria-label="Cancel alignment"
+          title="Cancel (Esc)"
+        ></button>
+      </div>
+      <div class="alignHint">
+        <strong id="alignPrompt" aria-live="polite"></strong>
+        <span>Drag to pan · Scroll or pinch to zoom · Arrow keys to fine-tune</span>
+      </div>
+      <div id="panes"></div>
+      <template id="paneTemplate">
+        <section class="drawingPane">
+          <div class="paneBar">
+            <strong></strong><span class="targetState"></span><span class="stretch"></span>
+            <button class="icon less" title="Zoom out" aria-label="Zoom out">−</button>
+            <button class="fitPane" title="Fit sheet">100%</button>
+            <button class="icon more" title="Zoom in" aria-label="Zoom in">+</button>
+          </div>
+          <div class="pickSurface" tabindex="0">
+            <div class="pickPaper"></div>
+            <div class="marks"></div>
+            <span class="pickBusy">Rendering…</span>
+          </div>
+        </section>
+      </template>
+      <div class="alignmentReadout">
+        <div><span>Scale</span><strong id="alignScale">—</strong></div>
+        <div><span>Rotation</span><strong id="alignAngle">—</strong></div>
+        <div><span>Point 3 error</span><strong id="alignError">—</strong></div>
+        <label
+          >Tolerance (pt)<input type="number" id="tolerance" min="0.1" max="12" step="any" value="2"
+        /></label>
+        <p id="alignResult" role="status"></p>
+      </div>
+      <div class="alignActions">
+        <button id="alignUndo">Undo</button>
+        <button id="alignRestart">Start over</button>
+        <button id="alignRemove">Remove alignment</button>
+        <span class="stretch"></span>
+        <span class="paperUnits">Paper units · 72 pt = 1 in</span>
+        <button id="alignApply" class="primary" disabled>Apply alignment</button>
+      </div>
     </dialog>
   </body>
 </html>

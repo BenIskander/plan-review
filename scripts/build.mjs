@@ -8,6 +8,39 @@ mkdirSync("dist");
 execFileSync(process.execPath, ["node_modules/typescript/bin/tsc"], { stdio: "inherit" });
 const copy = (from, to = from) => cpSync(from, "dist/" + to, { recursive: true });
 copy("web", ".");
+copy("node_modules/pdf-lib/dist/pdf-lib.esm.min.js", "vendor/pages.js");
+const ocr = "node_modules/tesseract.js/dist/";
+for (const file of [
+  "tesseract.esm.min.js",
+  "worker.min.js",
+  "tesseract.min.js.LICENSE.txt",
+  "worker.min.js.LICENSE.txt",
+])
+  copy(ocr + file, "vendor/ocr/" + file);
+copy("node_modules/tesseract.js-core/tesseract-core-lstm.wasm.js", "vendor/ocr/core.js");
+copy(
+  "node_modules/@tesseract.js-data/eng/4.0.0_best_int/eng.traineddata.gz",
+  "vendor/ocr/eng.traineddata.gz",
+);
+for (const pkg of [
+  "pdf-lib",
+  "@pdf-lib/standard-fonts",
+  "@pdf-lib/upng",
+  "pako",
+  "tslib",
+  "tesseract.js",
+  "tesseract.js-core",
+  "bmp-js",
+  "zlibjs",
+  "is-url",
+  "regenerator-runtime",
+  "wasm-feature-detect",
+  "idb-keyval",
+]) {
+  const src = "node_modules/" + pkg;
+  for (const name of readdirSync(src).filter((f) => /^licen[cs]e/i.test(f)))
+    copy(src + "/" + name, "vendor/notices/" + pkg.replace("/", "-").replace("@", "") + "-" + name);
+}
 for (const file of ["original.pdf", "addendum.pdf", "register.csv"]) copy("samples/" + file);
 for (const file of ["LICENSE", "THIRD-PARTY.md", "serve.mjs", "Start.cmd", "OFFLINE.md"]) copy(file);
 const lib = "node_modules/pdfjs-dist/";

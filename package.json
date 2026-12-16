@@ -1,6 +1,6 @@
 {
   "name": "plan-review",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Review PDF drawing sets and compare incoming construction revisions locally.",
   "license": "MIT",
   "private": true,
@@ -9,6 +9,7 @@
     "node": ">=24.15"
   },
   "scripts": {
+    "lint": "biome lint src scripts tests/review.spec.mjs serve.mjs playwright.config.mjs --diagnostic-level=error",
     "typecheck": "tsc --noEmit",
     "build": "node scripts/build.mjs",
     "start": "node dist/serve.mjs",
@@ -16,9 +17,13 @@
     "fixtures": "python -B tests/fixtures.py"
   },
   "dependencies": {
-    "pdfjs-dist": "6.5.438"
+    "@tesseract.js-data/eng": "1.0.0",
+    "pdf-lib": "1.17.1",
+    "pdfjs-dist": "6.5.438",
+    "tesseract.js": "7.0.0"
   },
   "devDependencies": {
+    "@biomejs/biome": "2.6.11",
     "@playwright/test": "1.66.0",
     "typescript": "5.9.3"
   }

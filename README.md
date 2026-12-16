@@ -2,7 +2,7 @@
 
 **Compare construction drawings before distributing an addendum.** Open the original set and the incoming PDF, find a revised sheet, then follow a moved wall or door across both versions. Keep a record of every incoming page, including duplicates and scans that still need a person to identify them.
 
-[Open the live viewer](https://beniskander.github.io/plan-review/) · [Download the offline build](https://github.com/BenIskander/plan-review/releases/tag/v0.1.0) · [Windows instructions](OFFLINE.md)
+[Open the live viewer](https://beniskander.github.io/plan-review/) · [Download the offline build](https://github.com/BenIskander/plan-review/releases/tag/v0.2.0) · [Windows instructions](OFFLINE.md)
 
 ![A-101 Changes view showing the previous partition in red and the revised partition in blue between Commons 102 and Storage 103](docs/a101-comparison.png)
 
@@ -18,7 +18,7 @@ The viewer starts on **A-101**, incoming page 2 of 5, paired with original page 
 
 ## Review a drawing package
 
-Select **Open PDFs**. Choose the incoming PDF by itself to browse a set. Add an original PDF to compare revisions. If available, supply a [base register](samples/register.csv) with unique headers and one record per original sheet.
+Select **Open PDFs** or drop PDFs on the viewer. The first incoming PDF can be paired with an original. Other incoming files open in separate tabs. Use **+** to add documents, or **×** to close the active tab. If available, supply a [base register](samples/register.csv) with unique headers and one record per original sheet.
 
 ```csv
 sheet_id,title,revision
@@ -31,21 +31,40 @@ Select **Review page** to choose an original page manually, record corrected lab
 
 The first seven CSV columns preserve the detected findings. Manual edits add separate columns for the corrected ID, revision, selected original page, decision and note. An unverified base adds a warning column. Spreadsheet-like formulas in user-entered fields receive a protective apostrophe. Export before switching projects or closing the tab.
 
+## Align two revisions
+
+1. Choose **Align** on a paired incoming page. For scans, first choose its original in **Review page**.
+2. In each pane, pick the same fixed corner or grid crossing. Repeat on a distant second landmark. Zoom independently to refine each pick. Press Enter to pick the center and use the arrow keys for 0.1 pt adjustments, or Shift with an arrow for 1 pt.
+3. Check a third, off-axis intersection. Only the first two matches determine translation, rotation and uniform scale. Point 3 measures the remaining mismatch on the original paper. A red × marks the projected location when the mismatch is visible at the current zoom.
+4. **Apply alignment** requires a passing check. The default tolerance is 2 PDF points, adjustable from 0.1 to 12. There are 72 points per paper inch. Set a tolerance appropriate to the documents. Avoid moving walls and title blocks as references.
+5. Inspect **Changes** at several locations. Hatching marks areas outside common coverage. Changing the original page clears its alignment. The CSV adds the paired original, scale factor, clockwise angle, error, tolerance and all three point pairs as original x y / incoming x y, measured from each upright crop’s top left.
+
+![Two matched grid crossings and a third check on the Alder Court plan](docs/alignment.png)
+
+## Organize and find drawings
+
+- **Find** searches open documents, including extracted text, labels, titles and review notes. Star a page in the index and use **Bookmarks** in Find to revisit it. **OCR current page** runs English recognition locally. Verify the results against the scan. Recognized text stays separate from sheet identity.
+- **Export register** in Find creates an inventory of open PDFs with detected findings, bookmarks, manual labels and missing original sheets when an expected register is supplied. Resolve blanks, duplicates and revisions before using an inventory as a base register.
+- **Split** opens [linked drawing panes](docs/split.png). Select any two pages. Pan and zoom together by relative page position or unlink the views. Use Align for geometric comparison.
+- **Pages** opens the [page organizer](docs/organize.png). Select source pages by number or range. Append pages to merge sets, insert before a selection, replace, remove or reorder rows. Select multiple rows to extract them. Select one row after the first to split before it. Review the preview and download each generated PDF before closing. Source PDFs are preserved.
+- **Projects** saves a named workspace on this device and turns on recovery for that copy. Return to the same browser profile and address to resume from the recent list. **Forget** removes the stored copy. Keep independent backups.
+
 | Control | Action |
 | --- | --- |
 | Drag, wheel, pinch, double-click | Pan, zoom at the pointer, pinch to zoom, enlarge or fit |
 | ← / → | Previous or next visible page in the index |
 | F / W / T | Fit sheet, fit width, rotate clockwise |
+| A | Align the current pair |
 | R / I | Focus the example revision or select an area, toggle index |
 | + / − / 0 | Zoom in, zoom out, fit sheet |
 
 ## Run offline on Windows
 
-Install Node.js 24 LTS or newer once. Download the release ZIP named **plan-review-v0.1.0.zip**, extract the whole folder and double-click **Start.cmd**. Keep the console open. The launcher starts a loopback server on an available port and opens the viewer. Close it with Ctrl+C. The downloaded build includes the application, PDF.js worker, supporting resources, drawings and notices. No package installation or account is required for the extracted build.
+Install Node.js 24 LTS or newer once. Download the release ZIP named **plan-review-v0.2.0.zip**, extract the whole folder and double-click **Start.cmd**. Keep the console open. The launcher starts a loopback server on port 48737 by default and opens the viewer. Close it with Ctrl+C. The downloaded build includes the application, PDF.js worker, supporting resources, drawings and notices. No package installation or account is required for the extracted build.
 
 ## What happens to your files
 
-The hosted demo downloads application assets and fictional examples from GitHub Pages. Selected PDFs and the register are processed in the browser. The application has no upload endpoint, analytics, external fonts or runtime CDN. It does not send or log selected file names, page content, extracted text or screenshots. Edits are held in memory for this tab. An export creates a new local CSV, which can contain sensitive project information.
+The hosted demo downloads application assets and fictional examples from GitHub Pages. Selected PDFs and the register are processed in the browser. The application has no upload endpoint, analytics, external fonts or runtime CDN. It does not send or log selected file names, page content, extracted text or screenshots. By default, edits stay in the tab. Saving a project opts into IndexedDB storage of the source files, active pages, register, text recognized by OCR, bookmarks, review decisions and alignment. Browser storage is shared with other pages on the same origin and accessible to people using the same profile. Browser cleanup or quota limits can remove data or prevent saving. Use one editing session per project. Temporary zoom and page arrangements are excluded from recovery. Exported files may contain sensitive project information.
 
 For offline work, use the release package and keep drawings outside the server folder. Follow your organization’s document-handling requirements.
 
@@ -58,9 +77,9 @@ For offline work, use the release package and keep drawings outside the server f
 
 ## Limits
 
-Use a current desktop Chrome or Edge browser. The first release supports one to three uppercase letters, a hyphen and three digits for IDs, with nonnegative integer revisions. Other title-block conventions, missing labels and scans need manual review. There is no OCR, password entry, automatic alignment or permanent decision storage.
+Use a current desktop Chrome or Edge browser. The parser supports one to three uppercase letters, a hyphen and three digits for IDs, with nonnegative integer revisions. Other title-block conventions, missing labels and scans need manual review. Titles require a single recognizable SHEET TITLE or DRAWING TITLE label. OCR is page-by-page and can miss small or angled text. Password-protected files need an unlocked copy. The page organizer targets static drawings. Interactive forms, layers, signatures, outlines and links may be lost. Verify generated PDFs before use.
 
-Swipe and Changes require compatible page geometry. A mismatched crop box or rotation disables the overlay. Even matching page sizes can conceal a shift in the drawing origin. Printing, compression, scans and line weights may produce misleading differences. Large packages take time to index and must fit in browser memory. Confirm findings against the source documents.
+Swipe and Changes require matching page geometry or a verified manual alignment. The two references must be separated by at least 10% of each shorter paper dimension and the third point must be at least 5% off the baseline. A passing check cannot prove correct sheet identity or compensate for a stretched or warped scan. Alignment does not calibrate measurements. Even matching page sizes can conceal a shift in the drawing origin. Printing, compression, scans and line weights may produce misleading differences. Large packages take time to index and must fit in browser memory. Confirm findings against the source documents.
 
 ## Build and verify
 
@@ -68,6 +87,7 @@ Use Node.js 24.15 or later and Python 3.13. In a clean checkout, run the followi
 
 ```powershell
 npm ci --ignore-scripts
+npm run lint
 npm run typecheck
 npm run build
 npm start
@@ -82,20 +102,19 @@ Push-Location samples
 ..\.venv\Scripts\python.exe -B -m unittest -v test_check_set
 Pop-Location
 .\.venv\Scripts\python.exe -B tests\fixtures.py
+$env:PATH = "$PWD\.venv\Scripts;$env:PATH"
 npx playwright install chromium --only-shell
 npm test
 ```
 
-The [five reference tests](samples/test_check_set.py) cover the supplied set and validation rules. The [browser tests](tests/review.spec.mjs) run at the server root and under `/plan-review/`. They check the exported fields, visible changes, a second synthetic package, manual pairing, blocked network access, bad imports, original file hashes and narrow screens. CI deploys the tested static output from main.
+The [five reference tests](samples/test_check_set.py) cover the supplied set and validation rules. The [browser tests](tests/review.spec.mjs) run at the server root and under `/plan-review/`. They check the exported fields, visible changes, a second synthetic package, manual pairing, blocked network access, bad imports, original file hashes and narrow screens. They also exercise a known transform, touch input, local OCR, session recovery, linked views and a generated 240-sheet set. The suite reopens generated PDFs with pypdf and the viewer. CI deploys the tested static output from main.
 
 ## Roadmap
 
-1. Add manual alignment with two reference points and a check against a third point.
-2. Keep markups in page coordinates with revision history and RFI links.
-3. Add calibrated takeoffs with a second dimension check, followed by reviewed slip-sheeting to a new output file.
+Next is advanced comparison with overlay controls, automatic alignment proposals and reviewable change reports. See the [phase roadmap](ROADMAP.md), [changelog](CHANGELOG.md) and [development record](DEVELOPMENT.md) for subsequent work on markups, measurements, document control and visual search.
 
 ## Maintainer and credits
 
-**[Ben Iskander](https://github.com/BenIskander)** maintains Plan Review and supplied the Alder Court examples and original checker. The implementation, added tests and documentation include AI-generated contributions. Original project code is [MIT licensed](LICENSE). [Third-party notices](THIRD-PARTY.md) cover Mozilla PDF.js and its resources. This is an independent project.
+**[Ben Iskander](https://github.com/BenIskander)** maintains Plan Review and supplied the Alder Court examples and original checker. The implementation, added tests and documentation include AI-generated contributions. Original project code is [MIT licensed](LICENSE). [Third-party notices](THIRD-PARTY.md) cover Mozilla PDF.js, pdf-lib, Tesseract.js and their resources. This is an independent project.
 
 Related work · [Drawing Register Check](https://github.com/BenIskander/engineering-lab/tree/main/drawing-register) compares CSV inventories when a PDF is unavailable.

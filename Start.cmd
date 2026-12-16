@@ -6,6 +6,6 @@ where node.exe >nul 2>nul || (
   pause
   exit /b 1
 )
-set PORT=0
+if not defined PORT set PORT=48737
 node.exe serve.mjs --open
 if errorlevel 1 pause

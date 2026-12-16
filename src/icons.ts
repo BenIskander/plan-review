@@ -1,4 +1,5 @@
 const paths: Record<string, string> = {
+  align: "M12 2v6m0 8v6M2 12h6m8 0h6M20 12a8 8 0 1 1-16 0 8 8 0 1 1 16 0M11 12h2",
   index: "M3 4h18v16H3z M10 4v16M6 8h1m-1 4h1m-1 4h1",
   folder: "M3 18V5h7l2 3h8v3M3 19l3-8h16l-3 8z",
   download: "M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5",

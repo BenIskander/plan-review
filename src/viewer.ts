@@ -1,4 +1,5 @@
-import { aligned, dimensions, difference, raster, type Sheet } from "./pdf.js";
+import { aligned, dimensions, difference, maskOutside, raster, type Sheet } from "./pdf.js";
+import { apply, frameFor, type Registration } from "./geometry.js";
 
 export const el = (id: string) => document.getElementById(id)!;
 export const btn = (id: string) => el(id) as HTMLButtonElement;
@@ -31,7 +32,10 @@ const pointers = new Map<number, Point>();
 let notify: () => void = () => {};
 
 const visible = () => (mode === "original" ? old : next)!;
-const compatible = () => !!(old && next && aligned(old, next));
+let registration: Registration | undefined;
+const frame = () =>
+  registration && old && next ? frameFor(old, next, registration.transform, angle) : undefined;
+const compatible = () => !!(old && next && (registration || aligned(old, next)));
 const bounds = () => ({ W: stage.clientWidth, H: stage.clientHeight });
 export const activeMode = () => mode;
 export const direction = () => angle;
@@ -61,7 +65,7 @@ function clip() {
 }
 function locate() {
   const { W, H } = bounds();
-  const d = dimensions(visible(), angle);
+  const d = frame() ?? dimensions(visible(), angle);
   const margin = W < 600 ? 14 : 32;
   const usableH = H - (compatible() ? 42 : 0);
   scale = Math.max(0.01, Math.min((W - margin) / d.w, (usableH - margin) / d.h)) * z;
@@ -109,14 +113,23 @@ async function paint() {
     height: percent(rh / h),
   });
   try {
+    const view = frame();
     if ((mode === "swipe" || mode === "changes") && old && next) {
-      const a = await raster(old, area, signal),
-        b = await raster(next, area, signal);
+      const a = await raster(old, area, signal, view?.original),
+        b = await raster(next, area, signal, view?.incoming);
       if (mode === "swipe") {
         b.className = "incoming";
         part.append(a, b);
-      } else part.append(await difference(a, b, signal));
-    } else part.append(await raster(s, area, signal));
+      } else {
+        const result = await difference(a, b, signal);
+        if (view) {
+          maskOutside(result, old, area, view.original, true);
+          maskOutside(result, next, area, view.incoming, true);
+        }
+        part.append(result);
+      }
+    } else
+      part.append(await raster(s, area, signal, mode === "original" ? view?.original : view?.incoming));
     signal.throwIfAborted();
     paper.replaceChildren(part);
     if (mode === "swipe") clip();
@@ -186,7 +199,12 @@ function focus() {
   if (!demoPoint) return areaMode(!selecting);
   if (btn("focus").getAttribute("aria-pressed") === "true") return fit();
   let { x: u, y: v } = demoPoint;
-  for (let a = 0; a < angle; a += 90) [u, v] = [1 - v, u];
+  const f = frame();
+  if (f && next) {
+    const p = apply(f.incoming, { x: u * next.width, y: v * next.height });
+    u = p.x / f.w;
+    v = p.y / f.h;
+  } else for (let a = 0; a < angle; a += 90) [u, v] = [1 - v, u];
   const { W, H } = bounds();
   center(u, v, Math.min(W / ((w / z) * (W < 600 ? 0.21 : 0.37)), H / ((h / z) * 0.37)));
   btn("focus").setAttribute("aria-pressed", "true");
@@ -230,9 +248,14 @@ export function display(
   point: Point | undefined,
   changed: () => void,
   initial = false,
+  adjustment?: Registration,
 ) {
   old = base;
   next = incoming;
+  registration = adjustment;
+  el("legend").querySelector("em")!.textContent = adjustment
+    ? "Hatched · No overlap"
+    : "Visual check only";
   demoPoint = point;
   notify = changed;
   angle = 0;

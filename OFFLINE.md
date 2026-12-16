@@ -5,9 +5,22 @@ On Windows double-click **Start.cmd**. Keep the console open while using the vie
 If the browser does not open, copy the displayed loopback URL into a current Chrome or Edge window.
 
 On other systems, run `node serve.mjs` from this folder and open the displayed URL.
-Use **Open PDFs** for a single PDF or a base and incoming set. Export any decisions
-before replacing a set, returning to the example or closing the tab. Stop the
-server with Ctrl+C. No npm install, internet connection or account is needed after setup.
+Use **Open PDFs** or drop PDFs onto the viewer. Additional files open as tabs.
+Use **Align** for two references and a third independent check. **Find** includes
+on-device English OCR and a register export. **Pages** creates new static PDFs.
+Inspect the result before issuing it. Stop the server with Ctrl+C. No npm install,
+internet connection or account is needed after setup.
+
+**Projects → Save new project** enables recovery in this browser profile. Saved
+copies include PDFs, OCR text and edits. Use a trusted device and retain backups.
+Reopen in the same browser at the same address and port, then choose **Projects**.
+The Windows launcher defaults to port 48737. Running `node serve.mjs` defaults to
+4173. If the port is busy, close the previous server. Changing ports creates a
+separate browser storage location. Use **Forget** to remove a saved copy.
+
+Export any reviews before replacing an unsaved workspace. Finish downloading
+new PDFs before closing the organizer. Unsaved page arrangements, zoom and
+temporary views are outside project recovery.
 
 Keep the files together and leave your own documents outside this folder.
 The local server serves this folder only on the loopback interface. Opening index.html

@@ -27,6 +27,7 @@ jobs:
         working-directory: samples
         run: python -B -m unittest -v test_check_set
       - run: npm ci --ignore-scripts
+      - run: npm run lint
       - run: npm run typecheck
       - run: npm run build
       - run: npm run fixtures

@@ -1,4 +1,5 @@
 import type { PDFDocumentLoadingTask, PDFDocumentProxy, PDFPageProxy } from "pdfjs-dist";
+import { corners, type Transform } from "./geometry.js";
 import { parsePage, type Label } from "./review.js";
 
 const url = (path: string) => new URL("./vendor/" + path, import.meta.url).href;
@@ -28,6 +29,10 @@ export interface Sheet {
   rotation: number;
   box: number[];
   label: Label;
+  text: string;
+  title: string;
+  ocr?: string;
+  bookmark?: boolean;
 }
 
 // PDF text runs can break inside words, or omit spaces between adjacent words.
@@ -102,7 +107,8 @@ export async function openDocument(
         throw new InputError("Invalid page size.");
       const content = await proxy.getTextContent();
       const runs = content.items.filter((item) => "str" in item) as Run[];
-      const label = parsePage(lines(runs));
+      const text = lines(runs);
+      const label = parsePage(text);
       pages.push({
         doc,
         page,
@@ -111,6 +117,8 @@ export async function openDocument(
         rotation: proxy.rotate,
         box: proxy.view.map((v) => v * proxy.userUnit),
         label,
+        text: text.join("\n"),
+        title: sheetTitle(text),
       });
       proxy.cleanup();
     }
@@ -124,6 +132,34 @@ export async function openDocument(
   }
 }
 
+export function sheetTitle(lines: string[]) {
+  const matches = lines
+    .map((line) =>
+      line
+        .trim()
+        .match(/^(?:SHEET TITLE|DRAWING TITLE)\s*[:\-]?\s+(.+)/i)?.[1]
+        ?.trim(),
+    )
+    .filter(Boolean);
+  // Some title blocks use widely tracked capitals above a two-line title.
+  for (const [index, line] of lines.entries()) {
+    if (!/^(SHEETTITLE|DRAWINGTITLE)$/i.test(line.replace(/\s/g, ""))) continue;
+    const parts: string[] = [];
+    for (const item of lines.slice(index + 1, index + 3)) {
+      const value = item.trim();
+      if (
+        !value ||
+        value.length > 100 ||
+        /^(SHEET ID|BUILDING |PROJECT |ISSUE DATE|REVISION|SCALE|PLOT SIZE)/i.test(value)
+      )
+        break;
+      parts.push(value);
+    }
+    if (parts.length) matches.push(parts.join(" "));
+  }
+  return matches.length === 1 ? matches[0] || "" : "";
+}
+
 export function aligned(a: Sheet, b: Sheet) {
   return a.rotation === b.rotation && a.box.every((v, i) => Math.abs(v - b.box[i]) < 0.01);
 }
@@ -133,7 +169,42 @@ export function dimensions(page: Sheet, angle: number) {
 }
 
 export type Area = { scale: number; x: number; y: number; w: number; h: number; angle: number };
-export async function raster(sheet: Sheet, area: Area, signal: AbortSignal) {
+// Paint outside the transformed crop separately. Blank margins in one issue
+// must never appear as removed or added linework in the comparison.
+export function maskOutside(
+  canvas: HTMLCanvasElement,
+  sheet: Sheet,
+  area: Area,
+  m: Transform,
+  hatch = false,
+) {
+  const ctx = canvas.getContext("2d")!;
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(0, 0, canvas.width, canvas.height);
+  for (const [i, p] of corners(sheet, m).entries()) {
+    const x = p.x * area.scale - area.x,
+      y = p.y * area.scale - area.y;
+    if (i === 0) ctx.moveTo(x, y);
+    else ctx.lineTo(x, y);
+  }
+  ctx.closePath();
+  ctx.clip("evenodd");
+  ctx.fillStyle = "#dce3eb";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  if (hatch) {
+    ctx.beginPath();
+    for (let x = -canvas.height; x < canvas.width; x += 14) {
+      ctx.moveTo(x, canvas.height);
+      ctx.lineTo(x + canvas.height, 0);
+    }
+    ctx.lineWidth = 1.5;
+    ctx.strokeStyle = "#b4c1cf";
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+export async function raster(sheet: Sheet, area: Area, signal: AbortSignal, map?: Transform) {
   signal.throwIfAborted();
   const proxy: PDFPageProxy = await sheet.doc.getPage(sheet.page);
   signal.throwIfAborted();
@@ -142,12 +213,14 @@ export async function raster(sheet: Sheet, area: Area, signal: AbortSignal) {
   canvas.height = Math.max(1, Math.ceil(area.h));
   const viewport = proxy.getViewport({
     scale: area.scale,
-    rotation: (sheet.rotation + area.angle) % 360,
+    rotation: (sheet.rotation + (map ? 0 : area.angle)) % 360,
   });
   const task = proxy.render({
     canvas,
     viewport,
-    transform: [1, 0, 0, 1, -area.x, -area.y],
+    transform: map
+      ? [map.a, map.b, -map.b, map.a, map.x * area.scale - area.x, map.y * area.scale - area.y]
+      : [1, 0, 0, 1, -area.x, -area.y],
     background: "white",
   });
   const stop = () => task.cancel();
@@ -155,6 +228,7 @@ export async function raster(sheet: Sheet, area: Area, signal: AbortSignal) {
   try {
     await task.promise;
     signal.throwIfAborted();
+    if (map) maskOutside(canvas, sheet, area, map);
     return canvas;
   } finally {
     signal.removeEventListener("abort", stop);
