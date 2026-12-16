@@ -31,6 +31,22 @@ $env:APP_URL = "https://beniskander.github.io/plan-review/"
 try { npm test -- --reporter=list } finally { Remove-Item Env:APP_URL }
 ```
 
+## Compatibility, repeatability and diagnostics
+
+For independent browser engines install the Playwright builds matching the lockfile. Stop the local viewer before these checks. The engine configuration serves the build on port 4187 under the project prefix. When APP_URL is set it uses that address instead.
+
+```powershell
+npx playwright install firefox webkit
+npm run test:engines -- --fully-parallel --workers=2
+node scripts/measure-viewer.mjs
+```
+
+The [engine selection](playwright.engines.mjs) covers existing review, alignment, OCR, export, room, workspace and insights workflows alongside [field handoffs](tests/integration-field.spec.mjs), [accuracy](tests/integration-accuracy.spec.mjs) and [thumbnail lifetime](tests/integration-memory.spec.mjs). Check the list after renaming tests. Firefox and WebKit on Windows deliver whole pixels for simulated mouse picks. The 1440 × 884 window fits the 3024 × 2160 page into 1008 × 720 pixels. The concrete volume case uses exact integer intervals at this zoom. Keep the expected result at 144 cubic feet. In the field, turn on snap, zoom in and verify dimensions.
+
+Run [the benchmark](scripts/measure-viewer.mjs) with the optional path to an extracted application directory, once per build. Compare the five samples after one warmup on the same machine, browser and files. The measured intervals cover event handling and synchronous layout. Keep thumbnail references to check their pixel dimensions after filtering. Do not convert these counts into browser process memory savings.
+
+In [keyboard checks](tests/integration-access.spec.mjs), inspect both ends of each focused control. Inspect light and dark modes at narrow widths, including the result of a failed save. Audit visible controls with an accessibility scanner and inspect actual focus, names, drawing space and contrast manually. An automated scan cannot establish accessibility conformance.
+
 ## Phase 1 acceptance
 
 Count **23 equally weighted criteria**. Award one point only when every operation in a row passes and an independent reviewer verifies the workflow. A failed or unverified row earns zero. Report the total divided by 23, separately from the [release gates](RELEASE_CHECKLIST.md). Repeating a test at another URL does not add points.
@@ -305,3 +321,22 @@ For latency measurements in Chromium at 1440 × 900 load large.pdf, coordination
 - **Project engineer, revision packet.** In Pages select only incoming rows 2 and 3 and choose Extract selected. Open the download in another reader. Verify A-101 then E-201, correct revision blocks and full drawing borders. In print preview choose matching 42 × 30 inch paper and actual size. Hold both C-101 copies and the unidentified scan out of the packet. Check that review decisions remain separate in the CSV.
 - **Estimator, handoff.** Bookmark a scan, run OCR and verify its results against the drawing. Save a fictional project, reopen in the same browser and confirm the active page, text, notes and alignment. In two tabs, update or forget the project in one and navigate in the other. A stale tab must preserve its local edits without overwriting or recreating the stored copy.
 - **Field device.** Check a narrow portrait viewport, landscape and desktop. Use touch, mouse and keyboard to navigate, refine a landmark, cancel and reopen. Inspect contrast, focus, drawing space and access to Apply and Cancel. Watch for blank tiles, drifting landmarks or clipped controls during rapid zoom and pan.
+
+## Phase 11 acceptance
+
+Each row is required once. Exercise the original feature suites with the integration checks. Record measurements and browser coverage in [progress](PROGRESS.md).
+
+| ID | Coverage | Acceptance |
+| --- | --- | --- |
+| T01 | Regression | Run the original Phase 1 through 10 suites at root and prefix, Python reference and host checks from a clean install. |
+| T02 | Construction handoff | Carry a synthetic multi-discipline revision through comparison, review and handoff. Verify inputs, stored work and exported results. |
+| T03 | Integrated tools | Check symbol, markup, takeoff, issue, document control, shared review, project and insight boundaries. Confirm separate exports and private data remain separate. |
+| T04 | Faults | Exercise invalid data and interrupted work. Track new defects and independently retest fixes. No unresolved critical or high defects. |
+| T05 | Performance | Compare the same repeatable large-set workflow before and after an optimization. Report sample count and scope. |
+| T06 | Memory | Measure retained drawing resources through repeated use and cleanup. Enforce a regression bound independent of wall time. |
+| T07 | Accuracy | Check known dimensions, calibration, transforms, units, mismatched scales and reported values with independent expected results. |
+| T08 | Browsers | Run full scenarios in Chromium, Chrome and Edge. Test independent browser engines on representative workflows, record limits and resolve compatibility defects. |
+| T09 | Accessibility | Inspect keyboard order, control names, focus recovery, zoom, narrow layout, touch and contrast. Check rendered pages and dialogs. |
+| T10 | Privacy and security | Review local storage, network boundaries, document handling, dependency audit, malformed inputs, exported data and optional host authorization. |
+| T11 | User guide | Rehearse setup, review, recovery, handoffs and troubleshooting with a fictional set. Include offline access to guidance. |
+| T12 | Developer guide | Verify build, test and diagnostics instructions and describe architecture, compatibility and contribution procedures. |

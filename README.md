@@ -2,7 +2,7 @@
 
 **Compare construction drawings before distributing an addendum.** Open the original set and the incoming PDF, find a revised sheet, then follow a moved wall or door across both versions. Keep a record of every incoming page, including duplicates and scans that still need a person to identify them.
 
-[Open the live viewer](https://beniskander.github.io/plan-review/) · [Download the offline build](https://github.com/BenIskander/plan-review/releases/tag/v0.11.0) · [Windows instructions](OFFLINE.md)
+[Open the live viewer](https://beniskander.github.io/plan-review/) · [Download the offline build](https://github.com/BenIskander/plan-review/releases/tag/v0.12.0) · [Offline instructions](OFFLINE.md) · [Field guide](FIELD-GUIDE.md)
 
 ![A-101 Changes view showing the previous partition in red and the revised partition in blue between Commons 102 and Storage 103](docs/a101-comparison.png)
 
@@ -193,7 +193,7 @@ Press **V** or choose **Find → Visual search**. To practice, download the fict
 - **Export register** in Find creates an inventory of open PDFs with detected findings, bookmarks, manual labels and missing original sheets when an expected register is supplied. Resolve blanks, duplicates and revisions before using an inventory as a base register.
 - **Split** opens [linked drawing panes](docs/split.png). Select any two pages. Pan and zoom together by relative page position or unlink the views. Use Align for geometric comparison.
 - **Pages** opens the [page organizer](docs/organize.png). Select source pages by number or range. Append pages to merge sets, insert before a selection, replace, remove or reorder rows. Select multiple rows to extract them. Select one row after the first to split before it. Review the preview and download each generated PDF before closing. Source PDFs are preserved.
-- **Projects** saves a named workspace on this device and turns on recovery for that copy. Return to the same browser profile and address to resume from the recent list. **Forget** removes the stored copy. Keep independent backups.
+- **Projects** saves a named workspace on this device and turns on recovery for that copy. Wait for **Saved** before reloading or closing the tab. Return to the same browser profile and address to resume from the recent list. **Forget** removes the stored copy. Keep independent backups.
 
 | Control | Action |
 | --- | --- |
@@ -206,11 +206,13 @@ Press **V** or choose **Find → Visual search**. To practice, download the fict
 
 ## Run offline on Windows
 
-Install Node.js 24 LTS or newer once. Download the release ZIP named **plan-review-v0.11.0.zip**, extract the whole folder and double-click **Start.cmd**. Keep the console open. The launcher starts a loopback server on port 48737 by default and opens the viewer. Close it with Ctrl+C. The downloaded build includes the application, PDF.js worker, supporting resources, drawings and notices. No package installation or account is required for the extracted build.
+Install Node.js 24.15 or later once. Download the release ZIP named **plan-review-v0.12.0.zip**, extract the whole folder and double-click **Start.cmd**. Keep the console open. The launcher starts a loopback server on port 48737 by default and opens the viewer. Close it with Ctrl+C. The downloaded build includes the application, PDF.js worker, supporting resources, drawings and notices. No package installation or account is required for the extracted build.
 
 ## What happens to your files
 
 The hosted demo downloads application assets and fictional examples from GitHub Pages. Selected PDFs and the register are processed in the browser. The public viewer has no upload endpoint, analytics, external fonts or runtime CDN. It does not send or log selected file names, page content, extracted text or screenshots. By default, edits stay in the tab. Changing workspace settings stores only validated panel, tool and appearance preferences in localStorage. Workspace reset restores defaults. This leaves saved projects intact. Saving a project opts into IndexedDB storage of the source files, active pages, register, text recognized by OCR, bookmarks, review decisions, alignment, markups, images, custom tools, calibration, takeoffs, pricing, issue fields, discussions and recorded drawing versions. Browser storage is shared with other pages on the same origin and accessible to people using the same profile. Browser cleanup or quota limits can remove data or prevent saving. Use one editing session per project. If a second tab changes or forgets a project, a stale tab will stop saving. Save your work as a new copy or reopen the latest version. Temporary zoom, comparison filters and page arrangements are excluded from recovery. Exported files may contain sensitive project information.
+
+Recovery uses project format 6 for working tabs opened from a recorded drawing issue or when browser storage rejects PDF file objects. It stores file contents as byte arrays. This needs extra working memory and v0.12.0 or later to reopen. Existing formats 1 through 5 remain readable. The offline launchers restrict access to packaged files. Keep personal documents in a separate folder and use a trusted browser profile.
 
 For offline work, use the release package and keep drawings outside the server folder. Follow your organization’s document-handling requirements.
 
@@ -223,7 +225,7 @@ For offline work, use the release package and keep drawings outside the server f
 
 ## Limits
 
-Use a current desktop Chrome or Edge browser. The parser supports one to three uppercase letters, a hyphen and three digits for IDs, with nonnegative integer revisions. Other title-block conventions, missing labels and scans need manual review. Titles require a single recognizable SHEET TITLE or DRAWING TITLE label. OCR runs locally on individual pages or batches and can miss small or angled text. Password-protected files need an unlocked copy. The page organizer targets static drawings. The page organizer drops link and file attachment annotations. Pages and Control refuse optional-layer catalogs. Supply a verified static copy with the intended scope visible. Forms, signatures and outlines may be lost. Shared resources may remain. For redaction, use a dedicated tool. Select only the rows intended for distribution and verify generated PDFs before use.
+Use a current desktop Chrome or Edge browser for the most extensively tested workflows. Selected workflows are also checked with Playwright Firefox and WebKit on Windows. These checks do not certify Safari or physical tablets. Zoom in before placing measurement points and use snapping where available. Some browsers round pointer coordinates to whole pixels. At a reduced drawing size even one pixel can change a quantity. The parser supports one to three uppercase letters, a hyphen and three digits for IDs, with nonnegative integer revisions. Other title-block conventions, missing labels and scans need manual review. Titles require a single recognizable SHEET TITLE or DRAWING TITLE label. OCR runs locally on individual pages or batches and can miss small or angled text. Password-protected files need an unlocked copy. The page organizer targets static drawings. The page organizer drops link and file attachment annotations. Pages and Control refuse optional-layer catalogs. Supply a verified static copy with the intended scope visible. Forms, signatures and outlines may be lost. Shared resources may remain. For redaction, use a dedicated tool. Select only the rows intended for distribution and verify generated PDFs before use.
 
 Swipe and Changes require matching page geometry or a verified manual alignment. The two references must be separated by at least 10% of each shorter paper dimension and the third point must be at least 5% off the baseline. A passing check cannot prove correct sheet identity or compensate for a stretched or warped scan. Alignment does not calibrate measurements. Even matching page sizes can conceal a shift in the drawing origin. Printing, compression, scans and line weights may produce misleading differences. Large packages take time to index and must fit in browser memory. Confirm findings against the source documents.
 
@@ -257,9 +259,9 @@ The [five reference tests](samples/test_check_set.py) cover the supplied set and
 
 ## Roadmap
 
-The next phase covers collaboration, project organization and optional self-hosting. See the [phase roadmap](ROADMAP.md), [changelog](CHANGELOG.md) and [development record](PROGRESS.md) for remaining work and release requirements.
+The integration phase checks the workflows together. Production release requires verification of the application, offline package, public deployment and documentation. See the [phase roadmap](ROADMAP.md), [changelog](CHANGELOG.md) and [development record](PROGRESS.md) for remaining work and release requirements.
 
-Developers can start with the [architecture](ARCHITECTURE.md), [test guide](TESTING.md) and [release checklist](RELEASE_CHECKLIST.md).
+Developers can start with the [developer guide](CONTRIBUTING.md), [architecture](ARCHITECTURE.md), [test guide](TESTING.md) and [release checklist](RELEASE_CHECKLIST.md).
 
 ## Maintainer and credits
 

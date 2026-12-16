@@ -126,7 +126,7 @@
             ☆
           </button>
         </div>
-        <div id="sheets" aria-label="Sheet list"></div>
+        <div id="sheets" role="group" aria-label="Sheet list"></div>
         <section class="info">
           <div class="eyebrow" id="findingTitle">Review</div>
           <p id="reason"></p>
@@ -137,7 +137,7 @@
         </section>
       </aside>
       <section class="workspace" aria-label="Drawing viewer">
-        <div id="tabs" hidden aria-label="Open documents">
+        <div id="tabs" role="group" hidden aria-label="Open documents">
           <div id="tabList"></div>
           <button
             id="closeTab"
@@ -208,7 +208,12 @@
           </div>
         </div>
         <button id="warning" hidden></button>
-        <div id="stage" tabindex="0" aria-label="Drawing. Drag to pan, scroll or pinch to zoom.">
+        <div
+          id="stage"
+          role="region"
+          tabindex="0"
+          aria-label="Drawing. Drag to pan, scroll or pinch to zoom."
+        >
           <div id="paper" hidden></div>
           <div
             id="divider"
@@ -506,6 +511,7 @@
           </div>
           <div
             id="symCanvas"
+            role="region"
             tabindex="0"
             aria-label="Visual search drawing"
             aria-describedby="symHelp"
@@ -591,7 +597,7 @@
                 Accept pending
               </button>
             </div>
-            <div id="symList" aria-label="Matches"></div>
+            <div id="symList" role="group" aria-label="Matches"></div>
             <div class="symLine" id="symPagination">
               <button id="symPrevious">Previous</button><span id="symRange"></span
               ><button id="symNext">Next</button>
@@ -648,7 +654,7 @@
               Start from this tab’s sources. To build on a recorded version, choose Revise this set in
               History. Editing a label resets the match.
             </p>
-            <div class="dcScroll" tabindex="0" aria-label="Incoming sheets">
+            <div class="dcScroll" role="region" tabindex="0" aria-label="Incoming sheets">
               <table aria-describedby="dcHint">
                 <thead>
                   <tr>
@@ -723,7 +729,7 @@
               <button id="dcZoom" aria-pressed="false">Enlarge</button>
               <button id="dcReturn" hidden>Return to link</button>
             </div>
-            <div id="dcPaper" tabindex="0" aria-label="Output drawing preview"></div>
+            <div id="dcPaper" role="region" tabindex="0" aria-label="Output drawing preview"></div>
           </div>
           <div class="dcOptions">
             <h3 id="dcSummary"></h3>
@@ -769,7 +775,7 @@
             Check the pages, run OCR, then review and apply the results to Find. This updates the project
             search index only. Sheet IDs and source PDF files stay unchanged.
           </p>
-          <div class="dcScroll" tabindex="0" aria-label="OCR results">
+          <div class="dcScroll" role="region" tabindex="0" aria-label="OCR results">
             <table>
               <thead>
                 <tr>
@@ -861,6 +867,7 @@
       <div class="tDesk">
         <div
           id="takeCanvas"
+          role="region"
           tabindex="0"
           aria-label="Takeoff drawing. Place points on the sheet, then press Enter to finish paths."
         ></div>
@@ -885,7 +892,7 @@
                 <option value="m">Metres</option>
               </select>
             </div>
-            <div id="tList" aria-label="Page legend"></div>
+            <div id="tList" role="group" aria-label="Page legend"></div>
             <div id="tDetail"></div>
             <div class="tLine" id="tActions">
               <button id="tEdit">Properties</button><button id="tDeduct">Cutout</button
@@ -1031,7 +1038,7 @@
       </div>
       <div id="markDesk">
         <div id="markTools" role="group" aria-label="Markup tools"></div>
-        <div id="markHost" tabindex="0" aria-label="Drawing markup surface"></div>
+        <div id="markHost" role="region" tabindex="0" aria-label="Drawing markup surface"></div>
         <section id="markInspector" aria-label="Markup properties">
           <h3 id="mHeading">Selection</h3>
           <div class="mGroup">
@@ -1168,7 +1175,7 @@
             <button id="compareReset">Reset settings</button>
           </fieldset>
           <div id="resultsHeading"></div>
-          <div id="regions" aria-label="Suggested change regions"></div>
+          <div id="regions" role="group" aria-label="Suggested change regions"></div>
           <p>
             Review suggested regions against both sheets. Nearby added and removed ink may indicate a
             modification. Filters can hide small edits.
@@ -1214,7 +1221,7 @@
             <button class="fitPane" title="Fit sheet">100%</button>
             <button class="icon more" title="Zoom in" aria-label="Zoom in">+</button>
           </div>
-          <div class="pickSurface" tabindex="0">
+          <div class="pickSurface" role="group" tabindex="0">
             <div class="pickPaper"></div>
             <div class="marks"></div>
             <span class="pickBusy">Rendering…</span>

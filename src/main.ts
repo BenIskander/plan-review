@@ -118,22 +118,25 @@ for (const button of document.querySelectorAll<HTMLElement>("[data-close]")) {
 let observer: IntersectionObserver | undefined;
 const thumbs = new Map<Element, AbortController>();
 let queue: Promise<void> = Promise.resolve();
+function releaseThumbnail(slot: Element) {
+  thumbs.get(slot)?.abort();
+  thumbs.delete(slot);
+  // Drop the pixel buffer immediately, even if a queued callback retains the node.
+  const canvas = slot.firstElementChild;
+  if (canvas instanceof HTMLCanvasElement) canvas.width = 0;
+  slot.replaceChildren();
+}
 function list() {
   observer?.disconnect();
-  for (const task of thumbs.values()) task.abort();
-  thumbs.clear();
+  for (const slot of thumbs.keys()) releaseThumbnail(slot);
   sheets.replaceChildren();
-  const key = (s: string) => s.toLowerCase().replace(/[\s-]/g, "");
-  const filter = key(query.value);
   const current = pages();
   observer = new IntersectionObserver(
     (entries) => {
       for (const entry of entries) {
         const slot = entry.target as HTMLElement;
         if (!entry.isIntersecting) {
-          thumbs.get(slot)?.abort();
-          thumbs.delete(slot);
-          slot.replaceChildren();
+          releaseThumbnail(slot);
           continue;
         }
         if (thumbs.has(slot) || !slot.isConnected) continue;
@@ -158,12 +161,34 @@ function list() {
     },
     { root: sheets },
   );
-  const fragment = document.createDocumentFragment();
+  filterList();
+}
+function filterList() {
+  const key = (s: string) => s.toLowerCase().replace(/[\s-]/g, "");
+  const filter = key(query.value);
+  const current = pages();
+  // Filtering preserves page order. Walk the existing rows once, leaving
+  // unchanged thumbnails and their in-flight renders in place. Only list()
+  // handles changes to the underlying document or review metadata.
+  sheets.querySelector(":scope > p")?.remove();
+  let cursor = sheets.firstElementChild;
   rows().forEach((r, i) => {
     const d = edit(i);
     const name = identity(r, i),
       caption = title(r, i);
-    if (!key([name, r.id, caption, status(r), "page " + (i + 1)].join(" ")).includes(filter)) return;
+    const matches = key([name, r.id, caption, status(r), "page " + (i + 1)].join(" ")).includes(filter);
+    if (cursor?.getAttribute("data-i") === String(i)) {
+      const row = cursor;
+      cursor = row.nextElementSibling;
+      if (!matches) {
+        const thumb = row.querySelector(".thumb")!;
+        observer!.unobserve(thumb);
+        releaseThumbnail(thumb);
+        row.remove();
+      }
+      return;
+    }
+    if (!matches) return;
     const row = document.createElement("button");
     row.className = "row";
     row.dataset.i = String(i);
@@ -192,19 +217,18 @@ function list() {
       choose(i);
       if (narrow.matches) drawer(false);
     };
-    fragment.append(row);
+    sheets.insertBefore(row, cursor);
     observer!.observe(thumb);
   });
-  if (!fragment.childElementCount) {
+  if (!sheets.childElementCount) {
     const p = document.createElement("p");
     p.textContent = "No matching sheets.";
-    fragment.append(p);
+    sheets.append(p);
   }
-  sheets.append(fragment);
 }
 query.oninput = () => {
   if (data) {
-    list();
+    filterList();
     updateSteps();
   }
 };
@@ -418,9 +442,11 @@ function record(manual = false) {
   btn("projects").title = "Saving on this device…";
   queued = queued.then(async () => {
     try {
-      if (current.conflict) return;
+      // Only the explicit save may create a project. Edits queued while
+      // that first write is pending must never recreate a failed copy.
+      if (current.conflict || (!manual && current.revision === null)) return;
       current.revision = await save(current.id, current.name, openTabs, active, current.revision);
-      if (generation === turn) {
+      if (project === current && (generation === turn || manual)) {
         failed = false;
         btn("projects").title = "Saved on this device · " + current.name;
         btn("projects").classList.remove("failed");
@@ -808,7 +834,7 @@ btn("bookmark").onclick = () => {
   const p = pages()[selected];
   p.bookmark = !p.bookmark;
   changed();
-  list();
+  sheets.querySelector('.row[data-i="' + selected + '"]')?.classList.toggle("starred", p.bookmark);
   describe();
 };
 // A late IndexedDB read must never replace a sheet being edited behind a dismissed dialog.
@@ -904,11 +930,20 @@ btn("projects").onclick = () => {
   dialog("projectDialog").showModal();
   void listRecent();
 };
+function showSaveResult() {
+  if (!projectDialog.open) return;
+  const saveButton = btn("saveProject");
+  const focused = document.activeElement;
+  if (focused === document.body || focused === projectDialog) saveButton.focus({ preventScroll: true });
+  if (document.activeElement === saveButton || document.activeElement === field("projectName"))
+    el("storageStatus").scrollIntoView({ block: "nearest", inline: "nearest" });
+}
 btn("saveProject").onclick = async () => {
   if (!projectDialog.open || btn("saveProject").inert) return;
   const name = field("projectName").value.trim();
   if (!name) {
     el("storageStatus").textContent = "Enter a name for this project.";
+    showSaveResult();
     return;
   }
   const prior = project;
@@ -916,12 +951,14 @@ btn("saveProject").onclick = async () => {
   project = copy;
   btn("saveProject").disabled = true;
   await record(true);
-  if (failed && project === copy) {
+  if (copy.revision === null && project === copy) {
     project = prior;
     if (prior && !prior.conflict) {
       const warning = "The new copy was not saved. Autosave still targets “" + prior.name + "”.";
       el("storageStatus").textContent = warning;
       if (!projectDialog.open && !dialog("notice").open) note("Could not save a copy", warning);
+    } else if (!projectDialog.open && !dialog("notice").open) {
+      note("Save failed", "The project was not saved. Keep this tab open and save a new copy.");
     }
     saveIndicator();
   }
@@ -931,6 +968,7 @@ btn("saveProject").onclick = async () => {
   }
   await listRecent();
   btn("saveProject").disabled = false;
+  showSaveResult();
 };
 
 importer.oncancel = (e) => {

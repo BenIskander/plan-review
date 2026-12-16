@@ -1,6 +1,5 @@
 // Optional, private review sessions for the built distribution. The static
 // launcher and hosted Pages never start this code. Only bind to loopback.
-import { readFileSync } from "node:fs";
 import { serve } from "./serve.mjs";
 import { transact } from "./team-model.js";
 
@@ -76,11 +75,8 @@ function roomService(now) {
 export function startTeam({ port = 4174, origin, now = () => performance.now() } = {}) {
   if (origin !== undefined && (!origin.startsWith("https://") || new URL(origin).origin !== origin))
     throw Error("Expected one HTTPS origin.");
-  // Do not serve extra documents placed alongside a distribution.
-  const manifest = JSON.parse(readFileSync(new URL("./team-assets.json", import.meta.url), "utf8"));
-  if (!Array.isArray(manifest) || !manifest.includes("index.html")) throw Error("Incomplete release.");
   const { handle, sweep } = roomService(now);
-  const server = serve({ port, origin, team: { assets: new Set(manifest), handle } });
+  const server = serve({ port, origin, team: { handle } });
   const timer = setInterval(sweep, 10_000).unref();
   server.once("close", () => clearInterval(timer));
   return server;

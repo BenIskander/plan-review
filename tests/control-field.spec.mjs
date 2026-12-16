@@ -226,6 +226,38 @@ test("Control · keep Addendum and CCD history, exact PDF copies and a spreadshe
   await p.click("#control");
   await p.click("#dcVersions");
   await expect(entries(p)).toHaveCount(2);
+  await p.click("#dcClose");
+  // A recorded PDF is now both an attachment and an open tab. Exercise the
+  // second save after reopening and verify both roles against the download.
+  const verifyCopies = async () => {
+    await expect(p.locator("#wsSavedStatus")).toHaveText("Saved");
+    const copies = await p.evaluate(async () => {
+      const { recent, recover } = await import("./session.js");
+      const [entry] = await recent();
+      const { tabs } = await recover(entry.id);
+      const hash = async (file) =>
+        Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", await file.arrayBuffer())), (b) =>
+          b.toString(16).padStart(2, "0"),
+        ).join("");
+      return Promise.all(
+        [tabs[0].versions[0].current, tabs[1].source.incoming, tabs[0].versions[0].superseded].map(hash),
+      );
+    });
+    expect(copies).toEqual([current, current, retired]);
+  };
+  await verifyCopies();
+  await p.reload();
+  await ready(p);
+  await p.click("#projects");
+  await p.locator("#recent button").first().click();
+  await expect(p.locator("#projectDialog")).toBeHidden();
+  await ready(p);
+  await expect(p.locator("#tabList button")).toHaveCount(2);
+  for (const i of [1, 0]) {
+    await p.locator("#tabList button").nth(i).click();
+    await ready(p);
+    await verifyCopies();
+  }
 });
 
 // The incoming title block still says A-101. The reviewed index takes precedence

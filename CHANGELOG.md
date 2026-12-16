@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.12.0](https://github.com/BenIskander/plan-review/releases/tag/v0.12.0) · Integrated drawing review
+
+- Keep visible thumbnails and rows in place during filtering and bookmarking. Release retired thumbnail pixels on removal.
+- Stabilize keyboard navigation in narrow workspaces and keep the project save action stationary during loading. Give drawing regions accessible names and expose zoom percentages.
+- Protect recovered drawing versions when opening working copies. Support browser storage that rejects PDF file objects with a versioned binary fallback.
+- Restrict both local launchers to packaged assets. Include an offline field guide and add independent checks of construction handoffs, measurements, privacy, project recovery and browser compatibility.
+
 ## [0.11.0](https://github.com/BenIskander/plan-review/releases/tag/v0.11.0) · Construction document intelligence
 
 - Search open PDFs with English questions and follow sheet, detail and specification references. Explore two new fictional Alder Court practice files.

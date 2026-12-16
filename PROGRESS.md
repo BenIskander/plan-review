@@ -217,6 +217,39 @@ All 16 criteria passed locally. The clean Windows run passed installation with l
 - The corrected ZIP passed the launcher, both room scripts and 163 scenarios in each of Chromium, Chrome and Edge. Pages deployment 8601524131 matched all 152 built files after normalizing text line endings. The [live application](https://beniskander.github.io/plan-review/) passed 163 signed-out scenarios. The practice exercise showed A-601 at 24 inches and M-401 at 30 inches for AP-17. Asking who installs DO-3 led to the owner supply and contractor installation clause on page 1 of Section 08 71 00. This workflow had no script errors, external requests or POST requests.
 - The anonymous [public download](https://github.com/BenIskander/plan-review/releases/download/v0.11.0/plan-review-v0.11.0.zip) matched SHA-256 `1dc9eb3fdc0126fb5c0c536cc22ae6ec9c7fbc2e279cd651f7f8b95ab31fbcc3` and all 152 files. Both launcher commands passed with a test browser receiving the local URL. The two room scripts and 163 Chromium scenarios passed from the downloaded files. Physical touch and print checks, real project accuracy, and actual default browser handoff remain unverified.
 
-## Resume · Phase 11
+## Phase 11 · v0.12.0 candidate
 
-Begin v0.12.0 comprehensive integration testing on development/integration-testing. Read [AGENTS.md](AGENTS.md) and the eight linked records before continuing. Check the working tree, latest release, issues, CI and deployed application. Define the integration acceptance matrix and partition independent cross-feature, accuracy, memory, accessibility, compatibility, privacy and documentation reviews. Retest fixes against synthetic inputs. A release needs all 12 gates. Do not start production readiness or tag v1.0.0 before v0.12.0 is verified.
+The previous stable build is v0.11.0. Work on development/integration-testing follows [12 integration criteria](TESTING.md#phase-11-acceptance) and the [release gates](RELEASE_CHECKLIST.md). Seven specialists and the lead exercised the integrated field workflow, quantity verification, performance, usability, recovery, privacy and documentation. See [PR-71 through PR-80](BUGS.md) for failures and independent checks.
+
+### Handoffs and accuracy
+
+- In the [field workflows](tests/integration-field.spec.mjs), follow an opening across a review room, private RFI, verified alignment, issue record, A-101 and E-201 addendum and recovery. An independent reader checked the packet. The second exercise keeps personal notes, prices and a separate AP-17 coordination draft apart through export and reload.
+- On a rotated and cropped S-205 with double user units, a 6096 mm reference gave 1:48. A cutout reduced the slab order from $950 to $760 at 90 ft³ net and four ordered cubic yards. A 1:24 detail measured 3.048 m. The CSV matched after recovery and the viewer refused a cross-boundary line. On A-101 whole-pixel mouse events in Firefox and WebKit needed a 1:3 display scale to represent the test intervals exactly. Retain the original 144 ft³ threshold. Zoom and snap before field measurements.
+- The documentation specialist exercised the [offline guide](FIELD-GUIDE.md), reopened the two-page extract with pypdf at 3024 × 2160 points and recovered a shared rectangle as a personal issue. See [developer guidance](CONTRIBUTING.md) for diagnostics.
+
+### Performance and memory
+
+Windows Chromium 160, 1440 × 900, device scale 1. One warmup and five measurements on a 240-page fixture plus an 8-page tab, using [the benchmark](scripts/measure-viewer.mjs). Times include event handling and synchronous layout only.
+
+| Operation | v0.11.0 median | Candidate median | Independent repeat |
+| --- | ---: | ---: | ---: |
+| Eight bookmark toggles | 115.6 ms | 2.7 ms | 94.5 to 2.2 ms |
+| Type “core layout 240” | 178.5 ms | 5.1 ms | 138.5 to 4.6 ms |
+
+Toggling created zero rows instead of 1,920 and retained all six visible thumbnails. Narrowing the search created zero rows instead of 2,935. Six discarded canvases held by the test retained zero addressable pixels after filtering, previously 139,320. These results do not measure total process memory, GPU use or asynchronous rendering. A 220-operation replay matched the prior behavior. Another reviewer matched all 30 thumbnail hashes across rapid navigation.
+
+### Resilience
+
+- The initial independent engine pass found nine failures in 36 checks. Fast project-list updates moved Save. WebKit rejected File writes. In Firefox, a successful database replacement could break a subsequent read from a restored attachment. A first revision of the byte fallback still failed one of 58 cross-engine checks. Separate the live files from the database record before replacing it. Six repeated Firefox handoffs and an independent five-cycle stress run with 270 post-write reads passed. Always wait for Saved.
+- The reviewer used archived v0.2.0, v0.4.0, v0.5.0, v0.6.0 and v0.7.0 builds to save real format 1–5 projects in Firefox and Chromium. All ten reopened with their bookmark, rectangle, 1:48 measurement, issue subject or recorded Addendum. All 34 file hashes and metadata matched.
+- The independent code reviewer caught a queued edit creating a project after the first write failed. Tests now keep the warning, current tab and prior project selection intact after an interruption. Revision conflicts and quota failures remained visible. Format 6 can use extra memory.
+- Both launchers rejected extra synthetic personal exports across 40 requests. An independent privacy audit found no external requests or HTTP writes during private local work. The room host remains opt-in. The two metadata and document stores commit together. Production and full npm dependency audits reported no known vulnerabilities.
+- An axe-core 4.14.1 check originally identified missing drawing roles and a Fit label mismatch. After corrections a Chromium scan of 13 views reported no violations under the selected WCAG A and AA rules. Independent checks included 108 keyboard focus stops and narrow screen saves. This is not a conformance certification. Physical devices, screen readers, desktop Excel, printing and real jobsite accuracy remain unverified.
+
+### Candidate verification
+
+The interrupted run was excluded. The fresh Windows run passed a clean installation, five Python cases, lint, strict types, build, fixture generation, both host checks, the production audit and 354 browser executions at root and prefix. First frame on the 248-page fixture took 418 and 445 ms. The Firefox and WebKit matrix passed all 66 checks. The production audit found no known vulnerabilities. Private run logs are retained outside Git.
+
+### Resume · distribution
+
+Check the current branch, tags, release, CI and deployed files before continuing. Finish the independent engine and clean browser suites. Verify the ZIP, field guide, both local launchers, room host, Pages deployment, signed-out app and anonymous download before closing Phase 11. Keep production readiness gated on all 12 release checks.

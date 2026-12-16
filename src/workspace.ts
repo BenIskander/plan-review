@@ -323,6 +323,16 @@ export function installWorkspace() {
   })) {
     btn(id).onclick = () => trigger(action);
   }
+  // Tab navigation may reveal only the left edge of a horizontally
+  // scrolled control. Show the complete choice, including the focus ring.
+  document.addEventListener("focusin", ({ target }) => {
+    if (
+      target instanceof HTMLElement &&
+      target.matches("#tTools button:focus-visible, .dcScroll :focus-visible")
+    ) {
+      target.scrollIntoView({ block: "nearest", inline: "nearest" });
+    }
+  });
   function details(info: Details) {
     el("wsName").textContent = info.name;
     el("wsSource").textContent = info.role + " · Page " + info.page;

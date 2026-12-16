@@ -59,6 +59,7 @@ for (const file of [
   "team-server.mjs",
   "Start.cmd",
   "OFFLINE.md",
+  "FIELD-GUIDE.md",
 ])
   copy(file);
 const lib = "node_modules/pdfjs-dist/";

@@ -155,6 +155,7 @@
 }
 .dcScroll {
   overflow: auto;
+  scroll-padding: 36px 4px 4px;
   border-radius: 5px;
   border: 1px solid var(--line);
 }

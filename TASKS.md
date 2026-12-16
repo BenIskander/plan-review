@@ -161,3 +161,18 @@ Published v0.11.0 after all 16 criteria and 12 release gates passed. Work on cop
 ### Phase 10 verification
 
 The lead integrated the worker, literal references, tagged comparison, on-device learning, review decisions, exports, user interface and [core checks](tests/insight-core.spec.mjs). Different specialists implemented construction rules, document search and a separate five-page acceptance fixture. Independent inspections covered [field and export workflows](tests/insight-field.spec.mjs), [resilience and usability](tests/insight-resilience.spec.mjs), privacy, code quality, source accuracy, interrupted transfers, local ranking and latency. The lead coordinates all publication work.
+
+## Phase 11 · Comprehensive integration testing
+
+Active on development/integration-testing from v0.11.0. Preserve the prior matrices and use the [integration criteria](TESTING.md) to authorize a candidate.
+
+| Owner | Exclusive paths | Work and dependencies |
+| --- | --- | --- |
+| Construction QA | tests/integration-field.spec.mjs | Cross-feature field handoffs, personal review, save and recovery, independent export checks against existing fixtures. Report defects to the lead. |
+| Performance engineer | Sheet list and bookmark handlers in src/main.ts, scripts/measure-viewer.mjs and tests/integration-memory.spec.mjs | Reproduce large set resource costs in v0.11.0. Avoid rebuilding the sheet index for a bookmark or during incremental search. Verify thumbnail cleanup and measure the change. |
+| Geometry engineer | tests/integration-accuracy.spec.mjs | Independent known dimensions and transforms, including measurement export and scale conflicts. |
+| Lead | Project save queue and project dialog in src/main.ts after index handoff, playwright.engines.mjs, src/session.ts, src/session-files.ts, tests/workspace-recovery.spec.mjs, web/team.css, serve.mjs, team-server.mjs, scripts/check-team.mjs, builds, product code unless delegated, release records | Test multiple engines, handle integration fixes, verify the complete matrix and direct publication. |
+| Privacy and persistence reviewer | Read only | Independently retest PR-71 and PR-73, review optional host isolation, dependency and file handling boundaries. |
+| Accessibility specialist | tests/integration-access.spec.mjs | Independent visual, keyboard, touch and assistive semantics review. Recheck PR-72. |
+| Independent code reviewer | tests/integration-save.spec.mjs, otherwise read only | Recheck PR-74, review tests, coordination and all integration changes. |
+| Documentation specialist | FIELD-GUIDE.md | Rehearse setup, issue and recovery with the example drawings. Check statements against the actual interface. |

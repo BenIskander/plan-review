@@ -299,6 +299,7 @@
   #tTools {
     flex-wrap: nowrap;
     overflow-x: auto;
+    scroll-padding-inline: 4px;
     padding: 4px;
   }
   #tTools button {

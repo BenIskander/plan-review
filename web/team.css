@@ -11,6 +11,9 @@
   gap: 6px;
 }
 #projectDialog {
+  /* Keep Save stationary while the asynchronous recent list fills in. */
+  margin-block-start: 3dvh;
+  scrollbar-gutter: stable;
   width: min(530px, 95vw);
 }
 .jobRoom {

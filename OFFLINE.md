@@ -1,6 +1,6 @@
 # Run Plan Review offline
 
-Install Node.js 24 LTS or newer once. Unzip the entire release into its own folder.
+Install Node.js 24.15 or later once. For step-by-step practice and troubleshooting, open [the field guide](FIELD-GUIDE.md). Unzip the entire release into its own folder.
 On Windows double-click **Start.cmd**. Keep the console open while using the viewer.
 If the browser does not open, copy the displayed loopback URL into a current Chrome or Edge window.
 
@@ -47,7 +47,7 @@ Use **Measure** (Q) for takeoffs. Choose **Set scale** and pick a known length
 or a printed full-size scale. Check another dimension. Add separate viewports
 for enlarged details and split any measurement that would cross a boundary.
 Check rates and units before applying Properties. Export CSV or Excel XML.
-Save completed estimates through Projects. Takeoffs stay out of PDF exports.
+Save completed estimates through Projects. Wait for **Saved** before closing or reloading. Takeoffs stay out of PDF exports.
 Older viewers refuse projects containing takeoffs to protect them from edit loss.
 
 **Projects → Save new project** enables recovery in this browser profile. Saved
@@ -55,14 +55,14 @@ copies include PDFs, OCR text, markups and custom tools. Older viewers cannot op
 Reopen in the same browser at the same address and port, then choose **Projects**.
 The Windows launcher defaults to port 48737. Running `node serve.mjs` defaults to
 4173. If the port is busy, close the previous server. Changing ports creates a
-separate browser storage location. Use **Forget** to remove a saved copy.
+separate browser storage location. Working tabs opened from recorded issues and browsers that reject PDF File objects use project format 6. That format requires v0.12.0 or later and extra memory during saves. If saving fails, keep the tab open and export your work. Use **Forget** to remove a saved copy.
 
 Export any reviews before replacing an unsaved workspace. Finish downloading
 new PDFs before closing the organizer. Unsaved page arrangements, zoom and
 temporary views are outside project recovery.
 
 Keep the files together and leave your own documents outside this folder.
-The local server serves this folder only on the loopback interface. Opening index.html
+Both launchers serve only the packaged assets over loopback. Keep the release manifest (team-assets.json) beside the launcher. Opening index.html
 directly cannot start the module worker in most browsers.
 
 The included Alder Court project is fictional. Check all findings against the issued

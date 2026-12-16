@@ -256,6 +256,7 @@ export function createBoard(host: HTMLElement, sheets: Sheet[], page: number, ev
       view: (percent) => {
         fit.textContent = percent + "%";
         fit.title = "Fit review page · " + percent + "%";
+        fit.setAttribute("aria-label", fit.title);
         minus.disabled = percent <= 100;
         plus.disabled = percent >= 4800;
         if (editor) indicators();

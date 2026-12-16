@@ -1,6 +1,8 @@
 // Run with a built or extracted distribution: node scripts/check-team.mjs [folder]
 import assert from "node:assert/strict";
 import { once } from "node:events";
+import { copyFile, mkdtemp, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
 import { request } from "node:http";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -146,6 +148,36 @@ function send(base, headers = {}, body = JSON.stringify({ hash, op: create })) {
     req.on("error", reject);
     req.end(body);
   });
+}
+
+// A reviewer might save a downloaded report in the installation folder.
+// Use a disposable synthetic distribution, never a real user's exported file.
+const fixture = await mkdtemp(resolve(tmpdir(), "plan-review-static-"));
+try {
+  const path = (name) => resolve(fixture, name);
+  await copyFile(resolve(folder, "serve.mjs"), path("serve.mjs"));
+  await writeFile(path("index.html"), "Viewer");
+  await writeFile(path("team-assets.json"), JSON.stringify(["index.html"]));
+  await writeFile(path("personal.csv"), "Example only");
+  const local = await import(pathToFileURL(path("serve.mjs")));
+  await checkServer(local.serve, async (base) => {
+    for (const prefix of ["/", "/plan-review/"]) {
+      const response = await fetch(base + prefix);
+      assert.equal(await response.text(), "Viewer");
+      for (const method of ["GET", "HEAD"]) {
+        assert.equal(
+          (await fetch(base + prefix + "personal.csv", { method })).status,
+          404,
+          "Only built assets may be served",
+        );
+      }
+      assert.equal(response.headers.get("content-security-policy"), "frame-ancestors 'none'");
+    }
+    assert.equal((await send(base, { host: "plans.invalid" })).status, 403);
+  });
+  console.log("Static release folder privacy checks passed.");
+} finally {
+  await rm(fixture, { recursive: true, force: true });
 }
 
 const proxy = "https://plans.invalid";

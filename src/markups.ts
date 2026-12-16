@@ -328,7 +328,9 @@ export function openMarkups(book: Book, initial: number, changed: () => void) {
       status,
       view: (z, a) => {
         angle = a;
-        button("Fit").textContent = z + "%" + (a ? " · " + a + "°" : "");
+        const fit = button("Fit");
+        fit.textContent = z + "%" + (a ? " · " + a + "°" : "");
+        fit.setAttribute("aria-label", fit.title + " · " + fit.textContent);
       },
     });
     tool("select");

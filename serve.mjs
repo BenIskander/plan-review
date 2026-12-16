@@ -2,6 +2,7 @@
 // explicitly supplies a room handler. No request logging in either mode.
 import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
+import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { extname } from "node:path";
 import { spawn } from "node:child_process";
@@ -19,12 +20,23 @@ const types = {
   ".ttf": "font/ttf",
 };
 export function serve({ port = 4173, team, origin, open = false } = {}) {
+  // Apply the same allowlist to both launchers. Files saved alongside the
+  // installation are private, even when their names use familiar extensions.
+  const manifest = JSON.parse(readFileSync(new URL("./team-assets.json", root), "utf8"));
+  if (!Array.isArray(manifest) || !manifest.includes("index.html")) throw Error("Incomplete release.");
+  const assets = new Set(manifest);
+  if (!team) assets.add("team-assets.json");
   const server = createServer(async (req, res) => {
     try {
+      const expected = origin || loopback();
+      const host = new URL(expected);
+      if (
+        req.headers.host !== host.host &&
+        (team || req.headers.host !== host.host.replace("127.0.0.1", "localhost"))
+      )
+        return res.writeHead(403).end();
+      res.setHeader("Content-Security-Policy", "frame-ancestors 'none'");
       if (team) {
-        const expected = origin || loopback();
-        if (req.headers.host !== new URL(expected).host) return res.writeHead(403).end();
-        res.setHeader("Content-Security-Policy", "frame-ancestors 'none'");
         if (req.url === "/team-room" || req.url === "/plan-review/team-room") {
           await team.handle(req, res, expected);
           return;
@@ -35,7 +47,7 @@ export function serve({ port = 4173, team, origin, open = false } = {}) {
         new URL(req.url, "http://127.0.0.1").pathname.replace(/^\/(?:plan-review\/)?/, "") ||
         "index.html";
       if (
-        (team && !team.assets.has(path)) ||
+        !assets.has(path) ||
         !/^[a-zA-Z0-9_.-]+(?:\/[a-zA-Z0-9_.-]+)*$/.test(path) ||
         path.split("/").some((p) => p.startsWith("."))
       )
@@ -71,5 +83,11 @@ export function serve({ port = 4173, team, origin, open = false } = {}) {
   });
   return server;
 }
-if (import.meta.main)
-  serve({ port: Number(process.env.PORT || 4173), open: process.argv.includes("--open") });
+if (import.meta.main) {
+  try {
+    serve({ port: Number(process.env.PORT || 4173), open: process.argv.includes("--open") });
+  } catch {
+    console.error("Cannot start Plan Review. Extract the complete release and check the port.");
+    process.exitCode = 1;
+  }
+}

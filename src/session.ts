@@ -1,3 +1,4 @@
+import { detach, pack, unpack, type Packed } from "./session-files.js";
 import { validateVersions, type SetVersion } from "./control-history.js";
 import type { IssueBook, IssuePage } from "./issue-types.js";
 import { liveIssues, validateIssues } from "./issue-model.js";
@@ -261,7 +262,8 @@ export const recent = async () =>
     (a, b) => b.updated - a.updated,
   );
 export const recover = async (id: string) => {
-  const project = await access<Project>("readonly", (tx) => tx.objectStore("projects").get(id));
+  const stored = await access<Project | Packed>("readonly", (tx) => tx.objectStore("projects").get(id));
+  const project = stored?.version === 6 ? unpack(stored) : stored;
   if (
     (project?.version !== 1 &&
       project?.version !== 2 &&
@@ -271,7 +273,7 @@ export const recover = async (id: string) => {
     !project.tabs[project.active]
   )
     throw Error();
-  return project;
+  return stored.version === 6 ? project : detach(project);
 };
 // IndexedDB serializes overlapping read/write transactions across browser tabs.
 // Compare inside the same transaction as the write. Only a new ID expects null.
@@ -327,6 +329,17 @@ export const forget = (item: Info) =>
     },
     item.job ?? "",
   );
+let requiresBytes = false;
+// Firefox sometimes reports a generic UnknownError when resaving a File
+// retrieved from IndexedDB. Retry only the document write, only once.
+// Keep quota, transaction, index and revision failures visible.
+function unsupportedFile(error: unknown, resaving: boolean) {
+  return (
+    error instanceof DOMException &&
+    (error.name === "DataCloneError" ||
+      (error.name === "UnknownError" && (resaving || /blob|file data/i.test(error.message))))
+  );
+}
 export async function save(id: string, name: string, tabs: Tab[], active: Tab, expected: Revision) {
   const updated = Date.now();
   const revision = crypto.randomUUID();
@@ -348,11 +361,43 @@ export async function save(id: string, name: string, tabs: Tab[], active: Tab, e
     active: tabs.indexOf(active),
     tabs: tabs.map(snapshot),
   };
-  await writeCurrent(id, expected, (tx, current) => {
-    tx.objectStore("recent").put({ id, name, updated, revision, job: current?.job });
-    const store = tx.objectStore("projects");
-    if (expected === null) store.add(data);
-    else store.put(data);
-  });
+  let refusedFile = false;
+  function commit(record: Project | Packed) {
+    return writeCurrent(id, expected, (tx, current) => {
+      const store = tx.objectStore("projects");
+      try {
+        const request = expected === null ? store.add(record) : store.put(record);
+        // Only queue the index entry after the document write succeeds.
+        // A refused blob with another pending write can stall WebKit's abort.
+        request.onsuccess = () => {
+          try {
+            tx.objectStore("recent").put({ id, name, updated, revision, job: current?.job });
+          } catch {
+            // A synchronous index error must also roll back the document.
+            tx.abort();
+          }
+        };
+        request.onerror = () => {
+          refusedFile = unsupportedFile(request.error, expected !== null);
+        };
+      } catch (error) {
+        refusedFile = unsupportedFile(error, expected !== null);
+        throw error;
+      }
+    });
+  }
+  // A Control output may be both a history attachment and a working source.
+  // In Firefox a failed File rewrite can leave its bytes unreadable. Pack
+  // these projects before the first write, while the source is still intact.
+  const binary = requiresBytes || data.tabs.some((tab) => tab.source.issued);
+  try {
+    await commit(binary ? await pack(data) : data);
+  } catch (error) {
+    if (!refusedFile || binary) throw error;
+    // No conversion inside the IDB transaction. Another tab may change
+    // the revision while reading the files, so repeat the ownership check.
+    await commit(await pack(data));
+    requiresBytes = true;
+  }
   return revision;
 }
