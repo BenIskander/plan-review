@@ -1,3 +1,5 @@
+import type { IssueBook, IssuePage } from "./issue-types.js";
+import { liveIssues, validateIssues } from "./issue-model.js";
 import type { PDFDocumentLoadingTask } from "pdfjs-dist";
 import { validateTakeoff } from "./takeoff-model.js";
 import type { TakePage } from "./takeoff-types.js";
@@ -23,6 +25,8 @@ export type Tab = {
   showingBase: boolean;
   dirty: boolean;
   library: Preset[];
+  incomingIssues?: IssueBook;
+  originalIssues?: IssueBook;
 };
 export type Book = { tab: Tab; original: boolean; name: string; pages: Sheet[]; file: File };
 export function books(tabs: Tab[]): Book[] {
@@ -50,6 +54,14 @@ export function books(tabs: Tab[]): Book[] {
 export const release = (tasks: PDFDocumentLoadingTask[]) =>
   Promise.allSettled(tasks.map((t) => t.destroy()));
 type PageNotes = { bookmark?: boolean; ocr?: string; marks?: PageMarks; takeoff?: TakePage };
+export const issuePages = (tab: Tab, original: boolean): IssuePage[] =>
+  (original ? tab.original : tab.incoming).map((p, i) => ({
+    page: p.page,
+    sheet: (!original && tab.decisions.get(i)?.id) || p.label.id,
+    title: p.title,
+    marks: p.marks?.marks ?? [],
+    visible: new Set(p.marks?.layers.filter((l) => l.visible).map((l) => l.id)),
+  }));
 function snapshot(t: Tab) {
   const notes = (p: Sheet): PageNotes => ({
     bookmark: p.bookmark,
@@ -60,6 +72,8 @@ function snapshot(t: Tab) {
   return {
     source: t.source,
     library: t.library,
+    incomingIssues: t.incomingIssues ? liveIssues(t.incomingIssues, issuePages(t, false)) : undefined,
+    originalIssues: t.originalIssues ? liveIssues(t.originalIssues, issuePages(t, true)) : undefined,
     decisions: t.decisions,
     alignments: t.alignments,
     lastBase: t.lastBase,
@@ -75,7 +89,7 @@ export type Project = {
   name: string;
   updated: number;
   revision?: string;
-  version: 1 | 2 | 3;
+  version: 1 | 2 | 3 | 4;
   active: number;
   tabs: Snapshot[];
 };
@@ -156,6 +170,18 @@ export async function readTab(
         if (!verified.valid || !verified.fit) throw Error();
         tab.alignments.set(i, verified.fit);
       }
+      for (const key of ["incomingIssues", "originalIssues"] as const) {
+        const issues = saved[key];
+        if (issues !== undefined) {
+          const pageData = issuePages(tab, key === "originalIssues");
+          if (!pageData.length) throw Error();
+          validateIssues(issues, pageData);
+          // Undo can retain detached records only in a live session.
+          if (issues.entries.size !== pageData.reduce((count, p) => count + p.marks.length, 0))
+            throw Error();
+          tab[key] = issues;
+        }
+      }
     }
     return tab;
   } catch (err) {
@@ -198,7 +224,10 @@ export const recent = async () =>
 export const recover = async (id: string) => {
   const project = await access<Project>("readonly", (tx) => tx.objectStore("projects").get(id));
   if (
-    (project?.version !== 1 && project?.version !== 2 && project?.version !== 3) ||
+    (project?.version !== 1 &&
+      project?.version !== 2 &&
+      project?.version !== 3 &&
+      project?.version !== 4) ||
     !project.tabs[project.active]
   )
     throw Error();
@@ -237,11 +266,13 @@ export async function save(id: string, name: string, tabs: Tab[], active: Tab, e
   const revision = crypto.randomUUID();
   const data: Project = {
     // Earlier viewers must refuse projects whose edits they would discard.
-    version: tabs.some((t) => [...t.incoming, ...t.original].some((p) => p.takeoff))
-      ? 3
-      : tabs.some((t) => t.library.length || [...t.incoming, ...t.original].some((p) => p.marks))
-        ? 2
-        : 1,
+    version: tabs.some((t) => t.incomingIssues || t.originalIssues)
+      ? 4
+      : tabs.some((t) => [...t.incoming, ...t.original].some((p) => p.takeoff))
+        ? 3
+        : tabs.some((t) => t.library.length || [...t.incoming, ...t.original].some((p) => p.marks))
+          ? 2
+          : 1,
     id,
     name,
     updated,

@@ -2,7 +2,7 @@
 
 **Compare construction drawings before distributing an addendum.** Open the original set and the incoming PDF, find a revised sheet, then follow a moved wall or door across both versions. Keep a record of every incoming page, including duplicates and scans that still need a person to identify them.
 
-[Open the live viewer](https://beniskander.github.io/plan-review/) · [Download the offline build](https://github.com/BenIskander/plan-review/releases/tag/v0.5.0) · [Windows instructions](OFFLINE.md)
+[Open the live viewer](https://beniskander.github.io/plan-review/) · [Download the offline build](https://github.com/BenIskander/plan-review/releases/tag/v0.6.0) · [Windows instructions](OFFLINE.md)
 
 ![A-101 Changes view showing the previous partition in red and the revised partition in blue between Commons 102 and Storage 103](docs/a101-comparison.png)
 
@@ -67,7 +67,24 @@ Press **M** or choose **Mark up** below the sheet list. The page picker stays wi
 6. **Export PDF** includes all pages of the selected PDF and only visible Plan Review layers. Choose **Editable stamps** to reopen marks here or **Flatten markups** to draw them permanently into a new copy. Click **Download** before closing the editor. Both outputs use transparent raster appearances up to approximately four megapixels per mark. Editable output carries the mark data, including image bytes and text. Verify the file in a separate viewer. Edited or rewritten native stamps may remain visible without Plan Review editing controls.
 7. **Pages** uses the clean drawing without editable Plan Review marks. To assemble a package with markups, open your flattened output first. Other annotations and attachments can remain in exported PDFs. Never use flattening, hidden layers or extraction for redaction. Retain the original PDFs and an independent backup.
 
-Projects containing takeoffs use format 3. Older viewers reject these projects to protect newer edits. Format 1 and 2 projects remain readable and keep their existing format unless newer features require an upgrade.
+Projects with register data use format 4. A project containing takeoffs and no register uses format 3. Older viewers reject newer formats to protect edits. Formats 1, 2 and 3 remain readable.
+
+## Track issues and punch work
+
+Choose **Mark up → Issues**. Each visible markup in this PDF has a row. The panel opens below the drawing. Use **Expand** for more rows. On a narrow screen, swipe the toolbar and table sideways for more controls.
+
+![Alder Court field register linked to a flooring inspection in Studio A](docs/issues.png)
+
+1. **Edit** a row or double-click a data cell. Enter a subject, description, author, responsible contractor, bid category, specification section, location, RFI and submittal numbers. The page and markup creation time come from the drawing. The register tracks edits and comments in UTC. A blank sheet number, title or description follows the reviewed sheet or markup text. Changing the row leaves the underlying drawing unchanged.
+2. Set **Priority**, a due date and a status. Mark **Punch list** for an outstanding field task. Set quantity and unit cost to estimate its cost in USD. Each line rounds to cents. Issue quantities are entered manually and stay separate from takeoffs.
+3. Add a signed comment or choose **Reply to**. Click **Save issue** to keep the changes. Comments stay local. Names are user-entered and assignments do not notify anyone. Escape warns before discarding pending edits. Drawing undo and redo affect geometry and restore an associated issue on undoing deletion. They do not undo edits to the register.
+4. In **Settings**, add a status with its color and open or closed meaning. Add a text column such as Bid package. Pick a legend title and grouping field. Additions are permanent within the register. Use **Columns** to hide fields. Save a new field before selecting it for a legend.
+5. Define a building, work area or room by editing a rectangle or polygon and choosing **Use outline as**. Name it. The register associates other visible markups on that page using the arrow or callout tip, the cloud center for a cloud callout, or the markup bounds center. Moving or rotating a mark recalculates its associations. Check boundary cases. Overlapping or adjacent spaces can both appear. Hidden layers contribute neither rows nor space assignments.
+6. Sort by clicking a column heading. Click it again to reverse. Search across all fields, including hidden columns and discussion. Filter by page, status, open or closed state, punch membership and legend entries. Group by a field. **Locate** switches pages, selects the markup and zooms to it. **Reset** clears search, sorting and filters.
+7. Choose **PDF**, **CSV** or **Excel XML** and click the register’s **Export** button. The report covers all matching visible-layer rows across every results page, including **all fields and comments**, even hidden columns. Review before sharing. Changing a filter or editing an entry cancels a pending report. The separate **Export PDF** in the drawing footer exports markup appearances without register fields or discussion.
+8. Save through **Projects**. Each source PDF has its own numbering, starting at 1. Reading an older project alone preserves its format. Editing issues, saving register settings, making drawing changes after registering marks or successfully preparing a report commits IDs to the workspace. Reopening the saved project preserves them. Deleting a markup drops its issue from the next save. Duplicates get new IDs and start without the original discussion. Keep independent backups.
+
+The grid shows up to 50 rows at a time. A register accepts 32 custom fields, 64 statuses and 500 comments per issue. Reports are bounded by size. PDF output stops at 400 pages or earlier when the content or glyph budget is exhausted. Some PDF text uses rasterized lines for non-Latin characters and depends on available fonts. Use CSV or Excel XML for searchable Unicode. Excel XML cells are limited to 32,767 characters. Use CSV for long discussions or narrow the selection.
 
 ## Measure and estimate
 
@@ -108,11 +125,11 @@ A page supports up to 64 separate viewports and 5,000 items. A single path suppo
 
 ## Run offline on Windows
 
-Install Node.js 24 LTS or newer once. Download the release ZIP named **plan-review-v0.5.0.zip**, extract the whole folder and double-click **Start.cmd**. Keep the console open. The launcher starts a loopback server on port 48737 by default and opens the viewer. Close it with Ctrl+C. The downloaded build includes the application, PDF.js worker, supporting resources, drawings and notices. No package installation or account is required for the extracted build.
+Install Node.js 24 LTS or newer once. Download the release ZIP named **plan-review-v0.6.0.zip**, extract the whole folder and double-click **Start.cmd**. Keep the console open. The launcher starts a loopback server on port 48737 by default and opens the viewer. Close it with Ctrl+C. The downloaded build includes the application, PDF.js worker, supporting resources, drawings and notices. No package installation or account is required for the extracted build.
 
 ## What happens to your files
 
-The hosted demo downloads application assets and fictional examples from GitHub Pages. Selected PDFs and the register are processed in the browser. The application has no upload endpoint, analytics, external fonts or runtime CDN. It does not send or log selected file names, page content, extracted text or screenshots. By default, edits stay in the tab. Saving a project opts into IndexedDB storage of the source files, active pages, register, text recognized by OCR, bookmarks, review decisions, alignment, markups, images, custom tools, calibration, takeoffs and pricing. Browser storage is shared with other pages on the same origin and accessible to people using the same profile. Browser cleanup or quota limits can remove data or prevent saving. Use one editing session per project. If a second tab changes or forgets a project, a stale tab will stop saving. Save your work as a new copy or reopen the latest version. Temporary zoom, comparison filters and page arrangements are excluded from recovery. Exported files may contain sensitive project information.
+The hosted demo downloads application assets and fictional examples from GitHub Pages. Selected PDFs and the register are processed in the browser. The application has no upload endpoint, analytics, external fonts or runtime CDN. It does not send or log selected file names, page content, extracted text or screenshots. By default, edits stay in the tab. Saving a project opts into IndexedDB storage of the source files, active pages, register, text recognized by OCR, bookmarks, review decisions, alignment, markups, images, custom tools, calibration, takeoffs, pricing, issue fields and discussions. Browser storage is shared with other pages on the same origin and accessible to people using the same profile. Browser cleanup or quota limits can remove data or prevent saving. Use one editing session per project. If a second tab changes or forgets a project, a stale tab will stop saving. Save your work as a new copy or reopen the latest version. Temporary zoom, comparison filters and page arrangements are excluded from recovery. Exported files may contain sensitive project information.
 
 For offline work, use the release package and keep drawings outside the server folder. Follow your organization’s document-handling requirements.
 
@@ -155,11 +172,11 @@ npx playwright install chromium --only-shell
 npm test
 ```
 
-The [five reference tests](samples/test_check_set.py) cover the supplied set and validation rules. The [browser tests](tests/review.spec.mjs) run at the server root and under `/plan-review/`. They check the exported fields, visible changes, a second synthetic package, manual pairing, blocked network access, bad imports, original file hashes and narrow screens. They also exercise a known transform, touch input, local OCR, session recovery, linked views and a generated 240-sheet set. The suite reopens generated PDFs with pypdf and the viewer. [Markup tests](tests/markup-session.spec.mjs) check placement, project recovery and PDF round trips. The [comparison tests](tests/comparison.spec.mjs) check classification, report totals, filters, cancellation and skipped pages. Reopened PDF image pixels must match the preview. [Takeoff tests](tests/takeoff-field.spec.mjs) verify pricing and parse the exported spreadsheet files independently. CI deploys the tested static output from main.
+The [five reference tests](samples/test_check_set.py) cover the supplied set and validation rules. The [browser tests](tests/review.spec.mjs) run at the server root and under `/plan-review/`. They check the exported fields, visible changes, a second synthetic package, manual pairing, blocked network access, bad imports, original file hashes and narrow screens. They also exercise a known transform, touch input, local OCR, session recovery, linked views and a generated 240-sheet set. The suite reopens generated PDFs with pypdf and the viewer. [Markup tests](tests/markup-session.spec.mjs) check placement, project recovery and PDF round trips. The [comparison tests](tests/comparison.spec.mjs) check classification, report totals, filters, cancellation and skipped pages. Reopened PDF image pixels must match the preview. [Takeoff tests](tests/takeoff-field.spec.mjs) verify pricing and parse the exported spreadsheet files independently. [Issue tests](tests/issues-session.spec.mjs) check project recovery, numbering, navigation and report cancellation. CI deploys the tested static output from main.
 
 ## Roadmap
 
-The next phase covers markup and issue management. See the [phase roadmap](ROADMAP.md), [changelog](CHANGELOG.md) and [development record](PROGRESS.md) for subsequent work on markups, measurements, document control and visual search.
+The next phase covers batch processing and document control. See the [phase roadmap](ROADMAP.md), [changelog](CHANGELOG.md) and [development record](PROGRESS.md) for subsequent work on markups, measurements, document control and visual search.
 
 Developers can start with the [architecture](ARCHITECTURE.md), [test guide](TESTING.md) and [release checklist](RELEASE_CHECKLIST.md).
 

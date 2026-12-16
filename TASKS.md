@@ -62,3 +62,19 @@ Published v0.5.0 after all 24 acceptance criteria and 12 release gates passed. T
 ### Phase 4 verification
 
 Geometry, estimating and interaction specialists delivered the modules above. Independent QA engineers supplied [math](tests/takeoff-math.spec.mjs) and [field](tests/takeoff-field.spec.mjs) checks. The lead wrote [session regressions](tests/takeoff-session.spec.mjs). Independent code, migration and performance reviewers verified fixes to counting, monetary calculations, dialog cleanup, unit review, coordinate mapping, corrected IDs and paper stability. See [evidence](PROGRESS.md).
+
+## Phase 5 · Markup and issue management
+
+Active in development/markup-issues. The [contracts](src/issue-types.ts) isolate private data by PDF within each tab. Keep the released v0.5.0 package available. Specialists have exclusive write ownership in the same tree, with no publication permissions.
+
+| Owner | Files | Prerequisites and acceptance |
+| --- | --- | --- |
+| Lead | Contracts, session upgrade, markup editor navigation, integration, item properties, discussions, settings, release | Preserve legacy data and PDFs, isolate projects, handle deleted and restored geometry, review every change. |
+| Issue model specialist | src/issue-model.ts | Validate, index and derive quantities, costs, source metadata, statuses and spatial associations. |
+| Panel specialist | src/issue-panel.ts and web/issues.css | Spreadsheet, filtering, grouping, sorting, columns, punch list, legends and actions. |
+| Report specialist | src/issue-reports.ts, src/spreadsheet.ts and spreadsheet helpers in src/takeoff-cost.ts | Reuse protected Excel XML and CSV conventions. Produce legible PDF reports without publishing drawings. |
+| Independent QA and reviewers | Dedicated automated tests and read-only inspections after integration | Check field workflows, metadata, exports, privacy, performance, navigation, legacy projects and accessibility. |
+
+### Phase 5 verification
+
+The issue model, spreadsheet panel and report writers delivered their modules. The lead supplied navigation, forms and [session tests](tests/issues-session.spec.mjs). Independent authors delivered [field workflows](tests/issues-workflows.spec.mjs) and [report checks](tests/issues-reports.spec.mjs). Separate code and accessibility reviewers examined recovery, issue identity, delayed reports, private fields, mobile layout, keyboard operation and performance. See [verification evidence](PROGRESS.md).

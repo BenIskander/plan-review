@@ -1,4 +1,4 @@
-import { field } from "./review.js";
+import { type Cell, csvLine, sheetStart, workbook, xmlRow } from "./spreadsheet.js";
 import type { Group, Item, Measure, Row } from "./takeoff-types.js";
 
 // Leave room for integer cents and guard the precision of exported numbers.
@@ -203,7 +203,6 @@ export function summarize(rows: Row[]): Group[] {
   }));
 }
 
-type Cell = string | number;
 const columns = [
   "document",
   "page",
@@ -250,52 +249,12 @@ function details(row: Row): Cell[] {
   ];
 }
 
-// Keep each value on one physical line and remove characters invalid in XML.
-function printable(s: string) {
-  // biome-ignore lint/suspicious/noControlCharactersInRegex: spreadsheet exports exclude control characters.
-  return s.toWellFormed().replace(/[\x00-\x1f\ufffe\uffff]/g, " ");
-}
-
 export function takeoffCSV(rows: Row[]): string {
   const lines = [columns.join(",")];
   for (const row of rows) {
-    const values = details(row).map((cell) => field(printable(String(cell))));
-    lines.push(values.join(","));
+    lines.push(csvLine(details(row)));
   }
   return "\ufeff" + lines.join("\r\n") + "\r\n";
-}
-
-function xmlText(s: string) {
-  return printable(s).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
-}
-
-// SpreadsheetML 2003 has typed cells. All user text, including the construction
-// formula, is literal String data. No spreadsheet formula or external links.
-function xmlRow(values: Cell[], header = false) {
-  const cells = values.map((value, index) => {
-    const numeric = typeof value === "number";
-    const type = numeric ? "Number" : "String";
-    const style = header
-      ? ' ss:StyleID="Header"'
-      : index === values.length - 1
-        ? ' ss:StyleID="Cost"'
-        : "";
-    return (
-      "<Cell" +
-      style +
-      '><Data ss:Type="' +
-      type +
-      '">' +
-      (numeric ? String(value) : xmlText(value)) +
-      "</Data></Cell>"
-    );
-  });
-  return "<Row>" + cells.join("") + "</Row>";
-}
-
-function sheetStart(name: string, widths: number[], headers: string[]) {
-  const sizes = widths.map((w) => '<Column ss:Width="' + w + '"/>').join("");
-  return '<Worksheet ss:Name="' + name + '"><Table>' + sizes + xmlRow(headers, true);
 }
 
 export function takeoffWorkbook(rows: Row[]): Blob {
@@ -303,14 +262,7 @@ export function takeoffWorkbook(rows: Row[]): Blob {
   if (rows.length > 65535 || groups.length > 65534) {
     throw new Error("This takeoff exceeds the XML workbook row limit. Use CSV for the full list.");
   }
-  const xml = [
-    '<?xml version="1.0" encoding="UTF-8"?>',
-    '<?mso-application progid="Excel.Sheet"?>',
-    '<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">',
-    '<Styles><Style ss:ID="Header"><Font ss:Bold="1" ss:Color="#FFFFFF"/><Interior ss:Color="#21506B" ss:Pattern="Solid"/></Style>',
-    '<Style ss:ID="Cost"><NumberFormat ss:Format="#,##0.00"/></Style></Styles>',
-    sheetStart("Summary", [190, 95, 125, 140], ["name", "unit", "quantity", "extended_cost"]),
-  ];
+  const xml = [sheetStart("Summary", [190, 95, 125, 140], ["name", "unit", "quantity", "extended_cost"])];
   let total = 0;
   for (const group of groups) {
     total += cents(group.cost);
@@ -326,6 +278,5 @@ export function takeoffWorkbook(rows: Row[]): Blob {
     ),
   );
   for (const row of rows) xml.push(xmlRow(details(row)));
-  xml.push("</Table></Worksheet></Workbook>");
-  return new Blob(xml, { type: "application/vnd.ms-excel" });
+  return workbook(xml);
 }

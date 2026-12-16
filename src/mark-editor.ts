@@ -240,6 +240,24 @@ export class MarkEditor {
     this.level = 1;
     this.layout();
   }
+  // Frame a row's actual rotated geometry after the panel and page picker settle.
+  locate(mark: Mark) {
+    this.cancel();
+    this.layout();
+    const box = rotatedBounds(mark),
+      swap = this.angle % 180 !== 0;
+    const w = swap ? box.h : box.w,
+      h = swap ? box.w : box.h;
+    this.level = clamp(
+      (0.55 * Math.min(this.size.w / Math.max(1, w), this.size.h / Math.max(1, h))) / this.fitScale,
+      1,
+      16,
+    );
+    this.position();
+    const point = this.camera.transformPoint(center(box));
+    this.inset = { x: this.inset.x + this.mid.x - point.x, y: this.inset.y + this.mid.y - point.y };
+    this.position();
+  }
   rotate() {
     this.angle = (this.angle + 90) % 360;
     this.fit();

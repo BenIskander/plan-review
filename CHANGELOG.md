@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.6.0](https://github.com/BenIskander/plan-review/releases/tag/v0.6.0) · Markup and issue management
+
+- Open a register beneath the drawing. Configure columns, edit assignments and dates, save custom fields, price items, sort, filter, group and locate marks across sheets.
+- Track open and closed work with custom statuses, punch lists, comments, replies and interactive legends. Define building, area and room boundaries. Recalculate spatial associations when the drawing changes.
+- Export the filtered list to a multipage PDF, CSV or typed Excel XML workbook. Keep register details separate from drawing exports.
+- Support project format 4, preserve older projects during inspection and retain issued numbers after deletion. Protect unsaved drafts and cancel stale reports.
+
 ## [0.5.0](https://github.com/BenIskander/plan-review/releases/tag/v0.5.0) · Advanced measurements and takeoffs
 
 - Calibrate a drawing from a known length or preset. Define independent detail viewports. Refuse uncalibrated distances, ambiguous boundaries and incomplete circles.

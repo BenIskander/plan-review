@@ -91,6 +91,15 @@ All [24 Phase 4 acceptance checks](TESTING.md) have passing local evidence. Eigh
 - The extracted candidate passed 61 browser tests in each of Chromium, Chrome and Edge. All 92 [deployed files](https://beniskander.github.io/plan-review/) matched after normalizing text line endings. An initial signed-out test timed out waiting for the drawing at startup. Three new sessions loaded A-101 in 1,451–1,462 ms. A full two-worker rerun passed 61 of 61 without changes to the application, assertions or timeouts. The initial timeout’s cause is unconfirmed.
 - Anonymous HTTPS [download](https://github.com/BenIskander/plan-review/releases/download/v0.5.0/plan-review-v0.5.0.zip) and checksum matched SHA-256 `26123a7d29c48d149f38ded9a996630119d38380b027e324431eafdc350f1fec`. All 92 extracted files matched, and all 61 browser tests passed again. Both Windows launcher paths delivered working loopback URLs via an automated browser standing in for the desktop handoff. The estimates stay separate from exported drawing PDFs. Review material quantities, field dimensions, rates and precision warnings before ordering.
 
-## Resume · Phase 5
+## Phase 5 · v0.6.0 candidate
 
-Begin v0.6.0 on development/markup-issues with per-mark issue metadata, custom fields, status semantics, persistent IDs and page-space associations. Preserve v0.5.0 takeoffs and earlier payloads. Keep the live release available until every gate passes.
+All [22 Phase 5 criteria](TESTING.md) have passing local evidence. Three implementation specialists and four independent reviewers contributed across three concurrent slots. The lead integrated project storage, issue properties, discussion, sheet navigation and release tooling.
+
+- Windows clean install, lint, strict types, build, five Python tests and 146 browser executions across both local paths passed without retries. The 248-page fixture reached first frame in 430 ms and 425 ms respectively. Six viewport switches exercised touch interactions. Four viewport sizes passed keyboard checks. A physical tablet remains untested.
+- The 500-mark sample retained all entries over eight rapid reopenings. Through layout, median and 95th percentile times were 10.8 and 23.9 ms over ten register openings, 8.2 and 10.7 ms for 90 results page changes and 8.5 and 11.9 ms for filtering. This is a local synthetic measurement.
+- Independent readers verified multipage PDF continuation and typed spreadsheet reports. Two filtered punch items totaled $92.30. A 13-field edit changed the issue sheet label to A-101.B and total to $6.25 without changing the A-101 source. Layer visibility, shared boundaries and moving leaders were checked separately. Updated screenshots use fictional examples.
+- A saved v0.5.0 estimate still showed 30 ft at $5 per foot after upgrade. Inspecting the register retained format 3. The first report or edit committed stable numbers to format 4. Older viewers refused the newer data, stale writes stopped and all nine damaged records failed safely. Drawing PDFs excluded issue details. The [defect register](BUGS.md) documents corrections and retests.
+
+### Resume
+
+Verify packaging, CI, signed-out Pages, release, public ZIP and Windows launchers. Record all release gates before v0.7.0. Keep v0.5.0 available.

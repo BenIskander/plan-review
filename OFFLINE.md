@@ -23,6 +23,12 @@ flattened PDF first. Markup exports can retain original attachments and
 third-party annotations. Never rely on this workflow for redaction.
 Dimensions show paper points or your own label. No drawing scale is assumed.
 
+Use **Mark up → Issues** for assignments and punch lists. **Locate** zooms to
+the selected markup. Define rooms by editing an outline. Reports include every
+field and comment for all matching rows, even hidden columns. Filter carefully.
+Projects with issue data need v0.6.0 or later compatible viewers. Save a project
+to preserve the register and issue numbering. A drawing export omits this data.
+
 Use **Measure** (Q) for takeoffs. Choose **Set scale** and pick a known length
 or a printed full-size scale. Check another dimension. Add separate viewports
 for enlarged details and split any measurement that would cross a boundary.

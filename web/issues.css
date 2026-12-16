@@ -1,0 +1,353 @@
+#issueHost {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  border-top: 2px solid #7490ad;
+  background: white;
+  font-size: 12px;
+  color: #1a344f;
+  font-variant-numeric: tabular-nums;
+}
+#issueHost :is(.iBar, .iControls, .iLegend, .iKeys, .iFoot, .iReports, .iColumnBar) {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+#issueHost :is(.iBar, .iLegend, .iFoot, .iColumnBar) {
+  padding: 4px 10px;
+  border-bottom: 1px solid var(--line);
+  background: #f5f8fb;
+}
+#issueHost :is(.iControls, .iKeys, .iScroll, .iFields) {
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+#issueHost :is(.iControls, .iKeys) {
+  flex: 1;
+  white-space: nowrap;
+  overflow-y: hidden;
+}
+#issueHost .iControls > *,
+#issueHost .iKeys > * {
+  flex: none;
+}
+#issueHost :is(.iControls, .iKeys) strong {
+  padding-right: 5px;
+}
+#markDialog #issueHost button,
+#markDialog #issueHost select,
+#markDialog #iSearch {
+  font-size: 12px;
+  margin: 0;
+  height: 28px;
+  width: auto;
+  min-width: 0;
+  padding: 2px 7px;
+  border: 1px solid #bfcddd;
+  border-radius: 4px;
+  background: #fff;
+  color: #1b456f;
+}
+#markDialog #issueHost select {
+  max-width: 155px;
+  padding: 2px 4px;
+}
+#markDialog #iSearch {
+  width: clamp(140px, 15vw, 200px);
+  color: inherit;
+}
+#issueHost .iDivider {
+  height: 18px;
+  border-left: 1px solid #c1cddb;
+  margin: 0 3px;
+}
+#markDialog #issueHost :is(#iExpand, #iClose, #iNext, #iPrev) {
+  font-size: 18px;
+  width: 27px;
+  line-height: 1;
+  flex: none;
+}
+#markDialog #issueHost button:hover:not(:disabled) {
+  background: #ecf4fd;
+}
+#markDialog #issueHost button[aria-pressed="true"] {
+  background: #dceeff;
+  border-color: #8fb7e1;
+  color: #0c4d90;
+}
+#markDialog #issueHost :is(#iApplyColumns, #iExport) {
+  background: #135fae;
+  color: white;
+  border-color: #135fae;
+}
+#markDialog #issueHost :is(#iApplyColumns, #iExport):hover:not(:disabled) {
+  background: #0d4884;
+}
+#issueHost .iLegend {
+  background: white;
+  padding-block: 3px;
+}
+#issueHost .iLegend strong {
+  max-width: 22%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin-right: 4px;
+}
+#markDialog #issueHost .iKeys button {
+  height: 24px;
+  border-color: transparent;
+  background: #eef3f9;
+  font-weight: 400;
+  gap: 5px;
+  padding: 1px 6px;
+}
+#issueHost .iKeys button[aria-pressed="true"] b::after {
+  content: " ×";
+}
+#issueHost .iKey {
+  max-width: 175px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#issueHost .iDot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px #0003;
+  flex: none;
+}
+#issueHost .iScroll {
+  min-height: 0;
+  scroll-padding-top: 29px;
+  scroll-padding-left: 98px;
+}
+#iTable {
+  border-spacing: 0;
+  border-collapse: separate;
+  width: max-content;
+  min-width: 100%;
+  font-size: 12px;
+  line-height: 1.3;
+  text-align: left;
+}
+#iTable :is(td, th) {
+  height: 30px;
+  padding: 3px 8px;
+  border-right: 1px solid #e2e8ee;
+  border-bottom: 1px solid #e2e8ee;
+  max-width: 235px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#iTable td[data-field="description"] {
+  max-width: 310px;
+}
+#iTable td:is([data-field="number"], [data-field="sheet"]) {
+  font-weight: 600;
+  color: #1b456f;
+}
+#iTable thead th {
+  position: sticky;
+  top: 0;
+  background: #e8eff6;
+  color: #243e5c;
+  z-index: 2;
+  border-bottom: 1px solid #c4cfdb;
+  border-right: 1px solid #d5dfe9;
+  padding: 0;
+}
+#markDialog #iTable thead button {
+  display: block;
+  border: 0;
+  background: transparent;
+  width: 100%;
+  padding: 2px 8px;
+  text-align: left;
+  color: inherit;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#iTable thead th[aria-sort] {
+  background: #d9e8f8;
+  color: #0e509a;
+}
+#iTable thead button span {
+  margin-left: 4px;
+}
+#iTable tbody tr:nth-child(even) {
+  background: #f8fafd;
+}
+#iTable tbody tr:nth-child(odd) {
+  background: white;
+}
+#iTable tbody tr:hover {
+  background: #eef6ff;
+}
+#iTable tbody tr.iSelected {
+  background: #dceeff;
+}
+#iTable tbody tr.iSelected td.iFirst {
+  box-shadow: inset 3px 0 var(--blue);
+}
+#iTable .iFirst {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  width: 98px;
+  padding: 1px 6px;
+  border-right: 1px solid #c4cfdb;
+}
+#iTable thead .iFirst {
+  z-index: 3;
+}
+#iTable tbody .iFirst {
+  background: inherit;
+}
+#markDialog #iTable .iFirst button {
+  height: 24px;
+  font-size: 11.5px;
+  border: 0;
+  padding: 0 5px;
+  background: transparent;
+  color: #074f9e;
+}
+#markDialog #iTable .iFirst button:hover:not(:disabled) {
+  background: #cbe1f9;
+}
+#iTable .iPriority {
+  color: #973600;
+  font-weight: 600;
+}
+#iTable .iPunch {
+  color: #1e578b;
+  font-weight: 600;
+}
+#iTable .iNumeric {
+  text-align: right;
+}
+#iTable td[data-field="status"] {
+  padding-block: 0;
+}
+#markDialog #iTable .iStatus {
+  width: 124px;
+  height: 25px;
+  padding: 0 3px;
+  margin-left: 4px;
+  vertical-align: middle;
+  border-color: transparent;
+  background-color: transparent;
+  color: inherit;
+}
+#markDialog #iTable .iStatus:hover {
+  border-color: #b7cadd;
+  background: white;
+}
+#iTable tbody .iGroup {
+  background: #ecf3f9;
+  color: #193b5c;
+  padding-left: 12px;
+}
+#iTable tbody .iEmpty {
+  white-space: normal;
+  color: var(--muted);
+  padding: 14px;
+  max-width: 250px;
+}
+#issueHost .iFoot {
+  border-bottom: 0;
+  border-top: 1px solid var(--line);
+}
+#issueHost .iReports {
+  margin-left: auto;
+}
+#issueHost .iSummary {
+  color: #364c65;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#issueHost .iDrawer {
+  position: absolute;
+  z-index: 5;
+  inset: 0 0 0 auto;
+  width: min(550px, 100%);
+  background: white;
+  box-shadow: -3px 0 15px #203f6433;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+}
+#issueHost .iFields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+  align-content: start;
+  padding: 8px;
+  gap: 4px;
+}
+#issueHost .iColumnBar strong {
+  margin-right: auto;
+}
+#markDialog #issueHost .iFields label {
+  display: flex;
+  align-items: center;
+  padding: 6px;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+  min-width: 0;
+  font-weight: 400;
+}
+#issueHost .iFields label:hover {
+  background: #eef5ff;
+}
+#markDialog #issueHost input[type="checkbox"] {
+  flex: none;
+  margin-right: 7px;
+}
+#issueHost .iExportNotice {
+  color: #465b72;
+  font-size: 11.5px;
+  margin-right: 6px;
+  white-space: nowrap;
+}
+@media (max-width: 760px) {
+  #markDialog #issueHost .iFoot {
+    position: relative;
+    padding-bottom: 21px;
+  }
+  #issueHost .iExportNotice {
+    position: absolute;
+    bottom: 2px;
+    right: 6px;
+    margin: 0;
+    font-size: 11px;
+  }
+  #issueHost :is(.iBar, .iFoot, .iLegend, .iColumnBar) {
+    padding: 3px 5px;
+    gap: 3px;
+  }
+  #markDialog #issueHost #iFormat {
+    max-width: 78px;
+  }
+  #markDialog #issueHost .iColumnBar button {
+    padding-inline: 5px;
+  }
+  #markDialog #issueHost #iSearch {
+    width: 130px;
+  }
+  #issueHost .iSummary {
+    font-size: 11px;
+    overflow: auto;
+    scrollbar-width: none;
+    text-overflow: clip;
+  }
+  #issueHost .iFields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

@@ -1,3 +1,4 @@
+import { issueRegister } from "./issues.js";
 import { rotatedBounds } from "./mark-render.js";
 import type { Book } from "./session.js";
 import { el, btn } from "./viewer.js";
@@ -26,7 +27,9 @@ type ToolChoice = EditorState["tool"];
 type History = { past: PageMarks[]; future: PageMarks[] };
 const histories = new WeakMap<object, History>();
 
+let disposePrior: (() => void) | undefined;
 export function openMarkups(book: Book, initial: number, changed: () => void) {
+  disposePrior?.();
   const lifetime = new AbortController(),
     { signal } = lifetime;
   const events = (id: string, type: string, fn: () => void) =>
@@ -81,6 +84,35 @@ export function openMarkups(book: Book, initial: number, changed: () => void) {
     if (library().some((p) => p.id === id)) menu.value = id;
     button("Forget").disabled = !book.tab.library.some((p) => p.id === menu.value);
   };
+  const narrowIssues = matchMedia("(max-width:760px)");
+  narrowIssues.addEventListener(
+    "change",
+    (e) => {
+      if (e.matches && !el("issueHost").hidden) drawer(false);
+    },
+    { signal },
+  );
+  click("Issues", () => {
+    if (small() && el("issueHost").hidden) drawer(false);
+  });
+  const issues = issueRegister(
+    book,
+    {
+      changed: notify,
+      message: status,
+      selection: () => ({ page: sheet.page, ids: state.selected }),
+      locate: (page, mark) => {
+        if (sheet.page !== page) start(page - 1);
+        editor.cancel();
+        if (small()) drawer(false);
+        choose([mark.id]);
+        editor.locate(mark);
+        host.focus({ preventScroll: true });
+        host.scrollIntoView({ block: "nearest", inline: "nearest" });
+      },
+    },
+    signal,
+  );
   function draw() {
     const items = picked(),
       one = items[0],
@@ -161,6 +193,7 @@ export function openMarkups(book: Book, initial: number, changed: () => void) {
       !enabled || !layer.visible || layer.locked || items.every((m) => m.layer === layer.id);
     button("AddLayer").disabled = state.page.layers.length >= 64;
     editor.refresh();
+    issues.refresh();
   }
   function choose(ids: string[]) {
     const groups = new Set(
@@ -193,6 +226,7 @@ export function openMarkups(book: Book, initial: number, changed: () => void) {
     state.page = page;
     if (!page.layers.some((l) => l.id === state.layer)) state.layer = page.layers[0].id;
     sheet.marks = page;
+    issues.drawingChanged();
     choose(ids);
     notify();
     status("Edits in workspace · Save a project to keep changes. Exports include visible layers only.");
@@ -553,6 +587,7 @@ export function openMarkups(book: Book, initial: number, changed: () => void) {
   dial.addEventListener(
     "keydown",
     (e) => {
+      if (e.target instanceof Element && e.target.closest("#issueHost")) return;
       if (
         e.target instanceof HTMLInputElement ||
         e.target instanceof HTMLTextAreaElement ||
@@ -617,25 +652,41 @@ export function openMarkups(book: Book, initial: number, changed: () => void) {
     },
     { signal },
   );
+  const dispose = () => {
+    if (signal.aborted) return;
+    lifetime.abort();
+    exportJob?.abort();
+    downloadClear();
+    editor.dispose();
+    host.replaceChildren();
+    picker.replaceChildren();
+    field("Text").value = "";
+    field("File").value = "";
+    for (const id of ["List", "Library", "Layer"]) select(id).replaceChildren();
+    status("");
+    disposePrior = undefined;
+  };
+  disposePrior = dispose;
   dial.addEventListener(
     "close",
     () => {
-      lifetime.abort();
-      exportJob?.abort();
-      downloadClear();
-      editor.dispose();
-      host.replaceChildren();
-      picker.replaceChildren();
-      field("Text").value = "";
-      field("File").value = "";
-      for (const id of ["List", "Library", "Layer"]) select(id).replaceChildren();
-      status("");
+      if (!dial.open) dispose();
     },
-    { once: true },
+    { signal },
   );
   picker.replaceChildren(
     ...book.pages.map(
-      (s) => new Option("p. " + s.page + " · " + (s.label.id || s.title || "Unlabeled"), String(s.page)),
+      (s) =>
+        new Option(
+          "p. " +
+            s.page +
+            " · " +
+            ((!book.original && book.tab.decisions.get(s.page - 1)?.id) ||
+              s.label.id ||
+              s.title ||
+              "Unlabeled"),
+          String(s.page),
+        ),
     ),
   );
   picker.addEventListener("change", () => start(picker.selectedIndex), { signal });

@@ -17,6 +17,8 @@
     <link rel="stylesheet" href="./comparison.css" />
     <link rel="stylesheet" href="./markups.css" />
     <link rel="stylesheet" href="./takeoff.css" />
+    <link rel="stylesheet" href="./issues.css" />
+    <link rel="stylesheet" href="./issue-forms.css" />
     <script type="module" src="./main.js"></script>
   </head>
   <body>
@@ -280,8 +282,9 @@
       </div>
       <p>
         Save only on a trusted device. This browser profile will keep copies of the PDFs, register, OCR
-        text, bookmarks, review edits, alignment, markups and takeoffs. Other users of this profile and
-        pages on the same origin can access them. Use the offline build for sensitive projects.
+        text, bookmarks, review edits, alignment, markups, takeoffs, issue details and comments. Other
+        users of this profile and pages on the same origin can access them. Use the offline build for
+        sensitive projects.
       </p>
       <label>Project name<input id="projectName" maxlength="90" autocomplete="off" /></label>
       <button class="primary" id="saveProject">Save new project</button>
@@ -537,6 +540,13 @@
         <button id="mTurn">Rotate view</button>
         <label><input id="mSnap" type="checkbox" />Snap</label
         ><label><input id="mOrtho" type="checkbox" />Ortho</label> <span class="stretch"></span
+        ><button
+          id="mIssues"
+          aria-pressed="false"
+          aria-controls="issueHost"
+          title="Open the issue register for this PDF"
+        >
+          Issues</button
         ><button id="mProps" aria-pressed="true">Properties</button
         ><button class="primary" id="mDone">Done</button>
       </div>
@@ -628,8 +638,9 @@
           </details>
         </section>
       </div>
+      <section id="issueHost" hidden aria-label="Markup and issue register"></section>
       <div class="markFoot">
-        <span id="mMessage" role="status"></span>
+        <span id="mMessage" role="status"></span><button id="mStopIssues" hidden>Stop report</button>
         <div class="mExport">
           <span id="mScope"></span>
           <select id="mFormat" aria-label="Export format">

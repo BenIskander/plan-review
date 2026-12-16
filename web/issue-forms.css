@@ -1,0 +1,186 @@
+#markDialog[open]:has(#issueHost:not([hidden])) {
+  grid-template-rows: auto minmax(135px, 1fr) auto auto;
+  overflow-y: auto;
+}
+#issueHost {
+  height: clamp(215px, 38dvh, 520px);
+  min-width: 0;
+  overflow: hidden;
+}
+#issueHost.expanded {
+  height: clamp(255px, 62dvh, 900px);
+}
+#markDialog #mIssues[aria-pressed="true"] {
+  color: #fff;
+  background: var(--blue);
+}
+.issueModal {
+  width: min(785px, 96vw);
+  padding: 0;
+  overflow: hidden;
+  max-height: 94dvh;
+}
+.issueModal form {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  max-height: 94dvh;
+}
+.issueHeading,
+.issueFoot,
+.issueStatuses {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.issueHeading,
+.issueFoot {
+  padding: 12px 18px;
+  background: #f2f6fa;
+  border-bottom: 1px solid var(--line);
+}
+.issueHeading span {
+  color: var(--muted);
+  overflow-wrap: anywhere;
+  max-height: 38px;
+  overflow: auto;
+}
+.issueFoot {
+  border-top: 1px solid var(--line);
+  border-bottom: none;
+  justify-content: end;
+}
+.issueError {
+  color: #a92220;
+  flex: 1;
+  min-width: 90px;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+  max-height: 60px;
+  overflow: auto;
+}
+.issueBody {
+  padding: 0 18px 16px;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.issueBody h3 {
+  font-size: 13px;
+  letter-spacing: 0.03em;
+  color: #254c75;
+  margin: 14px 0 9px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid var(--line);
+}
+.issueGrid {
+  display: grid;
+  gap: 8px 12px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: end;
+}
+.issueBody label,
+.issueDates {
+  font-size: 12px;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.issueDates {
+  align-self: center;
+  color: #526579;
+}
+.issueDates:is(strong) {
+  font-size: 14px;
+  color: #176949;
+}
+.issueBody input,
+.issueBody select,
+.issueBody textarea {
+  font-size: 13px;
+  padding: 6px;
+  margin-top: 3px;
+  min-width: 0;
+}
+.issueBody input[type="color"] {
+  height: 32px;
+  padding: 3px;
+}
+.issueBody textarea {
+  resize: vertical;
+  display: block;
+}
+.issueGrid label.issueFlag {
+  align-self: center;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.issueFlag input[type="checkbox"] {
+  width: 15px;
+  height: 15px;
+  accent-color: var(--blue);
+  margin: 0;
+}
+.issueSpan2 {
+  grid-column: span 2;
+}
+.issueSpan3 {
+  grid-column: span 3;
+}
+.issueSpan4 {
+  grid-column: 1/-1;
+}
+.issueThread {
+  max-height: 220px;
+  overflow: auto;
+  margin-bottom: 12px;
+}
+.issueThread article {
+  margin: 5px 0;
+  padding: 8px 10px;
+  background: #f1f6fc;
+  overflow-wrap: anywhere;
+}
+.issueThread article p {
+  margin: 2px 0;
+  color: var(--navy);
+  white-space: pre-wrap;
+}
+.issueStatuses span {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  overflow-wrap: anywhere;
+  font-size: 12px;
+}
+.issueStatuses i {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+}
+.issueStatuses {
+  margin-bottom: 12px;
+}
+@media (max-width: 680px) {
+  .issueGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .issueSpan3 {
+    grid-column: span 2;
+  }
+  .issueBody {
+    padding: 0 10px 10px;
+  }
+  .issueFoot,
+  .issueHeading {
+    padding: 8px;
+  }
+  .issueHeading h2 {
+    font-size: 15px;
+  }
+  #markDialog[open]:has(#issueHost:not([hidden])) {
+    grid-template-rows: auto minmax(155px, 1fr) auto auto;
+  }
+  #issueHost {
+    height: max(255px, 42dvh);
+  }
+}

@@ -153,6 +153,35 @@ These 24 checks cover the active phase. Compare computed values with independent
 | T23 | Export an Excel-compatible workbook with typed cells, summaries and details. | Independent XML parser |
 | T24 | Preview recalculations, support undo and redo, preserve older projects and reopen estimates. | Recalibration, local recovery, cross-version check |
 
+## Phase 5 acceptance
+
+The following 22 checks use independent [field scenarios](tests/issues-workflows.spec.mjs), [report readers](tests/issues-reports.spec.mjs) and [project regressions](tests/issues-session.spec.mjs). Use synthetic markups only. Verify totals separately from the UI.
+
+| ID | Acceptance condition | Evidence |
+| --- | --- | --- |
+| I01 | Show the markup table below the drawing and keep selection across result pages. | 52 marks, 50 per results page |
+| I02 | Maintain non-reused numbers within each source PDF after export, undo and deletion. | First-export and project regressions |
+| I03 | Track source sheet number, title and explicit overrides. | Source isolation, original A-101 and corrected incoming A-129 |
+| I04 | Edit subject, description, author and retain creation and modification times. | Issue properties and exported details |
+| I05 | Retain contractor, bid category, specification section and location. | Trade filters and assignment checks |
+| I06 | Retain RFI and submittal references, priority and due date. | Reopened project, hidden field search and malformed date |
+| I07 | Calculate quantity times unit rate in USD with line rounding. | Typed totals and reference pricing |
+| I08 | Add custom fields, configure displayed columns and preserve the configuration. | Bid package, reset, duplicate field refusal |
+| I09 | Sort numeric values and reverse. | Three independent costs |
+| I10 | Filter and group rows across source pages. | Hidden layers, status, trade and page scope |
+| I11 | Search fields regardless of column visibility. | Hidden RFI search |
+| I12 | Add custom statuses with a color and an open or closed state. | Verified status, closed results |
+| I13 | Create a punch list and track open and closed work. | Multi-sheet punch and status filter |
+| I14 | Add comments and threaded replies with author and time. | Reopened discussion, Escape and unload guards |
+| I15 | Navigate to the source markup, including other sheets and dense result sets. | Locate, rotation, expanded state and short screens |
+| I16 | Reopen a filtered, multipage PDF issue report independently. | pypdf page, text, image and continuation checks |
+| I17 | Read protected Unicode CSV including discussion and pricing. | Independent CSV parser and long discussion |
+| I18 | Read typed Excel XML totals, detail and context. | XML parser, cost grouping and explicit oversize refusal |
+| I19 | Configure a custom legend, filter with it and reconcile totals. | Trade legend and exported grouping |
+| I20 | Define buildings, areas and rooms with markups. | Rectangles and concave polygon |
+| I21 | Recompute automatic space assignments after motion, rotation and layer visibility edits. | Shared wall, notch, arrow and hidden boundary |
+| I22 | Preserve earlier formats, draft text, accessibility and private issue data. | Upgrade, stale writer, canceled report, malformed records, keyboard, touch and drawing PDF checks |
+
 ## Field checks
 
 - **Superintendent, morning addendum.** Open Alder Court A-101. Confirm incoming page 2 against original page 5. Align at grid intersections A/1 and A/5 and verify D/1. Inspect the red and blue partition and door between Commons 102 and Storage 103 with Swipe and Changes. Compare another unchanged corner. Confirm that paper-point tolerance conveys no building scale or approval.

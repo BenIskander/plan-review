@@ -220,7 +220,11 @@ function describe() {
   btn("takeoff").classList.toggle("quantified", !!shown.takeoff);
   btn("markup").textContent = count ? "Markups (" + count + ")" : "Mark up";
   btn("markup").title =
-    "Mark up " + (activeMode() === "original" ? "original" : "incoming") + " p. " + shown.page + " (M)";
+    "Mark up " +
+    (activeMode() === "original" ? "original" : "incoming") +
+    " p. " +
+    shown.page +
+    " (M) · Open Issues in Mark up for assignments and punch lists";
   const { w, h } = dimensions(shown, direction());
   const inches = (n: number) => Number((n / 72).toFixed(2));
   el("size").textContent = inches(w) + " × " + inches(h) + " in";
@@ -402,6 +406,8 @@ function changed() {
 }
 const hasNotes = (tab: Tab) =>
   tab.dirty ||
+  !!tab.incomingIssues ||
+  !!tab.originalIssues ||
   tab.library.length > 0 ||
   [...tab.incoming, ...tab.original].some((p) => p.marks || p.takeoff) ||
   tab.original.some((p) => p.ocr || p.bookmark) ||
