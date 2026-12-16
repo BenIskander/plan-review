@@ -1,3 +1,4 @@
+import { validateVersions, type SetVersion } from "./control-history.js";
 import type { IssueBook, IssuePage } from "./issue-types.js";
 import { liveIssues, validateIssues } from "./issue-model.js";
 import type { PDFDocumentLoadingTask } from "pdfjs-dist";
@@ -9,7 +10,8 @@ import { importMarked } from "./mark-pdf.js";
 import { openDocument, type Sheet } from "./pdf.js";
 import { compare, readRegister, type Register, type Decision } from "./review.js";
 import { assess, type Registration } from "./geometry.js";
-export type Source = { incoming: File; original?: File; csv?: File; demo: boolean };
+export type IssuedIndex = { name: string; labels: { id: string; rev: string }[] };
+export type Source = { incoming: File; original?: File; csv?: File; demo: boolean; issued?: IssuedIndex };
 export type Tab = {
   original: Sheet[];
   incoming: Sheet[];
@@ -27,6 +29,7 @@ export type Tab = {
   library: Preset[];
   incomingIssues?: IssueBook;
   originalIssues?: IssueBook;
+  versions?: SetVersion[];
 };
 export type Book = { tab: Tab; original: boolean; name: string; pages: Sheet[]; file: File };
 export function books(tabs: Tab[]): Book[] {
@@ -71,6 +74,7 @@ function snapshot(t: Tab) {
   });
   return {
     source: t.source,
+    versions: t.versions,
     library: t.library,
     incomingIssues: t.incomingIssues ? liveIssues(t.incomingIssues, issuePages(t, false)) : undefined,
     originalIssues: t.originalIssues ? liveIssues(t.originalIssues, issuePages(t, true)) : undefined,
@@ -89,7 +93,7 @@ export type Project = {
   name: string;
   updated: number;
   revision?: string;
-  version: 1 | 2 | 3 | 4;
+  version: 1 | 2 | 3 | 4 | 5;
   active: number;
   tabs: Snapshot[];
 };
@@ -110,6 +114,40 @@ export async function readTab(
     }
     const original = base ? await open(base, "base") : [];
     const incoming = await open(file, "incoming");
+    // The printed title block does not change with a manual control label.
+    // Retain that decision, and require review where the two sources conflict.
+    if (source.issued !== undefined) {
+      const { name, labels } = source.issued;
+      const controlled = base ? original : incoming;
+      if (
+        typeof name !== "string" ||
+        !name.trim() ||
+        name.length > 80 ||
+        !Array.isArray(labels) ||
+        labels.length !== controlled.length
+      )
+        throw Error();
+      for (const [i, { id, rev }] of labels.entries()) {
+        if (
+          typeof id !== "string" ||
+          typeof rev !== "string" ||
+          id.length > 64 ||
+          rev.length > 32 ||
+          /\p{Cc}/u.test(id + rev)
+        )
+          throw Error();
+        const sheet = controlled[i],
+          read = sheet.label;
+        if (id !== read.id || rev !== read.rev) {
+          sheet.label = {
+            id,
+            rev,
+            status: "AMBIGUOUS",
+            reason: "Recorded index differs from printed ID or revision. Verify manually.",
+          };
+        }
+      }
+    }
     const result = compare(
       original.map((p) => p.label),
       incoming.map((p) => p.label),
@@ -155,6 +193,7 @@ export async function readTab(
       incoming.forEach((p, i) => {
         restore(p, saved.pages[i]);
       });
+      if (saved.versions !== undefined) tab.versions = validateVersions(saved.versions, tab);
       tab.lastBase = saved.lastBase;
       tab.lastIncoming = saved.lastIncoming;
       tab.showingBase = saved.showingBase;
@@ -227,7 +266,8 @@ export const recover = async (id: string) => {
     (project?.version !== 1 &&
       project?.version !== 2 &&
       project?.version !== 3 &&
-      project?.version !== 4) ||
+      project?.version !== 4 &&
+      project?.version !== 5) ||
     !project.tabs[project.active]
   )
     throw Error();
@@ -266,13 +306,15 @@ export async function save(id: string, name: string, tabs: Tab[], active: Tab, e
   const revision = crypto.randomUUID();
   const data: Project = {
     // Earlier viewers must refuse projects whose edits they would discard.
-    version: tabs.some((t) => t.incomingIssues || t.originalIssues)
-      ? 4
-      : tabs.some((t) => [...t.incoming, ...t.original].some((p) => p.takeoff))
-        ? 3
-        : tabs.some((t) => t.library.length || [...t.incoming, ...t.original].some((p) => p.marks))
-          ? 2
-          : 1,
+    version: tabs.some((t) => t.versions?.length || t.source.issued)
+      ? 5
+      : tabs.some((t) => t.incomingIssues || t.originalIssues)
+        ? 4
+        : tabs.some((t) => [...t.incoming, ...t.original].some((p) => p.takeoff))
+          ? 3
+          : tabs.some((t) => t.library.length || [...t.incoming, ...t.original].some((p) => p.marks))
+            ? 2
+            : 1,
     id,
     name,
     updated,

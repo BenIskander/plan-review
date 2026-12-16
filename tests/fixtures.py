@@ -1,9 +1,9 @@
 """Create original, fictional PDFs for browser checks. No external files."""
 from pathlib import Path
 
-from pypdf import PdfWriter
+from pypdf import PdfWriter, PdfReader
 from pypdf.annotations import Link
-from pypdf.generic import DecodedStreamObject, DictionaryObject, NameObject, RectangleObject
+from pypdf.generic import ArrayObject, DecodedStreamObject, DictionaryObject, NameObject, RectangleObject, TextStringObject
 
 OUT = Path(__file__).with_name("fixtures")
 OUT.mkdir(exist_ok=True)
@@ -119,3 +119,37 @@ page(linked, "D-001", 0)
 page(linked, "D-002", 1)
 linked.add_annotation(0, Link(rect=(120, 140, 170, 190), target_page_index=1))
 linked.write(OUT / "linked.pdf")
+
+# If a copy dropped the layer catalog, a hidden alternate would become visible.
+layered = PdfWriter()
+page(layered, "S-407", 2)
+layer = layered._add_object(DictionaryObject({
+    NameObject("/Type"): NameObject("/OCG"),
+    NameObject("/Name"): TextStringObject("Alder Court alternate")
+}))
+layered.root_object[NameObject("/OCProperties")] = DictionaryObject({
+    NameObject("/OCGs"): ArrayObject([layer]),
+    NameObject("/D"): DictionaryObject({
+        NameObject("/BaseState"): NameObject("/ON"),
+        NameObject("/OFF"): ArrayObject([layer]),
+        NameObject("/Order"): ArrayObject([layer]),
+    }),
+})
+sheet = layered.pages[0]
+sheet["/Resources"][NameObject("/Properties")] = DictionaryObject({NameObject("/ScopeAlternate"): layer})
+drawing = DecodedStreamObject()
+drawing.set_data(sheet.get_contents().get_data() + b"\n/OC /ScopeAlternate BDC 280 210 180 180 re f EMC")
+sheet.replace_contents(drawing)
+layered.write(OUT / "alternate.pdf")
+
+# Use only the fictional in-repository scan. Both documents have a scan
+# at a different index, beside a regular searchable sheet.
+scan = PdfReader(OUT.parents[1] / "samples" / "addendum.pdf").pages[4]
+for incoming in (False, True):
+    scans = PdfWriter()
+    if incoming:
+        scans.add_page(scan)
+    page(scans, "E-206", int(incoming))
+    if not incoming:
+        scans.add_page(scan)
+    scans.write(OUT / ("scans-next.pdf" if incoming else "scans-base.pdf"))

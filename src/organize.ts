@@ -25,7 +25,11 @@ export function parseRange(raw: string, count: number) {
 }
 
 type PDFLib = typeof import("pdf-lib");
-class UnsafeCopy extends Error {}
+class UnsafeCopy extends Error {
+  constructor(message = "The PDF contains linked page data that cannot be separated safely.") {
+    super("Export stopped. " + message);
+  }
+}
 
 // copyPages follows indirect references recursively. A link's destination or
 // even an annotation's /P backreference could embed an unselected sheet.
@@ -77,30 +81,57 @@ function verifyPages(doc: import("pdf-lib").PDFDocument, { PDFDict, PDFName }: P
   if (expected.size) throw new UnsafeCopy();
 }
 
-async function write(groups: Page[][]) {
-  const lib: PDFLib = await import(new URL("./vendor/pages.js", import.meta.url).href);
+// Both the page organizer and revision control assemble from immutable files.
+// Sharing the source cache across split outputs avoids parsing each PDF twice.
+export async function assemble(
+  group: { file: File; index: number }[],
+  lib: PDFLib,
+  signal?: AbortSignal,
+  sources = new Map<File, import("pdf-lib").PDFDocument>(),
+) {
   const { PDFDocument } = lib;
-  const sources = new Map<Book, import("pdf-lib").PDFDocument>();
-  for (const { book } of groups.flat())
-    if (!sources.has(book)) {
+  const doc = await PDFDocument.create();
+  const copies = new Map<File, ReturnType<typeof doc.getPages>>();
+  // Copy each source's selection together to share resources between pages.
+  for (const file of new Set(group.map((p) => p.file))) {
+    signal?.throwIfAborted();
+    let source = sources.get(file);
+    if (!source) {
       // Read the same clean drawing as the preview. The raw source may still
       // contain an editable stamp the user has since deleted or hidden.
-      const { data } = await importMarked(await book.file.arrayBuffer());
-      sources.set(book, await PDFDocument.load(data, { updateMetadata: false }));
+      const { data } = await importMarked(await file.arrayBuffer(), signal);
+      signal?.throwIfAborted();
+      source = await PDFDocument.load(data, { updateMetadata: false });
+      // Omitting the catalog layer state can expose hidden construction
+      // alternates. Do not assemble from optional-content sources.
+      if (source.catalog.has(lib.PDFName.of("OCProperties")))
+        throw new UnsafeCopy(
+          "This PDF has optional layers. Use a verified static copy with the intended layers visible.",
+        );
+      sources.set(file, source);
     }
+    signal?.throwIfAborted();
+    const indices = group.filter((p) => p.file === file).map((p) => p.index);
+    for (const index of new Set(indices)) preparePage(source.getPage(index), lib);
+    copies.set(file, (await doc.copyPages(source, indices)).reverse());
+  }
+  signal?.throwIfAborted();
+  for (const { file } of group) doc.addPage(copies.get(file)!.pop()!);
+  verifyPages(doc, lib);
+  return doc;
+}
+
+async function write(groups: Page[][]) {
+  const lib: PDFLib = await import(new URL("./vendor/pages.js", import.meta.url).href);
+  const sources = new Map<File, import("pdf-lib").PDFDocument>();
   const result: Blob[] = [];
   for (const group of groups) {
-    const doc = await PDFDocument.create();
-    // Batch repeated source pages to avoid embedding the same resources per page.
-    const copies = new Map<Book, ReturnType<typeof doc.getPages>>();
-    for (const book of new Set(group.map((p) => p.book))) {
-      const indices = group.filter((p) => p.book === book).map((p) => p.index);
-      const sourceDoc = sources.get(book)!;
-      for (const index of new Set(indices)) preparePage(sourceDoc.getPage(index), lib);
-      copies.set(book, (await doc.copyPages(sourceDoc, indices)).reverse());
-    }
-    for (const { book } of group) doc.addPage(copies.get(book)!.pop()!);
-    verifyPages(doc, lib);
+    const doc = await assemble(
+      group.map(({ book, index }) => ({ file: book.file, index })),
+      lib,
+      undefined,
+      sources,
+    );
     const bytes = await doc.save();
     result.push(new Blob([new Uint8Array(bytes)], { type: "application/pdf" }));
   }
@@ -248,7 +279,7 @@ export function organize(books: Book[], active: Book, current: number) {
     } catch (error) {
       status.textContent =
         error instanceof UnsafeCopy
-          ? "Export stopped. The PDF contains linked page data that cannot be separated safely."
+          ? error.message
           : "Unable to create this PDF. Check the source files. Originals are unchanged.";
     } finally {
       working = dialog.inert = false;

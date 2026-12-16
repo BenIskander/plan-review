@@ -15,6 +15,16 @@ closing Compare. Its filters are temporary. Never scale a comparison report.
 Inspect the result before issuing it. Stop the server with Ctrl+C. No npm install,
 internet connection or account is needed after setup.
 
+Use **Control** (D) for slip sheets, addenda, construction change directives,
+batch OCR and batch comparisons. Resolve every highlighted match. Preview and
+check the generated drawing index, blue reference links, stamp positions and any
+transferred marks. Record the version and download the current set, index and
+superseded sheets. Project format 5 preserves recorded copies and reviewed labels.
+Use **History → Revise this set** to build on a recorded version. Imported PDFs
+read printed text again. Saving in Projects uses browser storage. Download backups.
+Pages and Control require static PDFs without optional content layers. Check
+alternate scopes in the originating program before making a static copy.
+
 Use **Mark up** (M) to add comments and graphics on the current sheet.
 Choose **Export PDF** for the full source PDF with visible Plan Review layers.
 Choose editable stamps for further work or flatten markups for a static copy.

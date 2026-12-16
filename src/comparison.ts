@@ -170,7 +170,7 @@ function evidence(page: ComparisonPage, pair: RasterPair, r: Analysis): Comparis
   };
 }
 
-export function openComparison(tab: Tab, initial: number, align: (index: number) => void) {
+export function openComparison(tab: Tab, initial: number, align: (index: number) => void, all = false) {
   let current: { pair: RasterPair; result: Analysis; page: ComparisonPage } | undefined;
   let cache: { index: number; pair: RasterPair } | undefined;
   let job: AbortController | undefined,
@@ -375,7 +375,8 @@ export function openComparison(tab: Tab, initial: number, align: (index: number)
     ),
   );
   sheet.selectedIndex = initial;
-  sheet.disabled = fieldset.disabled = input("batch").checked = input("batch").disabled = false;
+  sheet.disabled = fieldset.disabled = input("batch").disabled = false;
+  input("batch").checked = all;
   btn("cancelExport").hidden = true;
   sheet.onchange = () => {
     cache = undefined;

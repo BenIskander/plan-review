@@ -1,11 +1,3 @@
-#libraryBar {
-  padding-inline: 5px;
-  gap: 0;
-}
-#libraryBar button {
-  padding-inline: 4px;
-  font-size: 11.5px;
-}
 #compare {
   color: var(--blue);
 }

@@ -19,6 +19,7 @@
     <link rel="stylesheet" href="./takeoff.css" />
     <link rel="stylesheet" href="./issues.css" />
     <link rel="stylesheet" href="./issue-forms.css" />
+    <link rel="stylesheet" href="./control.css" />
     <script type="module" src="./main.js"></script>
   </head>
   <body>
@@ -57,6 +58,7 @@
           <button id="pagesTool" title="Organize, merge or split PDFs">Pages</button>
           <button id="split" title="Synchronized split view">Split</button>
           <button id="compare" title="Inspect changes and export comparisons" disabled>Compare</button>
+          <button id="control" title="Document control (D)" aria-label="Document control">Control</button>
         </div>
         <nav aria-label="Document set">
           <button id="base" disabled><span>Bid set</span><b>0</b></button>
@@ -282,9 +284,9 @@
       </div>
       <p>
         Save only on a trusted device. This browser profile will keep copies of the PDFs, register, OCR
-        text, bookmarks, review edits, alignment, markups, takeoffs, issue details and comments. Other
-        users of this profile and pages on the same origin can access them. Use the offline build for
-        sensitive projects.
+        text, bookmarks, review edits, alignment, markups, takeoffs, issue details, comments and recorded
+        drawing versions. Other users of this profile and pages on the same origin can access them. Use
+        the offline build for sensitive projects.
       </p>
       <label>Project name<input id="projectName" maxlength="90" autocomplete="off" /></label>
       <button class="primary" id="saveProject">Save new project</button>
@@ -315,6 +317,178 @@
       </div>
       <p id="readNote" role="status"></p>
       <div id="hits"></div>
+    </dialog>
+    <dialog id="dc" aria-labelledby="dcTitle">
+      <div class="dcHead">
+        <h2 id="dcTitle">Document control</h2>
+        <span id="dcSource"></span><span class="stretch"></span><button id="dcClose">Close</button>
+      </div>
+      <div id="dcModes" role="group" aria-label="Document control views">
+        <button id="dcSetup">Slip sheet</button>
+        <button id="dcVersions">History</button>
+        <button id="dcRead">Batch OCR</button>
+        <button id="dcCompare" title="Open Compare using the page pairs from Review">
+          Batch compare ↗
+        </button>
+      </div>
+      <div id="dcBody">
+        <section id="dcPlan" class="dcPane">
+          <div class="dcTableSide">
+            <div class="dcRow">
+              <h3>Incoming sheets</h3>
+              <span id="dcStats"></span><span class="stretch"></span
+              ><button id="dcSkip" title="Skip only the rows still marked Review">Skip unresolved</button>
+            </div>
+            <p id="dcHint">
+              Start from this tab’s sources. To build on a recorded version, choose Revise this set in
+              History. Editing a label resets the match.
+            </p>
+            <div class="dcScroll" tabindex="0" aria-label="Incoming sheets">
+              <table aria-describedby="dcHint">
+                <thead>
+                  <tr>
+                    <th>Page</th>
+                    <th>Sheet ID</th>
+                    <th>Rev</th>
+                    <th>Action · original page</th>
+                    <th>Source check</th>
+                  </tr>
+                </thead>
+                <tbody id="dcRows"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="dcOptions">
+            <h3>Issue details</h3>
+            <div class="dcPair">
+              <label
+                >Type<select id="dcKind">
+                  <option>Drawing set</option>
+                  <option>Addendum</option>
+                  <option value="CCD">CCD · Change directive</option>
+                </select></label
+              >
+              <label
+                >Number<input id="dcNumber" placeholder="e.g. 02" maxlength="48" autocomplete="off"
+              /></label>
+            </div>
+            <label>Issue date<input id="dcDate" type="date" /></label>
+            <label
+              >Scope<input
+                id="dcScope"
+                maxlength="200"
+                placeholder="e.g. West wing coordination"
+                autocomplete="off"
+            /></label>
+            <h3>Output options</h3>
+            <label id="dcCarry"
+              >Transfer original markups<select id="dcTransfer">
+                <option value="off">Keep in superseded copy only</option>
+                <option value="aligned">Use verified alignment</option>
+                <option value="paper">Same paper positions · verify visually</option>
+              </select></label
+            >
+            <label
+              >Stamp on all current pages<input
+                id="dcStamp"
+                maxlength="48"
+                autocomplete="off"
+                placeholder="Optional · e.g. FOR REVIEW"
+            /></label>
+            <label><input id="dcLabels" type="checkbox" checked /> Label pages by sheet ID</label>
+            <label
+              ><input id="dcLinks" type="checkbox" checked /> Link sheet, detail and section
+              references</label
+            >
+            <label><input id="dcFlatten" type="checkbox" /> Flatten visible Plan Review markups</label>
+            <p id="dcNotice">
+              New files only. Replaced originals get a SUPERSEDED stamp. Existing links are removed. Check
+              for stamp overlap. Labels do not change printed title blocks. Hidden Plan Review layers,
+              takeoffs and issue records stay in the project.
+            </p>
+          </div>
+        </section>
+        <section id="dcInspect" class="dcPane" hidden>
+          <div id="dcDrawing">
+            <div class="dcRow">
+              <select id="dcView" aria-label="Preview file"></select>
+              <button id="dcPrev" aria-label="Previous preview page">‹</button>
+              <select id="dcPage" aria-label="Preview page"></select>
+              <button id="dcNext" aria-label="Next preview page">›</button>
+              <button id="dcZoom" aria-pressed="false">Enlarge</button>
+              <button id="dcReturn" hidden>Return to link</button>
+            </div>
+            <div id="dcPaper" tabindex="0" aria-label="Output drawing preview"></div>
+          </div>
+          <div class="dcOptions">
+            <h3 id="dcSummary"></h3>
+            <p id="dcScopeText"></p>
+            <div id="dcFiles" class="dcRow"></div>
+            <div id="dcWarnings" role="region" aria-label="Issue warnings" tabindex="-1"></div>
+            <details id="dcLinkDetails">
+              <summary id="dcLinkSummary"></summary>
+              <div id="dcLinkList"></div>
+            </details>
+            <h3>Drawing index</h3>
+            <div id="dcIndex"></div>
+          </div>
+        </section>
+        <section id="dcHistory" class="dcPane" hidden>
+          <div class="dcRow">
+            <h3>Version history</h3>
+            <div class="stretch"></div>
+            <div id="dcLog"></div>
+          </div>
+          <p>
+            Recorded versions keep separate PDF copies for this tab. Use Projects to save them in this
+            browser. Download backups before clearing site data.
+          </p>
+          <div id="dcEntries"></div>
+        </section>
+        <section id="dcOcr" class="dcPane" hidden>
+          <div class="dcRow">
+            <h3>Local English OCR</h3>
+            <select id="dcOcrSource" aria-label="OCR documents">
+              <option value="incoming">Incoming</option>
+              <option value="original">Original</option>
+              <option value="both">Both documents</option>
+            </select>
+            <select id="dcOcrFilter" aria-label="OCR filter">
+              <option value="scan">Without searchable text</option>
+              <option value="all">All pages</option>
+            </select>
+            <span class="stretch"></span><button id="dcOcrPick">Select all</button
+            ><button id="dcOcrClear">Clear</button>
+          </div>
+          <p>
+            Check the pages, run OCR, then review and apply the results to Find. This updates the project
+            search index only. Sheet IDs and source PDF files stay unchanged.
+          </p>
+          <div class="dcScroll" tabindex="0" aria-label="OCR results">
+            <table>
+              <thead>
+                <tr>
+                  <th>Use</th>
+                  <th>Source</th>
+                  <th>Sheet</th>
+                  <th>Recognition preview</th>
+                </tr>
+              </thead>
+              <tbody id="dcOcrRows"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+      <div class="dcFoot">
+        <div id="dcStatus" role="status" aria-live="polite"></div>
+        <button id="dcProblems" aria-controls="dcWarnings" hidden></button>
+        <button id="dcCancel" hidden>Cancel</button>
+        <button id="dcBack" hidden>Back</button>
+        <button id="dcBuild" class="primary">Preview set</button>
+        <button id="dcRecord" class="primary" hidden>Record version</button>
+        <button id="dcRecognize" class="primary" hidden>Run OCR</button>
+        <button id="dcApply" class="primary" hidden>Apply selected</button>
+      </div>
     </dialog>
     <dialog id="organizer" class="wide" aria-labelledby="pagesTitle">
       <div class="dialogTitle">

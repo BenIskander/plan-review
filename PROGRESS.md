@@ -106,6 +106,22 @@ All [22 Phase 5 criteria](TESTING.md) have passing local evidence. Three impleme
 - The extracted candidate passed 73 browser checks in each of Chromium, Chrome and Edge. The [live app](https://beniskander.github.io/plan-review/) matched all 101 files after normalizing text line endings and passed 73 signed-out browser tests.
 - The anonymous [ZIP download](https://github.com/BenIskander/plan-review/releases/download/v0.6.0/plan-review-v0.6.0.zip) matched the published checksum `bb7d33bff4f48dee0353a611978f1d6e8c0f221b2ce74790da428e829cabeea2` and all 101 files. The downloaded build passed the same 73 tests. Both Windows launcher paths passed with a test browser receiving the generated loopback URL. Physical tablets and desktop Excel were not tested. Use CSV or XML when exact searchable non-Latin text is needed. Reports include all fields and comments of matching rows.
 
-## Resume · Phase 6
+## Phase 6 · v0.7.0 candidate
 
-Begin v0.7.0 batch processing and document control on development/document-control. Start with a non-destructive revision plan and explicit handling of ambiguous and conflicting sheet identities. Reuse the organizer, markup, comparison and OCR modules. Keep v0.6.0 available until every gate passes.
+The previous stable build is v0.6.0. This candidate implements all 17 [document control checks](TESTING.md) on the development/document-control branch. See the [defect register](BUGS.md) for corrections and [tasks](TASKS.md) for responsibilities.
+
+### Engineering and inspection
+
+- Nine native specialists worked in waves of up to three. Revision planning, PDF assembly and spatial references used separate modules. Independent geometry, PDF and construction engineers wrote tests. Privacy, interaction and distribution reviewers examined recovery, rendered outputs, performance, mobile controls, documentation and package readiness. The lead handled integration, interactive preview, versioning, OCR and publication.
+- Matching now holds controlled labels that conflict with printed title blocks. A hidden alternate reproduced on an assembled PDF led to a safe refusal for optional-content catalogs. Delayed recognition no longer overwrites an approved result. Repeated Escape and a native close now release old tasks and handlers before a new tab can issue drawings. See PR-39 through PR-46.
+- Independent geometry checks across 3,240 cases (6,480 endpoints) measured a maximum error of 1.53 × 10⁻¹² paper points. Independent PDF inspection checked reordered output, labels, exact destinations and decoded editable and flattened appearances.
+- On a Windows development build in Chromium at 1440 × 900, five previews of 240 current sheets and one superseded page took a median 839.4 ms to show the first canvas. Fifteen distributed jumps took a median 27.6 ms. Eight open/close cycles left no detached preview canvases. Main-thread post-collection JavaScript heap measured 6.87 MB after the first close and 7.21 MB after the eighth. This is a local observation, excluding GPU and worker memory.
+- Compatibility includes payload versions 1–5. Use a static drawing when exporting a layered CAD source. Controlled labels travel through internal versions and projects. PDF imports alone read the printed title block. Scans need manual review. Preserve independent backups.
+
+### Candidate verification
+
+All 17 acceptance rows passed locally. The clean Windows build passed installation with lifecycle scripts disabled, five Python reference checks, lint, strict type checks, fixture generation and 180 Chromium executions (90 scenarios at both paths). The 248-page fixture reached its first frame in 443 and 432 ms. The production dependency audit reported no known vulnerabilities. No new runtime packages were introduced. The output audit checked 119 tracked files and 110 build files including worker, license and sample hashes.
+
+### Resume · distribution
+
+Verify the extracted ZIP on Chromium, Chrome and Edge, then follow gates 9–12. Do not start the next phase before verifying the deployment and anonymous download.

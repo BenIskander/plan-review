@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.7.0](https://github.com/BenIskander/plan-review/releases/tag/v0.7.0) · Batch processing and document control
+
+- Review higher revisions, resolve ambiguous sheets and issue a new set with a separate stamped archive. Transfer visible markups using a verified fit or deliberate equal-paper placement.
+- Label, stamp, link and flatten multiple sheets. Inspect generated PDF links and navigation before recording. Run English OCR across documents and select results for Find.
+- Record drawing versions, addenda and construction change directives. Export drawing indexes and a combined log. Use a recorded PDF as the next original. Keep corrected labels with derived tabs and format 5 projects.
+- Protect approved OCR from stale workers, release canceled previews and refuse PDF assembly when an optional layer catalog could change the visible scope.
+
 ## [0.6.0](https://github.com/BenIskander/plan-review/releases/tag/v0.6.0) · Markup and issue management
 
 - Open a register beneath the drawing. Configure columns, edit assignments and dates, save custom fields, price items, sort, filter, group and locate marks across sheets.

@@ -11,8 +11,10 @@ import {
   type Revision,
   type Book,
   type Project,
+  type IssuedIndex,
   type Tab,
 } from "./session.js";
+import { control } from "./control.js";
 import { find } from "./find.js";
 import { split } from "./split.js";
 import { organize } from "./organize.js";
@@ -105,7 +107,7 @@ btn("full").onclick = async () => {
 btn("help").onclick = () =>
   note(
     "Drawing controls",
-    "Drag to pan. Scroll or pinch to zoom. Double-click to enlarge or fit.\n\n← / →    Previous / next sheet\n+ / −    Zoom in / out\nF    Fit sheet\nW    Fit width\nT    Rotate clockwise\nA    Align a pair (two references plus one independent check)\nR    Zoom to revision or select area\nM    Mark up\nQ    Measure and estimate\nI    Toggle index\nEsc    Close or fit\n\nAlign with widely spaced fixed landmarks. In either pane, click or press Enter at center, then use arrows to adjust by 0.1 pt (Shift for 1 pt).\n\nChanges compares pixels on aligned pages. Review each difference against the issued dimensions, notes and revision history.",
+    "Drag to pan. Scroll or pinch to zoom. Double-click to enlarge or fit.\n\n← / →    Previous / next sheet\n+ / −    Zoom in / out\nF    Fit sheet\nW    Fit width\nT    Rotate clockwise\nA    Align a pair (two references plus one independent check)\nR    Zoom to revision or select area\nM    Mark up\nQ    Measure and estimate\nD    Document control\nI    Toggle index\nEsc    Close or fit\n\nAlign with widely spaced fixed landmarks. In either pane, click or press Enter at center, then use arrows to adjust by 0.1 pt (Shift for 1 pt).\n\nChanges compares pixels on aligned pages. Review each difference against the issued dimensions, notes and revision history.",
   );
 for (const button of document.querySelectorAll<HTMLElement>("[data-close]")) {
   button.onclick = () => {
@@ -406,6 +408,7 @@ function changed() {
 }
 const hasNotes = (tab: Tab) =>
   tab.dirty ||
+  !!tab.versions?.length ||
   !!tab.incomingIssues ||
   !!tab.originalIssues ||
   tab.library.length > 0 ||
@@ -484,6 +487,7 @@ async function open(
   csv?: File,
   append = false,
   saved?: Project,
+  issued?: IssuedIndex,
 ) {
   if (loading) return;
   if (!append && atRisk() && !confirm("Replace this workspace and discard unsaved changes?")) return;
@@ -512,6 +516,7 @@ async function open(
       : files.map((incoming, i) => ({
           incoming,
           original: i ? undefined : base,
+          issued: i ? undefined : issued,
           csv: i ? undefined : csv,
           demo,
         }));
@@ -669,15 +674,34 @@ btn("split").onclick = () => {
   if (!showingBase && pair !== null) split(allBooks(), data.original[pair], pages()[selected]);
   else split(allBooks(), pages()[selected]);
 };
-btn("compare").onclick = () => {
-  if (!data || loading || !data.original.length) return;
-  openComparison(data, lastIncoming, (index) => {
-    lastIncoming = index;
-    showSet(false);
-    if (narrow.matches) drawer(false);
-    btn("align").click();
-  });
+btn("control").onclick = () => {
+  if (!data || loading) return;
+  control(
+    data,
+    changed,
+    (v, file) =>
+      void open(false, [file ?? v.current], file ? v.current : undefined, undefined, true, undefined, {
+        name: v.kind + " " + v.number,
+        labels: v.index.map(({ id, rev }) => ({ id, rev })),
+      }),
+    () => compareAll(true),
+  );
 };
+btn("compare").onclick = () => compareAll(false);
+function compareAll(batch: boolean) {
+  if (!data || loading || !data.original.length) return;
+  openComparison(
+    data,
+    lastIncoming,
+    (index) => {
+      lastIncoming = index;
+      showSet(false);
+      if (narrow.matches) drawer(false);
+      btn("align").click();
+    },
+    batch,
+  );
+}
 btn("bookmark").onclick = () => {
   if (!data) return;
   const p = pages()[selected];
@@ -890,6 +914,7 @@ document.addEventListener("keydown", (e) => {
     a: () => btn("align").click(),
     m: () => btn("markup").click(),
     q: () => btn("takeoff").click(),
+    d: () => btn("control").click(),
     i: () => btn("drawer").click(),
     r: () => btn("focus").click(),
     "?": () => btn("help").click(),

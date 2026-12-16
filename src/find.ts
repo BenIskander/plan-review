@@ -10,7 +10,7 @@ let running: Sheet | undefined;
 let refresh: ((source: Sheet, message: string) => void) | undefined;
 
 // The OCR worker receives a bounded bitmap. Never trust its output as an ID.
-async function recognize(page: Sheet) {
+export async function recognize(page: Sheet, signal = new AbortController().signal) {
   const scale = Math.min(
     4,
     3400 / Math.max(page.width, page.height),
@@ -19,18 +19,22 @@ async function recognize(page: Sheet) {
   const canvas = await raster(
     page,
     { scale, w: page.width * scale, h: page.height * scale, x: 0, y: 0, angle: 0 },
-    new AbortController().signal,
+    signal,
   );
   const image = await new Promise<Blob>((resolve, reject) => {
     canvas.toBlob((blob) => (blob ? resolve(blob) : reject(Error())), "image/png");
   });
   // Own the OCR worker tree even when Tesseract cannot return an initialization
   // handle (for example, interrupted model downloads or missing language data).
+  signal.throwIfAborted();
   const worker = new Worker(new URL("./ocr.js", import.meta.url), { type: "module" });
   let timer: number | undefined;
+  let stop: () => void;
   try {
     return await new Promise<string>((resolve, reject) => {
       const fail = () => reject(Error());
+      stop = fail;
+      signal.addEventListener("abort", stop, { once: true });
       timer = window.setTimeout(fail, 120000);
       worker.onerror = worker.onmessageerror = fail;
       worker.onmessage = ({ data }) => (typeof data === "string" ? resolve(data) : fail());
@@ -38,6 +42,7 @@ async function recognize(page: Sheet) {
     });
   } finally {
     clearTimeout(timer);
+    signal.removeEventListener("abort", stop!);
     worker.terminate();
   }
 }
@@ -160,15 +165,20 @@ export function find(
   btn("ocr").onclick = async () => {
     if (running) return;
     running = page;
+    const previous = page.ocr;
     btn("ocr").disabled = true;
     note.textContent = "Reading page…";
     let result = "OCR unavailable. Check the local language files or try a smaller page.";
     try {
-      page.ocr = await recognize(page);
-      save();
-      result = page.ocr
-        ? "OCR · Check against the drawing. " + page.ocr.slice(0, 220)
-        : "No text recognized. Check the scan manually.";
+      const text = await recognize(page);
+      if (page.ocr !== previous) result = "Newer OCR was applied. The earlier result was discarded.";
+      else if (!text.trim())
+        result = "No text recognized. Existing text preserved. Check the scan manually.";
+      else {
+        page.ocr = text;
+        save();
+        result = "OCR · Check against the drawing. " + text.slice(0, 220);
+      }
     } catch {
       // Keep the previous text searchable if a second attempt failed.
     } finally {

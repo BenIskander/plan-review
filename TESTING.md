@@ -182,6 +182,30 @@ The following 22 checks use independent [field scenarios](tests/issues-workflows
 | I21 | Recompute automatic space assignments after motion, rotation and layer visibility edits. | Shared wall, notch, arrow and hidden boundary |
 | I22 | Preserve earlier formats, draft text, accessibility and private issue data. | Upgrade, stale writer, canceled report, malformed records, keyboard, touch and drawing PDF checks |
 
+## Phase 6 acceptance
+
+Score each of these 17 requirements once. Apply the [project gates](RELEASE_CHECKLIST.md) separately. Run the [field](tests/control-field.spec.mjs), [revision geometry](tests/control-plan.spec.mjs), [PDF](tests/control-pdf.spec.mjs) and [session](tests/control-session.spec.mjs) suites alongside all earlier tests. Use both deployment paths.
+
+| ID | Behavior required | Verification |
+| --- | --- | --- |
+| D01 | Batch link sheet references within an issued set. | Reopen PDF with pypdf. Inspect destination references and hit rectangles, jump from the G-001 index and restore the preview. |
+| D02 | Resolve detail and section links. | Unique named and short references, duplicate headings, missing sheets, crop offsets, page rotations and UserUnit. |
+| D03 | Slip multiple revisions into their original slots and append new sheets. | Reverse order replacements, omitted page with a source link, index order, original file hashes and exact page-object count. |
+| D04 | Suggest only safe revised matches. | Stale IDs, duplicates, mismatched register, manual corrections, holds, same target twice and 240-sheet action selector. |
+| D05 | Stamp only replaced originals as superseded. | Independent archive content, stream and geometry checks. |
+| D06 | Transfer visible markups. | Known registration with scale, rotation, paper and layer conflicts, explicit equal-paper positions, edge rejection, editable reopening and independent appearance comparison. |
+| D07 | Maintain revision history. | Number, date, scope, old and new revision, replacement position, skipped incoming and spreadsheet-safe CSV. |
+| D08 | Manage separate versions. | Exact file bytes after reload, corrected-label chaining, saved project upgrades, filename collisions, close races and isolation between tabs. |
+| D09 | Record addenda. | Issue an Alder Court replacement and addition. Inspect archived output and version log. |
+| D10 | Record construction change directives. | Separate CCD for the same tab with scope, date, issue number and retained PDFs. |
+| D11 | Apply batch PDF page labels. | Reopen PageLabels with independent parser, verify optional removal and override behavior. |
+| D12 | Stamp current sheets. | Reopen selected pages with rotated crops and alternate user units. Disable stamping and repeat. |
+| D13 | Batch OCR. | Cancel and retry two real example scans in different files. Apply one result. Confirm delayed and blank attempts preserve the approved result. |
+| D14 | Batch export without altering sources. | Current and superseded PDFs plus indexes after preview, skipped sheets excluded, optional CAD layers blocked. |
+| D15 | Batch flatten visible Plan Review markups. | Compare decoded original stamp appearances with flattened image hashes across current and archive. Recheck original drawings. |
+| D16 | Compare incoming sheets in a batch. | Open Compare with all pages selected. Verify skipped duplicate entries and actual comparison output in the existing comparison suite. |
+| D17 | Generate an automatic drawing index. | Check the selectable preview and CSV against actual sheet order, revisions, mark transfers and link totals. |
+
 ## Field checks
 
 - **Superintendent, morning addendum.** Open Alder Court A-101. Confirm incoming page 2 against original page 5. Align at grid intersections A/1 and A/5 and verify D/1. Inspect the red and blue partition and door between Commons 102 and Storage 103 with Swipe and Changes. Compare another unchanged corner. Confirm that paper-point tolerance conveys no building scale or approval.

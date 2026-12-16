@@ -78,3 +78,19 @@ Published v0.6.0 after all 22 criteria and 12 release gates passed. The [contrac
 ### Phase 5 verification
 
 The issue model, spreadsheet panel and report writers delivered their modules. The lead supplied navigation, forms and [session tests](tests/issues-session.spec.mjs). Independent authors delivered [field workflows](tests/issues-workflows.spec.mjs) and [report checks](tests/issues-reports.spec.mjs). Separate code and accessibility reviewers examined recovery, issue identity, delayed reports, private fields, mobile layout, keyboard operation and performance. See [verification evidence](PROGRESS.md).
+
+## Phase 6 · Document control
+
+Active on development/document-control. Keep v0.6.0 live during development. One writer per file. All row and link indexes are zero-based in the [contracts](src/control-types.ts). PDF coordinates use the raw PDF page space. No specialist publishes.
+
+| Owner | Scope | Dependency and acceptance |
+| --- | --- | --- |
+| Lead | Contracts, controls, history, storage, OCR, comparison integration, UI, documentation and release | Preview every plan and output. Keep the source files and previous projects intact. |
+| Revision planner | src/control-plan.ts | Shared contracts and existing review data. Require explicit decisions on ambiguous sheets and validate transferable markups. |
+| PDF engineer | src/control-pdf.ts and PDF helpers in src/organize.ts and src/mark-pdf.ts | Output a new labeled set and stamped superseded archive. Preserve only intended sheets and visible marks. |
+| Reference engineer | src/control-links.ts | Derive safe internal links for unique sheet, detail and section targets. Show unresolved references. |
+| Independent QA and reviewers | Dedicated tests and separate inspection after integration | Exercise the full construction workflow, privacy, output, geometry, recovery and performance. |
+
+### Phase 6 verification
+
+Separate contributors delivered [planning](src/control-plan.ts), [PDF output](src/control-pdf.ts) and [reference detection](src/control-links.ts). The lead integrated the planner, OCR, session format, recorded files, comparison handoff and interactive preview. Independent testers authored the [geometry](tests/control-plan.spec.mjs), [construction](tests/control-field.spec.mjs) and [output](tests/control-pdf.spec.mjs) suites. Separate privacy and interaction reviewers verified corrections to labels, visibility, matching, canceled workers, focus, mobile navigation and lifecycle issues. The lead added [session tests](tests/control-session.spec.mjs).

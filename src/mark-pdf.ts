@@ -169,12 +169,13 @@ async function detach(doc: PDFDocument, lib: Lib, signal?: AbortSignal) {
   return { pages, changed };
 }
 
-export async function importMarked(data: ArrayBuffer) {
+export async function importMarked(data: ArrayBuffer, signal?: AbortSignal) {
+  signal?.throwIfAborted();
   const unchanged = { data, pages: new Map<number, PageMarks>() };
   if (!hasMarks(data)) return unchanged;
   const lib = await library();
   const doc = await lib.PDFDocument.load(data, { updateMetadata: false });
-  const { pages, changed } = await detach(doc, lib);
+  const { pages, changed } = await detach(doc, lib, signal);
   const pruned = prune(doc, lib);
   if (!changed && !pruned) return unchanged;
   const bytes = await doc.save({ updateFieldAppearances: false });
@@ -273,39 +274,57 @@ async function stamp(page: PDFPage, mark: Mark, layer: Layer, rect: number[], im
 }
 
 // Isolate page-local edits even when a PDF shares an array or resources.
-function prepare(page: PDFPage, editable: boolean, lib: Lib) {
+export function isolatePage(page: PDFPage, annotations: boolean, lib: Lib) {
   const { PDFArray, PDFName } = lib;
   const key = PDFName.of;
   const node = page.node;
-  if (editable) {
+  if (annotations) {
     node.set(key("Annots"), node.Annots()?.clone() ?? node.context.obj([]));
     return;
   }
   const content = node.Contents();
   if (content instanceof PDFArray) node.set(key("Contents"), content.clone());
   const resources = node.Resources()?.clone() ?? node.context.obj({});
-  const images = resources.lookup(key("XObject"));
-  if (images instanceof lib.PDFDict) resources.set(key("XObject"), images.clone());
+  for (const name of ["XObject", "Font", "ExtGState"]) {
+    const entry = resources.lookup(key(name));
+    if (entry instanceof lib.PDFDict) resources.set(key(name), entry.clone());
+  }
   node.set(key("Resources"), resources);
 }
 
 export async function exportMarked(file: File, pages: Sheet[], editable: boolean, signal: AbortSignal) {
   signal.throwIfAborted();
+  // Unlike slip-sheeting, this path edits an existing PDF in source order.
+  const ordered = pages.slice().sort((a, b) => a.page - b.page);
+  if (ordered.some((sheet, index) => sheet.page !== index + 1)) throw Error("Source page mismatch.");
   const lib = await library();
   const bytes = await file.arrayBuffer();
   const doc = await lib.PDFDocument.load(bytes, { updateMetadata: false });
-  if (doc.getPageCount() !== pages.length) throw Error("Page count mismatch.");
   if (hasMarks(bytes)) await detach(doc, lib, signal);
+  return saveMarked(doc, ordered, editable, signal, lib);
+}
+
+// Sheets are supplied in output order. Always read the source viewport using
+// the original page number, even for a reordered or slip-sheeted output set.
+export async function saveMarked(
+  doc: PDFDocument,
+  pages: Sheet[],
+  editable: boolean,
+  signal: AbortSignal,
+  lib: Lib,
+  finalize?: () => Promise<void>,
+) {
+  if (doc.getPageCount() !== pages.length) throw Error("Page count mismatch.");
   let size = 0;
-  for (const sheet of pages) {
+  for (const [index, sheet] of pages.entries()) {
     signal.throwIfAborted();
     if (!sheet.marks?.marks.length) continue;
-    const page = doc.getPage(sheet.page - 1);
+    const page = doc.getPage(index);
     const { marks, layers } = validatePage(sheet.marks);
     const visible = new Map(layers.filter((l) => l.visible).map((l) => [l.id, l]));
     const proxy = await sheet.doc.getPage(sheet.page);
     const viewport = proxy.getViewport({ scale: 1 });
-    prepare(page, editable, lib);
+    isolatePage(page, editable, lib);
     for (const mark of marks) {
       const layer = visible.get(mark.layer);
       if (!layer) continue;
@@ -331,6 +350,8 @@ export async function exportMarked(file: File, pages: Sheet[], editable: boolean
         throw Error("Markup export too large. Reduce image sizes or export fewer layers.");
     }
   }
+  signal.throwIfAborted();
+  await finalize?.();
   signal.throwIfAborted();
   prune(doc, lib);
   const result = await doc.save({ updateFieldAppearances: false });
