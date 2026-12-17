@@ -176,3 +176,15 @@ Published v0.12.0 after all 12 integration criteria and all 12 release gates pas
 | Accessibility specialist | tests/integration-access.spec.mjs | Independent visual, keyboard, touch and assistive semantics review. Recheck PR-72. |
 | Independent code reviewer | tests/integration-save.spec.mjs, otherwise read only | Recheck PR-74, review tests, coordination and all integration changes. |
 | Documentation specialist | FIELD-GUIDE.md | Rehearse setup, issue and recovery with the example drawings. Check statements against the actual interface. |
+
+## Phase 12 · Production readiness
+
+Active on development/production-readiness after verified v0.12.0. Complete [eight production criteria](TESTING.md#phase-12-acceptance) and all 12 release gates.
+
+| Owner | Exclusive files | Acceptance and dependencies | Status |
+| --- | --- | --- | --- |
+| Installation engineer | install.mjs, Install.cmd, Start.cmd, tests/install.spec.mjs | Install the complete static package into a dedicated directory, preserve existing versions and projects and verify that the installed viewer launches. No administrator access or registry changes. Coordinate build manifest additions with the lead. | Implemented, six targeted checks and independent manifest-change review passed. Distribution checks pending. |
+| Documentation engineer | README.md, OFFLINE.md, FIELD-GUIDE.md, CONTRIBUTING.md | Document actual install, upgrade, recovery, supported browser and measurement workflows and retained limits. Rehearse against the product. | Guides updated, 54 links and installed-copy rehearsal passed. |
+| Independent product QA | tests/production.spec.mjs, otherwise read only | Check the previous phase evidence and user requirements. Verify version, offline guide and installed field workflows independently. Report missing functionality and defects. | Earlier 200 criteria audited. Six focused checks passed across three engines. |
+| Lead | src/main.ts, web/index.html, web/workspace.css, scripts/build.mjs, scripts/guide.mjs and release records | Integrate visible version and offline field guide, audit prior phase requirements, run validation, direct independent review and publish. | Implemented. Full verification and publication pending. |
+| Independent production reviewer | Read only | Review installation, guide rendering, build and Help for correctness and preservation of private files. | PR-82 independently corrected and rechecked. No further blocker found. |

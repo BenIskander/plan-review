@@ -84,6 +84,8 @@ Critical and high defects block release. A correction remains open until an inde
 | PR-78 | Medium | Keyboard project saves could lose focus and leave the result below the visible area on short screens. | Restore Save when focus is lost and reveal the result. Independent keyboard checks passed blank names, successful saves and quota errors in Chromium, Firefox and WebKit. Closed. |
 | PR-79 | High | If a user closed Projects and edited during a delayed failed first save, a queued edit could create a copy the application reported as unsaved. | Only an explicit save may create a project. Independent tests with and without a previous save confirmed warnings, recovery of both edited pages and no unrequested copy in three engines. Closed. |
 | PR-80 | Low | A synchronous index write failure could produce a page error when the transaction rolled back. | Abort within the index callback. Independent tests observed zero partial projects, recent entries or page errors in three engines. Closed. |
+| PR-81 | Medium | In WebKit, closing the field guide and Help after a pointer click could leave focus on the hidden notice dialog. | Focus the Help invoker before opening its dialog. Independent pointer and keyboard checks passed on Chromium, Firefox and WebKit, including closing a guide popup. Closed. |
+| PR-82 | Medium | Changing the extracted source manifest during installation could activate a copy missing a newly listed file. | Parse and hash the same manifest bytes. The independent mutation probe now aborts before activation, preserving the prior pointer, note and all ten previous file hashes. Closed. |
 
 ## Scope limits
 

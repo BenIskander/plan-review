@@ -340,3 +340,18 @@ Each row is required once. Exercise the original feature suites with the integra
 | T10 | Privacy and security | Review local storage, network boundaries, document handling, dependency audit, malformed inputs, exported data and optional host authorization. |
 | T11 | User guide | Rehearse setup, review, recovery, handoffs and troubleshooting with a fictional set. Include offline access to guidance. |
 | T12 | Developer guide | Verify build, test and diagnostics instructions and describe architecture, compatibility and contribution procedures. |
+
+## Phase 12 acceptance
+
+Count eight criteria. The prior 200 criteria remain required and their release evidence stays in [progress](PROGRESS.md). Production acceptance and the 12 release gates are separate.
+
+| ID | Coverage | Acceptance |
+| --- | --- | --- |
+| P01 | Phase audit | Independently review every previous phase, evidence and limitations. Resolve any missing core workflow or open critical or high defect before v1.0.0. |
+| P02 | Installation and upgrade | Install into a dedicated directory without system permission changes. Reinstall safely, preserve earlier versions and arbitrary existing files, launch the result and retain browser projects at the same address. |
+| P03 | Offline guidance | Confirm the version and maintainer in the viewer, open an accessible offline field guide and follow its workflow without network access. |
+| P04 | Field acceptance | Run the original construction handoffs from the installed package. Confirm originals, measurements, revision copies, reports and saved work. Keep private decisions separate. |
+| P05 | Reliability | Repeat full tests at both paths, clean builds, Python, type checks, lint, browser compatibility and host checks. Independently review production changes. |
+| P06 | Documentation | Verify installation, recovery, upgrade, troubleshooting, developer guidance, attribution, license and documented product limits. Include user documentation in the package. |
+| P07 | Publication | Verify the release, deployment, current version, installer download, checksums and anonymous installation. Keep earlier downloads available. |
+| P08 | Continuity | Record evidence, limits, versions and the next priority. Prepare a private release recap. Check user feedback after publication and resolve new defects in subsequent releases. |

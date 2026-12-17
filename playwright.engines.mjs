@@ -5,6 +5,8 @@ import base from "./playwright.config.mjs";
 // matrix (including CDP touch emulation) intact in the normal suite.
 const workflows = [
   "Alder Court · exact CSV",
+  "Production ·",
+  "Install · launch the actual viewer",
   "A-101 · real pixel differences",
   "Alignment · cropped, rotated",
   "Management · scanned text",

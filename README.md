@@ -1,8 +1,12 @@
 # Plan Review
 
-**Compare construction drawings before distributing an addendum.** Open the original set and the incoming PDF, find a revised sheet, then follow a moved wall or door across both versions. Keep a record of every incoming page, including duplicates and scans that still need a person to identify them.
+**Review construction PDFs from comparison through the issued set.** Open original and incoming drawings, verify alignment, add markups, calibrate takeoffs, track issues and prepare a checked drawing packet. Keep a record of every incoming page, including duplicates and scans that need a person to identify them.
 
-[Open the live viewer](https://beniskander.github.io/plan-review/) · [Download the offline build](https://github.com/BenIskander/plan-review/releases/tag/v0.12.0) · [Offline instructions](OFFLINE.md) · [Field guide](FIELD-GUIDE.md)
+[Open the live viewer](https://beniskander.github.io/plan-review/) · [Download the offline package](https://github.com/BenIskander/plan-review/releases/tag/v1.0.0) · [Offline instructions](OFFLINE.md) · [Field guide](FIELD-GUIDE.md)
+
+Use **Workspace settings → Shortcuts** or press **?** to open **Drawing controls** for the application version, maintainer and **Open field guide**. The guide works offline from the downloaded package.
+
+![Application version and offline field guide in Drawing controls](docs/help.png)
 
 ![A-101 Changes view showing the previous partition in red and the revised partition in blue between Commons 102 and Storage 103](docs/a101-comparison.png)
 
@@ -120,7 +124,7 @@ Press **M** or choose **Mark up** below the sheet list. The page picker stays wi
 6. **Export PDF** includes all pages of the selected PDF and only visible Plan Review layers. Choose **Editable stamps** to reopen marks here or **Flatten markups** to draw them permanently into a new copy. Click **Download** before closing the editor. Both outputs use transparent raster appearances up to approximately four megapixels per mark. Editable output carries the mark data, including image bytes and text. Verify the file in a separate viewer. Edited or rewritten native stamps may remain visible without Plan Review editing controls.
 7. **Pages** uses the clean drawing without editable Plan Review marks. To assemble a package with markups, open your flattened output first. Other annotations and attachments can remain in exported PDFs. Never use flattening, hidden layers or extraction for redaction. Retain the original PDFs and an independent backup.
 
-Recorded versions and tabs derived from them require v0.7.0 or later and use project format 5. Otherwise the highest applicable format wins. Issue registers require 4, takeoffs require 3, markups and custom tools require 2, and basic projects use 1. This version reads all five formats. Older viewers reject newer projects to protect edits.
+This version reads project formats 1–6. Basic projects use format 1, markups and custom tools 2, takeoffs 3, issue registers 4, and recorded drawing history 5. Working tabs opened from recorded issues use format 6, as do saves when browser storage rejects native PDF files. Format 6 requires v0.12.0 or later and additional memory. Keep a compatible viewer available when upgrading. Older viewers reject formats they cannot preserve.
 
 ## Track issues and punch work
 
@@ -206,7 +210,11 @@ Press **V** or choose **Find → Visual search**. To practice, download the fict
 
 ## Run offline on Windows
 
-Install Node.js 24.15 or later once. Download the release ZIP named **plan-review-v0.12.0.zip**, extract the whole folder and double-click **Start.cmd**. Keep the console open. The launcher starts a loopback server on port 48737 by default and opens the viewer. Close it with Ctrl+C. The downloaded build includes the application, PDF.js worker, supporting resources, drawings and notices. No package installation or account is required for the extracted build.
+Install Node.js 24.15 or later separately. Download **plan-review-v1.0.0.zip** and compare its SHA-256 with **SHA256SUMS.txt** from the same release, then extract the whole folder. Double-click **Start.cmd** for portable use. Keep the console open and stop the server with Ctrl+C. The launcher normally uses `http://127.0.0.1:48737/`.
+
+For a dedicated installation, run **Install.cmd** from the extracted folder. The installer copies the complete application into a version directory and creates **Start-Plan-Review.cmd** at the installation root. It needs no administrator access. Node remains a separate prerequisite. See [installation and upgrades](OFFLINE.md#install-a-copy) for locations, custom directories and other systems.
+
+Wait for **Saved** before an upgrade or reload. Stop the previous server and reopen with the same browser profile and address, including the port, to recover projects. Application files and browser projects have separate storage. Keep verified drawings and exports as backups. The package includes the PDF worker, English OCR resources, fictional drawings, offline guide and license notices. Running it requires no npm install, internet connection or account.
 
 ## What happens to your files
 
@@ -259,7 +267,7 @@ The [five reference tests](samples/test_check_set.py) cover the supplied set and
 
 ## Roadmap
 
-The integration phase checks the workflows together. Production release requires verification of the application, offline package, public deployment and documentation. See the [phase roadmap](ROADMAP.md), [changelog](CHANGELOG.md) and [development record](PROGRESS.md) for remaining work and release requirements.
+Production verification covers the construction workflows, installation, recovery, offline guidance, browser checks and public downloads. See the [phase roadmap](ROADMAP.md), [changelog](CHANGELOG.md) and [development record](PROGRESS.md) for completed work, current verification and remaining limitations. Reports of reproducible problems can guide subsequent releases. Use fictional or cleared examples when sharing a report.
 
 Developers can start with the [developer guide](CONTRIBUTING.md), [architecture](ARCHITECTURE.md), [test guide](TESTING.md) and [release checklist](RELEASE_CHECKLIST.md).
 

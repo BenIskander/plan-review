@@ -256,6 +256,29 @@ The interrupted run was excluded. The fresh Windows run passed a clean installat
 - The source audit checked 199 tracked files and 154 built assets. The extracted ZIP passed both host scripts, its Windows launcher and all 177 scenarios in each of Chromium, Chrome and Edge. The independent Firefox and WebKit matrix passed 66 checks. Pages deployment 8617320503 matched all 154 files after normalizing text line endings. The signed-out [live application](https://beniskander.github.io/plan-review/) passed 177 scenarios. The large-set exercise retained the bookmarked thumbnail, saved the last sheet and restored E-240 and the A-001 bookmark with no script errors, external requests or uploads. The first probe read the prior heading during loading. Waiting for the expected sheet and unlocked workspace corrected that probe.
 - The anonymous [download](https://github.com/BenIskander/plan-review/releases/download/v0.12.0/plan-review-v0.12.0.zip) matched SHA-256 7f5bf5fe89cd31db30be467903ab6026b2054002e0121c7658dbb316c4a96298, all 154 files and the checksum file. The downloaded application passed 177 scenarios, both host checks and two launcher tests with a test browser receiving the local address. The field guide was present. Physical touch devices, screen readers, desktop Excel, hard-copy printing, actual default browser handoff and real jobsite accuracy remain unverified. Format 6 projects require v0.12.0 or later and additional memory.
 
-## Resume · Phase 12
+## Phase 12 · v1.0.0 candidate
 
-Begin v1.0.0 production readiness on development/production-readiness. Read AGENTS.md and all eight linked records, check branches, public releases, issues, CI and the live demo. Define acceptance criteria and file ownership before editing. Assign independent installation, documentation and construction QA. Make the downloaded package straightforward to install and upgrade without losing browser projects. Verify every earlier phase and all 12 release gates before tagging v1.0.0. Leave existing releases available.
+Work on development/production-readiness starts from the verified v0.12.0 record b9d55a6. The public release remains v0.12.0. [Eight production criteria](TESTING.md#phase-12-acceptance) and [all release gates](RELEASE_CHECKLIST.md) must pass before declaring v1.0.0.
+
+- The independent product reviewer checked all 200 earlier criteria and the original requirements, all 12 existing annotated tags and the ancestry and phase commit records. No missing core workflow or open critical or high defect was found in that audit.
+- The installation engineer owns the optional installer, Start.cmd and isolated tests. It will copy the complete manifest into a version directory, preserve earlier files and change only its own current-version pointer. No account, security, startup or registry changes are involved. Node.js 24.15 or later is a separate prerequisite.
+- The documentation engineer updated installation, upgrade, recovery, formats 1–6 and supported workflows in the four guides. Stable application rehearsals and 54 relative links passed. New installer and rendered-guide rehearsals are pending.
+- The lead added a build version, maintainer and field-guide link in Drawing controls. The build renders the field and offline guides into browser-readable pages without scripts or external assets. Lint and strict types passed. The product reviewer has two separate browser scenarios ready for integration.
+
+### Production inspections
+
+The installation engineer implemented six targeted cases, including an actual installed viewer and a simulated version-label upgrade at the same origin. The original version files and saved project were preserved. Windows default installation under an isolated local app data folder, custom relative installation and batch launch with spaces passed. The POSIX shell launcher will be exercised by the Linux suite.
+
+The independent reviewer found a changing-manifest case that could activate an incomplete copy. Parsing and checksum now use a single read. The original mutation probe refused activation, retaining the selected version, note and ten prior asset hashes. Interrupted copying and retry, guide escaping, table semantics, links and unsupported URL handling passed. These checks used synthetic files.
+
+The product reviewer reproduced invisible focus after a pointer-opened Help and guide popup in WebKit. Focusing the Help invoker before showModal corrected it. Pointer and keyboard regressions and the two private field workflows passed six executions across Chromium, Firefox and WebKit. The installed copy matched all 158 build files. Independent pypdf checks found the exported cloud on A-101 page 2 and no private REF-080 review note in any object or stream. Guide pages made no foreign requests.
+
+The lead inspected the rendered Help and guides. An axe-core scan reported zero violations under the selected WCAG rules on these three views. This does not certify accessibility. Version and field-guide access appear before the shortcut list, including the dark theme. A Windows rebuild initially hit a folder lock because a QA server held dist as its working directory. Close owned test servers before rebuilding. A complete rebuild restored all output before subsequent verification.
+
+### Candidate verification
+
+The clean Windows installation passed five Python cases, lint, strict types, build, fixtures, both host checks, a production audit with no known vulnerabilities and 370 automated executions at root and prefix. First frame on the 248-page fixture took 414 and 449 ms. The independent Firefox and WebKit matrix passed all 72 checks. Private logs are retained outside Git. No phase is published until the distribution gates pass.
+
+### Resume · distribution
+
+Finish the clean whole suite, independent engine checks and installed package validation. Audit the source, original hashes, notices and built files. Test the immutable ZIP, Windows and POSIX launch paths, hosted demo, version, guides and anonymous installer download under all release gates. No remaining critical or high defect was found in independent inspections. Do not publish until the complete result is recorded.

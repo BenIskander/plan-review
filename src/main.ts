@@ -91,6 +91,7 @@ function status(r: Review) {
 function note(heading: string, text: string) {
   el("noticeTitle").textContent = heading;
   el("noticeText").textContent = text;
+  el("about").hidden = true;
   dialog("notice").showModal();
 }
 const workspaceUI = installWorkspace();
@@ -103,11 +104,21 @@ btn("full").onclick = async () => {
     note("Full screen unavailable", "Use your browser’s full screen command.");
   }
 };
-btn("help").onclick = () =>
+btn("help").onclick = () => {
+  // Give native dialog focus restoration an explicit, visible invoker.
+  // WebKit does not focus a pointer-clicked button before its click handler.
+  btn("help").focus({ preventScroll: true });
   note(
     "Drawing controls",
     "Drag to pan. Scroll or pinch to zoom. Double-click to enlarge or fit.\n\n← / →    Previous / next sheet\n+ / −    Zoom in / out\nF    Fit sheet\nW    Fit width\nT    Rotate clockwise\nA    Align a pair (two references plus one independent check)\nR    Zoom to revision or select area\nM    Mark up\nQ    Measure and estimate\nD    Document control\nV    Visual search\nN    Document insights\nJ    Review room\nI    Toggle index\nP    Sheet properties\nShift+W    Workspace settings\nShift+F10    Context menu\nCtrl/Cmd+S    Save project\nEsc    Close or fit\n\nAlign with widely spaced fixed landmarks. In either pane, click or press Enter at center, then use arrows to adjust by 0.1 pt (Shift for 1 pt).\n\nChanges compares pixels on aligned pages. Review each difference against the issued dimensions, notes and revision history.",
   );
+  const version = document.querySelector<HTMLMetaElement>('meta[name="application-version"]')!.content;
+  el("version").textContent =
+    "Plan Review v" +
+    version +
+    " · Maintained by Ben Iskander. MIT license. Includes AI-generated contributions.";
+  el("about").hidden = false;
+};
 for (const button of document.querySelectorAll<HTMLElement>("[data-close]")) {
   button.onclick = () => {
     if (!loading) button.closest("dialog")!.close();

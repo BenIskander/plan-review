@@ -2,6 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <meta name="application-version" content="__PLAN_REVIEW_VERSION__" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light" />
     <meta
@@ -9,7 +10,7 @@
       content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data: blob:; worker-src 'self' blob:; connect-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'"
     />
     <meta name="referrer" content="no-referrer" />
-    <title>Plan Review · Drawing comparison</title>
+    <title>Plan Review · Construction documents</title>
     <link rel="icon" href="./mark.svg" />
     <link rel="stylesheet" href="./app.css" />
     <link rel="stylesheet" href="./alignment.css" />
@@ -418,6 +419,10 @@
       <div class="dialogTitle">
         <h2 id="noticeTitle"></h2>
         <button class="icon" data-close data-icon="close" aria-label="Close"></button>
+      </div>
+      <div id="about" hidden>
+        <p id="version"></p>
+        <a id="fieldGuide" href="./guide.html" target="_blank" rel="noopener">Open field guide</a>
       </div>
       <p id="noticeText"></p>
     </dialog>

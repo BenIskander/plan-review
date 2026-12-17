@@ -4,7 +4,9 @@ Work through two handoffs on the fictional Alder Court Learning Center. First, f
 
 ## Start with a clean set
 
-Extract the entire ZIP. With Node.js 24.15 or later installed, double-click **Start.cmd** on Windows or run `node serve.mjs` from the extracted folder. Keep the console open. Use a trusted browser profile and keep personal documents and downloads outside the installation folder. See [offline setup and private hosting](OFFLINE.md) for launch options.
+Extract the entire ZIP and install Node.js 24.15 or later separately. On Windows, double-click **Start.cmd** for portable use or **Install.cmd** to create a dedicated copy and launcher. On other systems, use `node install.mjs` or run `node serve.mjs` from the extracted folder. Keep the server console open. See [offline setup and private hosting](OFFLINE.md) for locations and launch options. Keep personal documents and downloads outside the application folders and use a trusted browser profile.
+
+Press **?** for **Drawing controls**. Check the displayed application version and maintainer before starting. **Open field guide** opens these exercises in the browser, including offline. Installed launchers default to port 48737. Portable `node serve.mjs` uses 4173 unless configured. Reopen saved work with its original browser profile and address, including the port.
 
 The viewer opens **A-101**. Press **I** to toggle the sheet index, **P** for sheet properties and **Shift+W** for workspace settings. Drag to pan, scroll or pinch to zoom, press **F** to fit, **W** for width and **T** to rotate the view. Right-click or long-press for local actions. Use **?** for shortcuts.
 
@@ -55,12 +57,19 @@ Start a fresh set after saving. Open `samples/symbols-a.pdf`, `samples/coordinat
 3. On MEP-301 press **V**. Drag tightly around the valve beside the Wet Lab sink, including its handle. Use **Sample page**, 87% similarity, **As drawn** and **Same size**. Choose **Search drawings**. Check for three matching valves and inspect the different Storage symbol. Review misses and reject lookalikes. Across multiple PDFs, check for duplicate revisions.
 4. Name the accepted group, select **Both · separate copies** and choose **Add counts**. This includes accepted matches outside the current filter. **Export CSV** before leaving with **Done**. Edit converted circles and takeoff counts separately. In **Measure**, apply a sample unit price of $145.25 to each of three counts. Check the $435.75 total. Choose **Done**, save this project separately and wait for **Saved** before closing.
 
+## Upgrade without losing the workspace
+
+Finish downloads and wait for **Saved**, then stop the server with Ctrl+C. Extract the new release into a separate folder. Run its installer with the same installation directory or start its portable copy. Keep the previous application version until the new copy reopens your saved project and verified exports. The installer preserves older version directories and leaves browser projects in place. Existing changed files or an unrecognized installation directory can stop installation. Keep those files and select another dedicated directory if necessary.
+
+A project opened with a newer viewer may save a newer format. Formats 1–6 are supported here. Format 6 needs v0.12.0 or later. Browser storage still belongs to the same profile and origin. Moving the app between directories does not move that storage. Retain source PDFs, issued sets, quantity reports and separate insight JSON files outside the installation.
+
 ## If something goes wrong
 
 | Symptom | Next action |
 | --- | --- |
-| Blank viewer or missing worker | Extract the complete package again. Open the printed loopback URL. Opening index.html directly can block workers. |
+| Blank viewer or missing worker | Check Node.js 24.15 or later and extract the complete package again. Open the printed loopback URL. Opening index.html directly can block workers. |
 | Misaligned sheets or uncertain quantity | Check the file, revision, crop, rotation and fixed landmarks. Verify a second known dimension. Escalate an unresolved mismatch before use. |
 | Missing project | Check the original browser profile, site and port. Browser cleanup can remove saved data. Formats 1–5 remain readable. Working tabs opened from a recorded issue use format 6, as do saves when a browser cannot store PDF files directly. Format 6 stores the file bytes and requires v0.12.0 or later and extra memory. |
 | Save failed or another tab changed the project | Keep the current tab open. Export work, check storage space and save a new named copy. Verify the new copy before closing. Avoid simultaneous edits to the same saved project. |
 | Missing download | Keep the tool open, check browser download permissions and retry. Verify the actual file before acknowledging receipt or discarding edits. |
+| Installer stopped | Read the error. Preserve the existing directory, modified launcher and application files. Re-extract a verified release or choose a new dedicated directory, then reopen saved work at its original address. |

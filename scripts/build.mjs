@@ -1,3 +1,4 @@
+import { guide } from "./guide.mjs";
 import { cpSync, mkdirSync, rmSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { relative, join, sep } from "node:path";
 import { execFileSync } from "node:child_process";
@@ -9,6 +10,13 @@ mkdirSync("dist");
 execFileSync(process.execPath, ["node_modules/typescript/bin/tsc"], { stdio: "inherit" });
 const copy = (from, to = from) => cpSync(from, "dist/" + to, { recursive: true });
 copy("web", ".");
+const version = JSON.parse(readFileSync("package.json", "utf8")).version;
+if (!/^\d+\.\d+\.\d+$/.test(version)) throw Error("Expected a release version");
+const indexHTML = readFileSync("dist/index.html", "utf8");
+if (!indexHTML.includes("__PLAN_REVIEW_VERSION__")) throw Error("Missing version stamp");
+writeFileSync("dist/index.html", indexHTML.replaceAll("__PLAN_REVIEW_VERSION__", version));
+writeFileSync("dist/guide.html", guide(readFileSync("FIELD-GUIDE.md", "utf8"), version));
+writeFileSync("dist/offline.html", guide(readFileSync("OFFLINE.md", "utf8"), version));
 copy("node_modules/pdf-lib/dist/pdf-lib.esm.min.js", "vendor/pages.js");
 const ocr = "node_modules/tesseract.js/dist/";
 for (const file of [
@@ -58,6 +66,8 @@ for (const file of [
   "serve.mjs",
   "team-server.mjs",
   "Start.cmd",
+  "Install.cmd",
+  "install.mjs",
   "OFFLINE.md",
   "FIELD-GUIDE.md",
 ])

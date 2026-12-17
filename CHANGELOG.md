@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.0](https://github.com/BenIskander/plan-review/releases/tag/v1.0.0) · Construction document review
+
+- Bring the phase-based construction drawing, comparison, markup, measurement, issue, document control, visual search, project and local intelligence workflows into the production release.
+- Add optional versioned installation with a stable launcher. Preserve existing application versions, custom files and browser projects during upgrades.
+- Show the running version and maintainer in Drawing controls. Read the field and recovery guides in a browser without external services.
+- Verify Node.js requirements before starting and include the installer, guides, original demonstration drawings and third-party notices in the download.
+
 ## [0.12.0](https://github.com/BenIskander/plan-review/releases/tag/v0.12.0) · Integrated drawing review
 
 - Keep visible thumbnails and rows in place during filtering and bookmarking. Release retired thumbnail pixels on removal.

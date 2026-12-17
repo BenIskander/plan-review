@@ -510,3 +510,17 @@ header .bar.wsDivider {
     min-height: 40px;
   }
 }
+
+#about {
+  margin-top: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+#version {
+  font-size: 12px;
+}
+#fieldGuide {
+  color: var(--ws-accent);
+  font-weight: 600;
+  text-underline-offset: 3px;
+}

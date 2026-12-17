@@ -6,8 +6,14 @@ Start with [the architecture](ARCHITECTURE.md), [test procedures](TESTING.md) an
 
 1. Install Node.js 24.15 or later. Use Python 3.13 for the independent checker and fixture generator. Follow [Repeat the checks](TESTING.md#repeat-the-checks) in a clean checkout. Use the lockfile and keep install scripts disabled.
 2. Run `npm run build` and then `npm start`. Open the printed URL. The viewer should show A-101, incoming page 2 paired with original page 5. Try the [field exercise](FIELD-GUIDE.md). Close the server with Ctrl+C before running Playwright.
-3. TypeScript in src compiles to native modules. Static UI files live in web. Rebuild after changes, including new vendor files or sample documents. The build replaces dist and creates the list of files the two local launchers accept. Never put personal files in dist.
+3. TypeScript in src compiles to native modules. Static UI files live in web. Rebuild after changes, including new vendor files or sample documents. The build replaces dist and creates the list of files the two local launchers accept. It also embeds the package version and renders the offline field guide. Never put personal files in dist.
 4. For Linux and macOS use a Python virtual environment with `python3.13 -m venv .venv` and `source .venv/bin/activate`. Use the same npm commands. Run the reference checks from samples. Install browser dependencies appropriate for the test machine. Local host checks use ephemeral loopback ports.
+
+## Check the release package
+
+Use the entire built directory when exercising installation. From a terminal in it, run `node install.mjs --directory <dedicated-test-directory>`. On Windows **Install.cmd** invokes the same installer. Rehearse portable use, installation, reinstall and upgrade with fictional files. Check the printed version and application version in **Drawing controls**. Choose **Open field guide** without network access. Confirm original sources, recorded versions, markups, quantities and issue data after saving and reopening.
+
+Keep installation and browser recovery checks separate in the test record. The installer copies known assets into a version directory and leaves earlier versions. Browser projects depend on the same profile, host and port. Check that a changed launcher or application file prevents overwrite. Verify downloaded packages against their release checksum and preserve third-party notices. The Node runtime is a prerequisite installed separately.
 
 ## Change one workflow
 

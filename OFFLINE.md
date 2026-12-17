@@ -1,10 +1,35 @@
 # Run Plan Review offline
 
-Install Node.js 24.15 or later once. For step-by-step practice and troubleshooting, open [the field guide](FIELD-GUIDE.md). Unzip the entire release into its own folder.
-On Windows double-click **Start.cmd**. Keep the console open while using the viewer.
-If the browser does not open, copy the displayed loopback URL into a current Chrome or Edge window.
+Install Node.js 24.15 or later separately. Download the complete release ZIP and **SHA256SUMS.txt** from the same release. Compare the ZIP's SHA-256 before extracting it into its own folder. The package contains the application and its resources. Node is a separate prerequisite.
 
-On other systems, run `node serve.mjs` from this folder and open the displayed URL.
+For portable use on Windows, double-click **Start.cmd**. Keep the console open and stop the server with Ctrl+C when finished. The launcher normally uses `http://127.0.0.1:48737/`. If the browser does not open, copy the printed URL into a current Chrome or Edge window. On other systems, run `node serve.mjs` from the extracted folder. Its default port is 4173.
+
+Press **?** in the viewer to check the application version and Ben Iskander maintainer credit in **Drawing controls**. Choose **Open field guide** to read the [practice exercises](FIELD-GUIDE.md) in the browser without a network connection.
+
+## Install a copy
+
+On Windows, double-click **Install.cmd** in the extracted package. In a terminal on any supported system, run `node install.mjs`. For a custom dedicated directory, use `node install.mjs --directory <path>`. Quote paths containing spaces. Installation requires no administrator access and leaves browser projects in place.
+
+| System | Default installation root | Launcher at that root |
+| --- | --- | --- |
+| Windows | `%LOCALAPPDATA%\PlanReview` | `Start-Plan-Review.cmd` |
+| macOS | `~/Library/Application Support/PlanReview` | `start-plan-review.sh` |
+| Linux | `$XDG_DATA_HOME/PlanReview`, or `~/.local/share/PlanReview` when unset or relative | `start-plan-review.sh` |
+
+The installer prints the location. Application copies live under `versions/<version>`. Use the launcher at the installation root for the installed version. On other systems run `sh start-plan-review.sh` from that root. Installed launchers default to port 48737. Keep the server console open. Node.js 24.15 or later must remain available.
+
+Reinstalling the same version checks that its packaged files match. An upgrade preserves earlier version directories. A changed owned launcher, altered application files, symbolic links, overlapping source and target paths, or an unrecognized nonempty installation root can stop installation. Preserve the existing files, read the error and use a new dedicated directory when needed. Installation does not change the registry, system permissions or browser data.
+
+## Upgrade and recover
+
+Wait for **Saved** and finish any downloads. Stop the existing server before launching another copy at the same port. Extract a new verified release into a separate folder and run its installer using the same installation root, or start the new portable copy. Keep the earlier application version and independent source and export backups until you have checked recovery in the new viewer.
+
+Saved projects belong to the browser profile and origin, including the host and port. Reopen the same address in the same profile, choose **Projects** and select the saved copy. Refresh older tabs after the server changes. Switching between `127.0.0.1`, `localhost`, a different port or the public demo creates a different storage location. Installing into another directory alone leaves that location unchanged.
+
+This viewer reads project formats 1–6. Working tabs opened from recorded drawing issues and browsers that reject PDF File storage use format 6, which needs v0.12.0 or later and additional memory. An older viewer can reject a newer saved project. If a save fails, keep the current tab open, export your work and check storage before trying a named copy. Browser cleanup or clearing site data can remove saved projects.
+
+## Review a drawing
+
 Use **Open PDFs** or drop PDFs onto the viewer. Additional files open as tabs.
 Choose **Workspace settings** in the header (Shift+W) to select a theme or pin tools. Use I for the index and P for sheet properties. Right-click, hold on touch or use Shift+F10 over a drawing, page row or document tab. Ctrl+S opens Projects for the first save. Reopen a saved copy in the same browser profile and address for recovery. Keep backups.
 Use **Align** for two references and a third independent check. **Find** includes
@@ -23,7 +48,7 @@ Use **Control** (D) for slip sheets, addenda, construction change directives,
 batch OCR and batch comparisons. Resolve every highlighted match. Preview and
 check the generated drawing index, blue reference links, stamp positions and any
 transferred marks. Record the version and download the current set, index and
-superseded sheets. Project format 5 preserves recorded copies and reviewed labels.
+superseded sheets. Save the project to preserve recorded copies and reviewed labels.
 Use **History → Revise this set** to build on a recorded version. Imported PDFs
 read printed text again. Saving in Projects uses browser storage. Download backups.
 Pages and Control require static PDFs without optional content layers. Check
@@ -51,11 +76,10 @@ Save completed estimates through Projects. Wait for **Saved** before closing or 
 Older viewers refuse projects containing takeoffs to protect them from edit loss.
 
 **Projects → Save new project** enables recovery in this browser profile. Saved
-copies include PDFs, OCR text, markups and custom tools. Older viewers cannot open projects saved with version 2 markup data. Use a trusted device and retain backups.
-Reopen in the same browser at the same address and port, then choose **Projects**.
-The Windows launcher defaults to port 48737. Running `node serve.mjs` defaults to
-4173. If the port is busy, close the previous server. Changing ports creates a
-separate browser storage location. Working tabs opened from recorded issues and browsers that reject PDF File objects use project format 6. That format requires v0.12.0 or later and extra memory during saves. If saving fails, keep the tab open and export your work. Use **Forget** to remove a saved copy.
+copies include PDFs, OCR text, markups, takeoffs, issue data and recorded versions.
+Wait for **Saved** before reloading or closing. Use a trusted device and retain
+independent backups. Reopen at the same address and port as described under
+[Upgrade and recover](OFFLINE.md#upgrade-and-recover). Use **Forget** to remove a saved copy.
 
 Export any reviews before replacing an unsaved workspace. Finish downloading
 new PDFs before closing the organizer. Unsaved page arrangements, zoom and
