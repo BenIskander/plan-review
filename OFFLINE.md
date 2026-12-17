@@ -21,7 +21,9 @@ Use **Local AI** to check readiness, retry setup, cancel a transfer, choose a fi
 Windows AI editions require a 64-bit Windows system and an x64 processor with AVX2, FMA and F16C. Model verification checks the GGUF v3 header, exactly 1,834,426,016 bytes and SHA-256 `061b54daade076b5d3362dac252678d17da8c68f07560be70818cace6590cb1a`. A failed check leaves drawing review available. Retry explicitly after fixing storage or network access. A new transfer restarts from the beginning. Only installation with the online option needs access to the model host.
 
 
-## Install a copy
+## Install a Standard copy
+
+Use this procedure for the cross-platform Standard download. See [Windows editions with local AI](#windows-editions-with-local-ai) for the Windows Setup and Full Offline launchers.
 
 On Windows, double-click **Install.cmd** in the extracted package. In a terminal on any supported system, run `node install.mjs`. For a custom dedicated directory, use `node install.mjs --directory <path>`. Quote paths containing spaces. Installation requires no administrator access and leaves browser projects in place.
 

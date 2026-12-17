@@ -78,6 +78,15 @@ try {
       no(Error("Launcher exited " + stderr));
     });
   });
+  for (const name of [
+    "runtime/node.exe",
+    "runtime/llama/llama-completion.exe",
+    "models/Qwen3-1.7B-Q8_0.gguf",
+    "windows-package.json",
+    "windows/model-manager.mjs",
+  ]) {
+    assert.equal((await fetch(new URL(name, url), { method: "HEAD" })).status, 404, name);
+  }
   const network = [],
     errors = [];
   browser = await chromium.launch();

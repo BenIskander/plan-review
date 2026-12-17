@@ -1,4 +1,6 @@
-import test from "node:test";
+import test, { mock } from "node:test";
+import fs from "node:fs/promises";
+import { syncBuiltinESMExports } from "node:module";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { mkdtemp, mkdir, readFile, readdir, writeFile, rm } from "node:fs/promises";
@@ -156,4 +158,125 @@ test("a modified cache file requires explicit repair, existing source never remo
   assert.equal(f.requests(), 2);
   assert.notEqual(await m.resolveModel(), old);
   assert.deepEqual(await readFile(old), Buffer.alloc(f.bytes.length));
+});
+
+test("a malformed interrupted journal preserves unrelated files and permits the next explicit transfer", async (t) => {
+  for (const [description, content, useFile] of [
+    ["empty", "", false],
+    ["truncated", '{"format":"plan-review-transfer-1"', true],
+    ["invalid type", "null", false],
+    [
+      "wrong digest",
+      (sha, name) => JSON.stringify({ format: "plan-review-transfer-1", sha: "0".repeat(64), name }),
+      true,
+    ],
+    [
+      "unsafe name",
+      (sha, name) => JSON.stringify({ format: "plan-review-transfer-1", sha, name: "../" + name }),
+      false,
+    ],
+  ]) {
+    await t.test(description, async (subtest) => {
+      const f = await fixture(subtest);
+      const m = f.store();
+      const name = "qwen3-129b4c84-46be-4629-a2e9-e6ca303bf293.gguf";
+      const record = join(f.cache, "transfer-" + f.spec.sha + ".json");
+      const broken = typeof content === "function" ? content(f.spec.sha, name) : content;
+      await mkdir(f.cache);
+      await writeFile(record, broken);
+      const keep = [join(f.root, name + ".part"), join(f.cache, name + ".part")];
+      for (const path of keep) await writeFile(path, "Unrelated work");
+      await writeFile(join(f.root, "external.gguf"), f.bytes);
+      assert.equal((await m.status()).ready, false);
+      assert.equal(f.requests(), 0);
+      if (useFile) await m.choose();
+      else await m.download();
+      assert.equal(f.requests(), useFile ? 0 : 1);
+      assert.deepEqual(await readFile(await m.resolveModel()), f.bytes);
+      for (const path of keep) assert.equal(await readFile(path, "utf8"), "Unrelated work");
+      await assert.rejects(readFile(record), { code: "ENOENT" });
+      const quarantined = (await readdir(f.cache)).filter((n) => n.startsWith("invalid-transfer-"));
+      assert.equal(quarantined.length, 1);
+      assert.equal(await readFile(join(f.cache, quarantined[0]), "utf8"), broken);
+    });
+  }
+});
+
+test("publishing the transfer journal is atomic and precedes model acquisition", async (t) => {
+  const f = await fixture(t);
+  const record = join(f.cache, "transfer-" + f.spec.sha + ".json");
+  const realRename = fs.rename;
+  let observed = false;
+  mock.method(fs, "rename", async (from, to) => {
+    if (to !== record) return realRename(from, to);
+    assert.equal(JSON.parse(await readFile(from, "utf8")).sha, f.spec.sha);
+    await assert.rejects(readFile(record), { code: "ENOENT" });
+    assert.equal(f.requests(), 0);
+    observed = true;
+    throw Error("Interrupted before journal publication");
+  });
+  syncBuiltinESMExports();
+  try {
+    await assert.rejects(f.store().download(), /Interrupted before journal publication/);
+    assert.ok(observed);
+  } finally {
+    mock.restoreAll();
+    syncBuiltinESMExports();
+  }
+  assert.deepEqual(await readdir(f.cache), []);
+  await f.store().download();
+  assert.equal(f.requests(), 1);
+});
+
+test("a verified payload survives catalogue-write failure and recovers with a full disk", async (t) => {
+  const f = await fixture(t);
+  const record = join(f.cache, "transfer-" + f.spec.sha + ".json");
+  const catalogue = join(f.cache, "plan-review-models-" + f.spec.sha + ".json");
+  const realRename = fs.rename;
+  mock.method(fs, "rename", async (from, to) => {
+    if (to === catalogue) throw Error("Interrupted before catalogue publication");
+    return realRename(from, to);
+  });
+  syncBuiltinESMExports();
+  try {
+    await assert.rejects(f.store().download(), /Interrupted before catalogue publication/);
+  } finally {
+    mock.restoreAll();
+    syncBuiltinESMExports();
+  }
+  const { name } = JSON.parse(await readFile(record, "utf8"));
+  const saved = join(f.cache, name);
+  assert.deepEqual(await readFile(saved), f.bytes);
+  assert.equal((await f.store().status()).ready, false);
+  f.space(0);
+  const supplied = join(f.root, "external.gguf");
+  await writeFile(supplied, "Incorrect file");
+  await assert.rejects(f.store().select(supplied), /verification failed/);
+  assert.equal(await readFile(supplied, "utf8"), "Incorrect file");
+  assert.deepEqual(await readFile(saved), f.bytes);
+  const retry = f.store();
+  await retry.download();
+  assert.equal(await retry.resolveModel(), saved);
+  assert.equal(f.requests(), 1);
+  assert.equal((await readdir(f.cache)).filter((n) => n.endsWith(".gguf")).length, 1);
+  await assert.rejects(readFile(record), { code: "ENOENT" });
+});
+
+test("a damaged promoted file is preserved while local-file recovery validates a replacement", async (t) => {
+  const f = await fixture(t);
+  await mkdir(f.cache);
+  const name = "qwen3-129b4c84-46be-4629-a2e9-e6ca303bf293.gguf";
+  const target = join(f.cache, name);
+  const damaged = Buffer.from(f.bytes);
+  damaged[damaged.length - 1] ^= 1;
+  await writeFile(target, damaged);
+  const record = join(f.cache, "transfer-" + f.spec.sha + ".json");
+  await writeFile(record, JSON.stringify({ format: "plan-review-transfer-1", sha: f.spec.sha, name }));
+  await writeFile(join(f.root, "external.gguf"), f.bytes);
+  const m = f.store();
+  await m.choose();
+  assert.notEqual(await m.resolveModel(), target);
+  assert.deepEqual(await readFile(target), damaged);
+  assert.deepEqual(await readFile(await m.resolveModel()), f.bytes);
+  assert.equal(f.requests(), 0);
 });

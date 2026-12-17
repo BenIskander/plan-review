@@ -862,6 +862,8 @@ summaryButton?.addEventListener("click", async () => {
     return;
   }
   if (data !== owner || !dialog("comparison").open) return;
+  // WebKit does not focus a button on pointer activation. The modal restores this invoker on close.
+  summaryButton.focus({ preventScroll: true });
   summary.openSummary(owner, (original, index) => {
     if (data !== owner) return;
     dialog("comparison").close();

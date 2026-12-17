@@ -273,32 +273,78 @@ export function modelStore({ appRoot, cache, spec, download, free: freeBytes, pi
   // Recover only a partial transfer journaled by this model manager. The
   // per-cache lock guarantees a second running installer cannot own it.
   const transferRecord = join(cache, "transfer-" + spec.sha + ".json");
-  async function recoverTransfer() {
-    await plain(transferRecord);
-    if (!(await info(transferRecord))) return;
-    const journal = JSON.parse(await readFile(transferRecord, "utf8"));
+  // The partial file is created only after its full journal is durable. If the
+  // process stops before the rename, an inert temporary record can remain.
+  async function recordTransfer(name) {
+    const temp = join(cache, "pending-transfer-" + randomUUID() + ".tmp");
+    const handle = await open(temp, "wx", 0o600);
+    try {
+      try {
+        await handle.writeFile(JSON.stringify({ format: "plan-review-transfer-1", sha: spec.sha, name }));
+        await handle.sync();
+      } finally {
+        await handle.close();
+      }
+      await rename(temp, transferRecord);
+    } finally {
+      await unlink(temp).catch((err) => {
+        if (err.code !== "ENOENT") throw err;
+      });
+    }
+  }
+  const quarantine = () => rename(transferRecord, join(cache, "invalid-transfer-" + randomUUID() + ".json"));
+  async function recoverTransfer(signal) {
+    await plain(cache);
+    const entry = await info(transferRecord);
+    if (!entry) return;
+    // Preserve the record itself for inspection. Its contents or link target
+    // cannot identify an owned partial unless the entire schema is valid.
+    if (entry.isSymbolicLink()) return quarantine();
+    if (!entry.isFile()) throw Error("The model transfer record conflicts with another filesystem entry.");
+    if (entry.size === 0 || entry.size > 1024) return quarantine();
+    const bytes = await readFile(transferRecord, "utf8");
+    let journal;
+    try {
+      journal = JSON.parse(bytes);
+    } catch {
+      return quarantine();
+    }
     if (
-      journal.format !== "plan-review-transfer-1" ||
+      journal?.format !== "plan-review-transfer-1" ||
       journal.sha !== spec.sha ||
-      !fileName.test(journal.name)
+      Object.keys(journal).length !== 3 ||
+      typeof journal.name !== "string" ||
+      !/^qwen3-[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}\.gguf$/.test(journal.name)
     )
-      throw Error("The interrupted transfer record is invalid. Preserve the cache and check model storage.");
-    const partial = join(cache, journal.name + ".part");
-    await plain(partial);
-    const prior = await info(partial);
-    if (prior?.isFile()) await unlink(partial);
+      return quarantine();
+    const target = join(cache, journal.name);
+    const partial = target + ".part";
+    const staged = await info(partial);
+    const promoted = await info(target);
+    if (promoted) {
+      // A process may have promoted verified bytes immediately before its
+      // catalogue write failed. Read the bytes again before registering them.
+      if (staged || !promoted.isFile() || !(await valid(target, signal))) return quarantine();
+      return journal.name;
+    }
+    if (staged && !staged.isFile()) return quarantine();
+    if (staged) await unlink(partial);
     await unlink(transferRecord);
   }
   async function acquire(path, { signal, onProgress } = {}) {
     await exclusive(cache, async () => {
-      await recoverTransfer();
       const s = await state();
-      const hit = await candidate({ ...s, clients: { ...s.clients, [owner]: "managed" } }, signal);
+      const recovered = await recoverTransfer(signal);
+      const hit = recovered
+        ? { path: join(cache, recovered), source: "managed" }
+        : await candidate({ ...s, clients: { ...s.clients, [owner]: "managed" } }, signal);
       if (hit) {
         if (path && !(await valid(path, signal)))
           throw Error("Model verification failed. Check the file and retry.");
+        if (recovered) s.file = recovered;
         s.clients[owner] = hit.source;
         await save(s);
+        if (recovered) await unlink(transferRecord);
         return;
       }
       if ((await freeBytes(cache)) < spec.bytes + 65536)
@@ -314,13 +360,12 @@ export function modelStore({ appRoot, cache, spec, download, free: freeBytes, pi
       const name = "qwen3-" + randomUUID() + ".gguf",
         target = join(cache, name),
         temp = target + ".part";
-      await writeFile(
-        transferRecord,
-        JSON.stringify({ format: "plan-review-transfer-1", sha: spec.sha, name }),
-        { flag: "wx", mode: 0o600 },
-      );
+      await recordTransfer(name);
+      let opened = false;
+      let promoted = false;
       try {
         const handle = await open(temp, "wx", 0o600);
+        opened = true;
         const bounded = AbortSignal.any([AbortSignal.timeout(60 * 60 * 1000), ...(signal ? [signal] : [])]);
         try {
           const stream = path ? createReadStream(path, { signal: bounded }) : await download(bounded);
@@ -331,12 +376,18 @@ export function modelStore({ appRoot, cache, spec, download, free: freeBytes, pi
         }
         signal?.throwIfAborted();
         await rename(temp, target);
+        promoted = true;
         s.file = name;
         s.clients[owner] = "managed";
         await save(s);
         verified.set(target, signature(await lstat(target)));
+        await unlink(transferRecord);
       } finally {
-        await recoverTransfer();
+        // A promoted payload needs its journal until the catalogue is saved.
+        if (!promoted) {
+          if (opened) await unlink(temp);
+          await unlink(transferRecord);
+        }
       }
     });
     return status();
