@@ -331,7 +331,7 @@ export function modelStore({ appRoot, cache, spec, download, free: freeBytes, pi
     if (staged) await unlink(partial);
     await unlink(transferRecord);
   }
-  async function acquire(path, { signal, onProgress } = {}) {
+  async function acquire(path, { signal, onProgress } = {}, reuseOnly = false) {
     await exclusive(cache, async () => {
       const s = await state();
       const recovered = await recoverTransfer(signal);
@@ -347,6 +347,7 @@ export function modelStore({ appRoot, cache, spec, download, free: freeBytes, pi
         if (recovered) await unlink(transferRecord);
         return;
       }
+      if (reuseOnly) throw Error("The verified local model is no longer available. Choose a setup source again.");
       if ((await freeBytes(cache)) < spec.bytes + 65536)
         throw Error("Insufficient free space for the verified model and staging record.");
       if (path) {
@@ -415,6 +416,7 @@ export function modelStore({ appRoot, cache, spec, download, free: freeBytes, pi
   return {
     status,
     resolveModel,
+    reuse: (opts) => acquire(undefined, opts, true),
     download: (opts) => acquire(undefined, opts),
     select: (p, opts) => acquire(p, opts),
     choose: async (opts = {}) => acquire(await pick(opts.signal), opts),

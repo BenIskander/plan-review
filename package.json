@@ -16,7 +16,7 @@
     "test": "playwright test",
     "test:engines": "playwright test --config=playwright.engines.mjs",
     "fixtures": "python -B tests/fixtures.py",
-    "test:model-cache": "node --test tests/model-cache.cases.mjs tests/windows-qa-model.cases.mjs"
+    "test:model-cache": "node --test tests/model-cache.cases.mjs tests/windows-qa-model.cases.mjs tests/windows-setup-copy.cases.mjs"
   },
   "dependencies": {
     "@tesseract.js-data/eng": "1.0.0",

@@ -27,10 +27,10 @@ function installLocalSettings(token: string) {
     <p data-state role="status">Checking the installed model…</p><p data-space></p>
     <progress aria-label="Model transfer" hidden></progress>
     <p data-feedback role="status"></p>
-    <div class="wsFoot"><button type="button" data-action="download">Install local AI now</button>
+    <div class="wsFoot"><button type="button" data-action="download" disabled>Install local AI now</button>
     <button type="button" data-action="choose">Use an existing model file</button>
     <button type="button" data-action="cancel" hidden>Cancel transfer</button></div>
-    <p>Installing downloads the verified model once from Hugging Face, approximately 1.83 GB. You can also choose the supported GGUF from a USB drive.</p>
+    <p data-acquisition></p>
     <div class="wsFoot"><button type="button" data-action="disable">Disable AI</button>
     <button type="button" data-action="remove">Remove managed model…</button></div>
     <div data-confirm hidden><p>Remove this installation’s managed model? Plan Review keeps shared models used by other installations and preserves source files.</p><button type="button" data-action="confirm">Remove model</button> <button type="button" data-action="keep">Keep model</button></div>
@@ -41,6 +41,7 @@ function installLocalSettings(token: string) {
   const feedback = get("[data-feedback]"),
     bar = get<HTMLProgressElement>("progress");
   const size = (n: number) => (Number.isFinite(n) ? (n / 1e9).toFixed(2) + " GB" : "unknown");
+  let installAction: "download" | "reuse" = "download";
   let running = false,
     generation = 0,
     pendingPoll = false;
@@ -59,7 +60,7 @@ function installLocalSettings(token: string) {
     return data;
   }
   function show(data: LocalState) {
-    const busy = ["download", "choose"].includes(data.busy || "");
+    const busy = ["download", "reuse", "choose"].includes(data.busy || "");
     get("[data-state]").textContent = data.ready
       ? "Ready · " + data.model + " · " + (data.source === "bundled" ? "Offline bundle" : "Managed model")
       : "Standard report available · Local AI is off or needs setup.";
@@ -76,7 +77,12 @@ function installLocalSettings(token: string) {
     bar.value = data.received || 0;
     if (busy)
       get("[data-state]").textContent = "Preparing model · " + size(bar.value) + " of " + size(data.bytes);
-    if (data.source !== "none" && !data.enabled) btn("download").textContent = "Enable verified model";
+    const hasModel = data.source === "managed" || data.source === "bundled";
+    installAction = hasModel ? "reuse" : "download";
+    get("[data-acquisition]").textContent = hasModel
+      ? "A verified model is on this computer. Enabling it uses the local copy without a download."
+      : "Installing downloads Qwen3-1.7B once from Hugging Face (1.83 GB). You can also choose a supported file from USB.";
+    if (hasModel && !data.enabled) btn("download").textContent = "Enable verified model";
     else if (data.ready) btn("download").textContent = "Model installed";
     else if (btn("download").textContent !== "Retry installation")
       btn("download").textContent = "Install local AI now";
@@ -104,6 +110,7 @@ function installLocalSettings(token: string) {
   }
   let timer = 0;
   launch.onclick = () => {
+    btn("download").disabled = true;
     dialog.showModal();
     get("[data-confirm]").hidden = true;
     feedback.textContent = "";
@@ -148,7 +155,8 @@ function installLocalSettings(token: string) {
           ? "Verifying available storage and model…"
           : "Updating local AI…";
     try {
-      await send(action === "confirm" ? "remove" : action);
+      const request = action === "download" ? installAction : action;
+      await send(request === "confirm" ? "remove" : request);
       feedback.textContent = "Local AI settings updated.";
     } catch (err) {
       feedback.textContent =

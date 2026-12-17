@@ -1,9 +1,11 @@
 # Changelog
 
-## In development · 1.1.0
+## 1.1.0 · Source-linked addendum summaries
 
 - Compare original plans and one addendum, inspect cited linework or literal notes, record follow-up and export a meeting brief.
-- Add Windows Setup with a bundled CPU runtime, optional verified Qwen3-1.7B download and a Full Offline edition.
+- Choose an optional one-time Qwen3-1.7B download, a verified local model file, or standard review during Windows Setup. Both Windows editions include the CPU and Node runtimes. Full Offline also includes the model.
+- Review native highlights alongside the complete register, including duplicates, unlabelled scans and changed written instructions. The PDF and CSV retain original and incoming citations.
+- Reuse verified model bytes across installations and recover interrupted downloads through an explicit retry.
 
 ## [1.0.0](https://github.com/BenIskander/plan-review/releases/tag/v1.0.0) · Construction document review
 

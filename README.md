@@ -2,7 +2,9 @@
 
 **Review construction PDFs from comparison through the issued set.** Open original and incoming drawings, verify alignment, add markups, calibrate takeoffs, track issues and prepare a checked drawing packet. Keep a record of every incoming page, including duplicates and scans that need a person to identify them.
 
-[Open the live viewer](https://beniskander.github.io/plan-review/) · [Download the offline package](https://github.com/BenIskander/plan-review/releases/tag/v1.0.0) · [Offline instructions](OFFLINE.md) · [Field guide](FIELD-GUIDE.md)
+[Published downloads](https://github.com/BenIskander/plan-review/releases) · [Open the live viewer](https://beniskander.github.io/plan-review/) · [Offline instructions](OFFLINE.md) · [Field guide](FIELD-GUIDE.md)
+
+On Windows x64, choose **Windows Setup**. Open **Install.cmd** and choose whether to download the local Qwen3 model. For a field computer without internet, choose **Full Offline**.
 
 Use **Workspace settings → Shortcuts** or press **?** to open **Drawing controls** for the application version, maintainer and **Open field guide**. The guide works offline from the downloaded package.
 
@@ -12,17 +14,17 @@ Use **Workspace settings → Shortcuts** or press **?** to open **Drawing contro
 
 ## Review one addendum
 
-In the v1.1.0 candidate, open the original set and one incoming issue, then choose **Compare → Summarize changes**. Select a finding to inspect its source, record a follow-up and export a PDF brief or a CSV. Every incoming page has a register entry. The Windows edition can use Qwen3 to select meeting highlights from the verified evidence.
+Open the original set and one incoming issue, then choose **Compare → Summarize changes**. Select a finding to inspect its source, record a follow-up and export a PDF brief or a CSV. Every incoming page has a register entry. The Windows edition can use Qwen3 to select meeting highlights from the verified evidence.
 
-| Edition | Candidate ZIP / extracted bytes | Choose it for | Setup |
+| Edition | ZIP / extracted bytes | Choose it for | Setup |
 | --- | ---: | --- | --- |
-| Windows Setup x64 · recommended | 51,770,497 / 121,407,697 | A Windows field or office PC with internet available during installation | Extract the ZIP and open **Install.cmd**. Choose **Install local AI now**, **Use an existing model file** or **Skip for now**. The recommended ZIP includes Node and the CPU runtime. The optional model download is 1,834,426,016 bytes. |
-| Full Offline for Windows x64 | 1,886,196,667 / 1,955,833,713 | A disconnected Windows field computer | The ZIP includes both runtimes and the actual verified model. Open **Start.cmd** for portable use, or **Install.cmd** to copy the application to the PC. |
-| Standard | 12,131,865 / 18,948,049 | Cross-platform review or browser use | Use the public viewer or download Standard with Node.js 24.15 or later. It generates the cited report locally. |
+| Windows Setup x64 · recommended | 51,770,753 / 121,408,643 | A Windows field or office PC with internet available during installation | Extract the ZIP and open **Install.cmd**. Choose **Install local AI now**, **Use an existing model file** or **Skip for now**. The recommended ZIP includes Node and the CPU runtime. The optional model download is 1,834,426,016 bytes. |
+| Full Offline for Windows x64 | 1,886,196,923 / 1,955,834,659 | A disconnected Windows field computer | The ZIP includes both runtimes and the actual verified model. Open **Start.cmd** for portable use, or **Install.cmd** to copy the application to the PC. |
+| Standard | 12,131,988 / 18,948,513 | Cross-platform review or browser use | Use the public viewer or download Standard with Node.js 24.15 or later. It generates the cited report locally. |
 
 ![Local Qwen3 meeting highlights and the cited Alder Court sheet register](docs/addendum-summary.png)
 
-The tested Windows installation occupied 121,408,451 bytes for the application, launcher and installation record. Enabling the managed model adds 1,834,426,016 model bytes plus a catalogue. Portable Full Offline reads its included model in place. The tested Windows host has a Ryzen AI MAX+ 395 CPU and 32 GiB nominal RAM. Two CPU generation runs took 3.66 and 2.75 seconds with an observed peak child working set of 2.40 GB. These timings use small controlled evidence batches.
+The tested Windows installation occupied 121,409,397 bytes for the application, launcher and installation record. Enabling the managed model adds 1,834,426,016 model bytes plus a catalogue. Portable Full Offline reads its included model in place. The tested Windows host has a Ryzen AI MAX+ 395 CPU and 32 GiB nominal RAM. Two CPU generation runs took 3.66 and 2.75 seconds with an observed peak child working set of 2.40 GB. These timings use small controlled evidence batches.
 
 For example, the Alder Court report pairs A-101 revision 1 with original page 5. It flags E-201 as a possible addition, holds both C-101 copies and calls for a manual identity check on incoming page 5. Inspect the overlay before interpreting the changed linework. The model can prioritize those findings. Exact sheet numbers, dimensions and links are assembled from the evidence register.
 
@@ -230,7 +232,7 @@ Press **V** or choose **Find → Visual search**. To practice, download the fict
 
 Windows Setup and Full Offline include their runtimes. Follow the [Windows AI setup instructions](OFFLINE.md#windows-editions-with-local-ai) for those editions.
 
-For Standard, install Node.js 24.15 or later separately. Download **plan-review-v1.0.0.zip** and compare its SHA-256 with **SHA256SUMS.txt** from the same release, then extract the whole folder. Double-click **Start.cmd** for portable use. Keep the console open and stop the server with Ctrl+C. The launcher normally uses `http://127.0.0.1:48737/`.
+For Standard, install Node.js 24.15 or later separately. Download **plan-review-v1.1.0.zip** and compare its SHA-256 with **SHA256SUMS.txt** from the same release, then extract the whole folder. Double-click **Start.cmd** for portable use. Keep the console open and stop the server with Ctrl+C. The launcher normally uses `http://127.0.0.1:48737/`.
 
 For a dedicated installation, run **Install.cmd** from the extracted folder. The installer copies the complete application into a version directory and creates **Start-Plan-Review.cmd** at the installation root. It needs no administrator access. Node remains a separate prerequisite. See [installation and upgrades](OFFLINE.md#install-a-standard-copy) for locations, custom directories and other systems.
 

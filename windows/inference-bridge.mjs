@@ -2,7 +2,7 @@ import { randomBytes } from "node:crypto";
 import { checkEvidence, runSummary, SummaryError } from "./inference.mjs";
 
 const maxBytes = 24 * 1024;
-const actions = new Set(["status", "summarize", "download", "choose", "disable", "remove", "cancel"]);
+const actions = new Set(["status", "summarize", "download", "reuse", "choose", "disable", "remove", "cancel"]);
 const statusFields = [
   "ready",
   "enabled",
@@ -103,7 +103,7 @@ export function createBridge(appRoot, manager, infer = runSummary) {
         if (data.action === "summarize") {
           const model = await manager.resolveModel();
           result = await infer(appRoot, model, data.evidence, signal);
-        } else if (data.action === "download" || data.action === "choose") {
+        } else if (["download", "reuse", "choose"].includes(data.action)) {
           await manager[data.action]({
             signal,
             onProgress: ({ received }) => {
@@ -128,6 +128,7 @@ export function createBridge(appRoot, manager, infer = runSummary) {
           "Insufficient free space for the verified model and staging record.",
           "Model verification failed. Check the file and retry.",
           "Select the complete supported model file.",
+          "The verified local model is no longer available. Choose a setup source again.",
           "Install or enable the verified local model in Settings.",
           "Another Plan Review model operation is active. Retry after it finishes.",
         ].includes(e?.message)

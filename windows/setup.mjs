@@ -4,8 +4,9 @@ import { join } from "node:path";
 import { stdin, stdout } from "node:process";
 import { createModelManager } from "./model-manager.mjs";
 
-export async function configureAI(appRoot, source, { mode, file } = {}) {
-  const manager = createModelManager({ appRoot });
+export async function configureAI(
+  appRoot, source, { mode, file } = {}, manager = createModelManager({ appRoot }),
+) {
   const bundled = join(source, "models", "Qwen3-1.7B-Q8_0.gguf");
   const offline = await access(bundled).then(
     () => true,
@@ -17,25 +18,21 @@ export async function configureAI(appRoot, source, { mode, file } = {}) {
     return (await ui.question(prompt)).trim();
   };
   try {
-    let status = await manager.status();
-    if (status.ready)
-      console.log("A verified local copy is available. Choose 1 to use it without downloading.");
     console.log(
       "\nAdd local AI summaries?\nCompare plans and addenda in plain English with links to the affected sheets. Qwen3 runs on this computer. Your plans stay on this device.",
     );
-    console.log(
-      offline
-        ? "1  Install local AI now using the Qwen3-1.7B model included in this offline package."
-        : "1  Install local AI now. Download Qwen3-1.7B once from Hugging Face (1.83 GB). Internet is required for setup. After setup the model works offline.",
-    );
-    console.log(
-      "2  Use an existing model file. Choose a verified copy of the supported GGUF, including from USB.",
-    );
-    console.log(
-      "3  Skip for now. Keep drawing review, comparison, takeoffs and the standard change report. Add local AI later in Settings.",
-    );
     for (;;) {
-      status = await manager.status();
+      const status = await manager.status();
+      const reuse = status.source === "managed" || status.source === "bundled";
+      if (status.source === "managed") {
+        console.log("1  Install local AI now. Reuse the verified Qwen3-1.7B model already on this computer. No download is needed.");
+      } else if (offline || status.source === "bundled") {
+        console.log("1  Install local AI now using the Qwen3-1.7B model included in this offline package.");
+      } else {
+        console.log("1  Install local AI now. Download Qwen3-1.7B once from Hugging Face (1.83 GB). Internet is required for setup. After setup the model works offline.");
+      }
+      console.log("2  Use an existing model file. Choose a verified copy of the supported GGUF, including from USB.");
+      console.log("3  Skip for now. Keep drawing review, comparison, takeoffs and the standard change report. Add local AI later in Settings.");
       console.log(
         "Model staging needs " +
           status.requiredBytes.toLocaleString() +
@@ -73,6 +70,7 @@ export async function configureAI(appRoot, source, { mode, file } = {}) {
           throw Error("Choose the Full Offline package to install its bundled model.");
         if (answer === "2" && file) await manager.select(file, options);
         else if (answer === "2") await manager.choose(options);
+        else if (reuse) await manager.reuse(options);
         else if (offline) await manager.select(bundled, options);
         else await manager.download(options);
         if (!(await manager.status()).ready) throw Error("Model verification did not complete.");
