@@ -182,15 +182,40 @@ async function captureSet(name, expectedSheets) {
   await click("#summarizeChanges");
   const ready = values.mode === "ready";
   const marker = ready ? "Qwen3 selected highlights" : "Standard evidence report";
-  await waitFor(
-    `document.querySelector("#summaryStatus")?.textContent.includes(${JSON.stringify(marker)})`,
-    name + " " + marker,
-  );
-  const state = await evaluate(`({
-    status: document.querySelector("#summaryStatus").textContent,
-    titles: Array.from(document.querySelectorAll("#summaryRows article h4"), h=>h.textContent.split(" · ")[0]),
-    brief: document.querySelector("#meetingBrief").textContent
-  })`);
+  const deadline = Date.now() + 180000;
+  let state;
+  while (true) {
+    // The dialog element is reused. Read the status and this set's rows in one
+    // browser task so an earlier summary cannot satisfy a later register check.
+    state = await evaluate(`({
+      open: document.querySelector("#addendumSummary").open,
+      status: document.querySelector("#summaryStatus").textContent,
+      titles: Array.from(document.querySelectorAll("#summaryRows article h4"), h=>h.textContent.split(" · ")[0]),
+      brief: document.querySelector("#meetingBrief").textContent,
+      exportReady: !document.querySelector("#summaryCSV").disabled
+    })`);
+    if (
+      state.open &&
+      state.exportReady &&
+      state.status.startsWith(expectedSheets.length + " incoming pages · ") &&
+      state.status.includes(marker) &&
+      state.titles.length === expectedSheets.length &&
+      state.titles.every((id, i) => id === expectedSheets[i])
+    )
+      break;
+    if (Date.now() >= deadline) {
+      proof.registerMismatch = {
+        name,
+        expected: expectedSheets,
+        actual: state.titles,
+        status: state.status,
+        open: state.open,
+        exportReady: state.exportReady,
+      };
+      throw Error("The completed " + name + " register did not match the expected sheets.");
+    }
+    await pause(200);
+  }
   assert.deepEqual(state.titles, expectedSheets, name + " sheet register");
   if (name === "alder") {
     for (const t of [
@@ -359,8 +384,11 @@ try {
   await upload("#newFile", fixtures[1]);
   await click("#load");
   await waitFor(
-    '!document.querySelector("#importer").open && document.querySelector("#stage")?.dataset.ready==="true"',
-    "Mill Creek drawing",
+    `!document.querySelector("#importer").open && document.querySelector("#stage")?.dataset.ready==="true" &&
+      document.querySelector('#tabList button[aria-pressed="true"]')?.title === "mill-creek-addendum.pdf" &&
+      document.querySelector("#sheet")?.textContent.trim() === "M-301" &&
+      document.querySelector("#pos")?.textContent.trim() === "1 / 6"`,
+    "Mill Creek addendum, M-301 on page 1 of 6",
   );
   await captureSet("mill-creek", ["M-301", "U-201", "G-104", "E-330", "E-330", "Unlabeled"]);
   assert.deepEqual(await Promise.all(fixtures.map(hashFile)), before, "Original fixture changed");
@@ -369,6 +397,9 @@ try {
   assert.equal(proof.externalPageRequests, 0, "Unexpected browser page request");
   proof.passed = true;
 } catch (error) {
+  if (error.code === "ERR_ASSERTION" && (Array.isArray(error.actual) || Array.isArray(error.expected))) {
+    proof.assertionValues = { actual: error.actual, expected: error.expected };
+  }
   proof.failure =
     error.code === "ERR_ASSERTION"
       ? String(error.message).split("\n")[0]
