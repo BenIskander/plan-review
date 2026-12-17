@@ -30,6 +30,6 @@ Each minor version owns the full phase in its row. Fixes and refinements follow 
 
 Prioritize verified fixes from user feedback. The next proposed feature is portable workspace backup and restore, followed by immutable application asset bundles for update consistency. Assign criteria and a version before implementation. Keep each release independently tested and preserve existing projects and downloads.
 
-## v1.1.0 · Local addendum summaries
+## [v1.1.0](https://github.com/BenIskander/plan-review/releases/tag/v1.1.0) · Local addendum summaries · Released
 
 Compare one original drawing set with one incoming addendum. The meeting brief and sheet register link findings to their source pages. Windows Setup offers optional local Qwen3-1.7B highlights. Full Offline carries the model for disconnected work. Standard and the public viewer provide the evidence report. See [release acceptance](TESTING.md#local-addendum-summary-release-acceptance). Keep portable backups, immutable assets, multiple ordered addenda and trade reports in the backlog.

@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.1.0 · Source-linked addendum summaries
+## [1.1.0](https://github.com/BenIskander/plan-review/releases/tag/v1.1.0) · Source-linked addendum summaries
 
 - Compare original plans and one addendum, inspect cited linework or literal notes, record follow-up and export a meeting brief.
 - Choose an optional one-time Qwen3-1.7B download, a verified local model file, or standard review during Windows Setup. Both Windows editions include the CPU and Node runtimes. Full Offline also includes the model.

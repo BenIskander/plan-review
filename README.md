@@ -2,7 +2,7 @@
 
 **Review construction PDFs from comparison through the issued set.** Open original and incoming drawings, verify alignment, add markups, calibrate takeoffs, track issues and prepare a checked drawing packet. Keep a record of every incoming page, including duplicates and scans that need a person to identify them.
 
-[Published downloads](https://github.com/BenIskander/plan-review/releases) · [Open the live viewer](https://beniskander.github.io/plan-review/) · [Offline instructions](OFFLINE.md) · [Field guide](FIELD-GUIDE.md)
+[Download Windows Setup](https://github.com/BenIskander/plan-review/releases/download/v1.1.0/Plan-Review-v1.1.0-Windows-Setup-x64.zip) · [Open the live viewer](https://beniskander.github.io/plan-review/) · [Offline instructions](OFFLINE.md) · [Field guide](FIELD-GUIDE.md)
 
 On Windows x64, choose **Windows Setup**. Open **Install.cmd** and choose whether to download the local Qwen3 model. For a field computer without internet, choose **Full Offline**.
 
@@ -18,9 +18,11 @@ Open the original set and one incoming issue, then choose **Compare → Summariz
 
 | Edition | ZIP / extracted bytes | Choose it for | Setup |
 | --- | ---: | --- | --- |
-| Windows Setup x64 · recommended | 51,770,753 / 121,408,643 | A Windows field or office PC with internet available during installation | Extract the ZIP and open **Install.cmd**. Choose **Install local AI now**, **Use an existing model file** or **Skip for now**. The recommended ZIP includes Node and the CPU runtime. The optional model download is 1,834,426,016 bytes. |
-| Full Offline for Windows x64 | 1,886,196,923 / 1,955,834,659 | A disconnected Windows field computer | The ZIP includes both runtimes and the actual verified model. Open **Start.cmd** for portable use, or **Install.cmd** to copy the application to the PC. |
-| Standard | 12,131,988 / 18,948,513 | Cross-platform review or browser use | Use the public viewer or download Standard with Node.js 24.15 or later. It generates the cited report locally. |
+| [Windows Setup x64 · recommended](https://github.com/BenIskander/plan-review/releases/download/v1.1.0/Plan-Review-v1.1.0-Windows-Setup-x64.zip) | 51,770,753 / 121,408,643 | A Windows field or office PC with internet available during installation | Extract the ZIP and open **Install.cmd**. Choose **Install local AI now**, **Use an existing model file** or **Skip for now**. The recommended ZIP includes Node and the CPU runtime. The optional model download is 1,834,426,016 bytes. |
+| [Full Offline for Windows x64](https://github.com/BenIskander/plan-review/releases/download/v1.1.0/Plan-Review-v1.1.0-Full-Offline-Windows-x64.zip) | 1,886,196,923 / 1,955,834,659 | A disconnected Windows field computer | The ZIP includes both runtimes and the actual verified model. Open **Start.cmd** for portable use, or **Install.cmd** to copy the application to the PC. |
+| [Standard](https://github.com/BenIskander/plan-review/releases/download/v1.1.0/plan-review-v1.1.0.zip) | 12,131,988 / 18,948,513 | Cross-platform review or browser use | Use the public viewer or download Standard with Node.js 24.15 or later. It generates the cited report locally. |
+
+[Release notes](https://github.com/BenIskander/plan-review/releases/tag/v1.1.0) · [Download checksums](https://github.com/BenIskander/plan-review/releases/download/v1.1.0/SHA256SUMS.txt)
 
 ![Local Qwen3 meeting highlights and the cited Alder Court sheet register](docs/addendum-summary.png)
 
@@ -232,7 +234,7 @@ Press **V** or choose **Find → Visual search**. To practice, download the fict
 
 Windows Setup and Full Offline include their runtimes. Follow the [Windows AI setup instructions](OFFLINE.md#windows-editions-with-local-ai) for those editions.
 
-For Standard, install Node.js 24.15 or later separately. Download **plan-review-v1.1.0.zip** and compare its SHA-256 with **SHA256SUMS.txt** from the same release, then extract the whole folder. Double-click **Start.cmd** for portable use. Keep the console open and stop the server with Ctrl+C. The launcher normally uses `http://127.0.0.1:48737/`.
+For Standard, install Node.js 24.15 or later separately. Download [Standard](https://github.com/BenIskander/plan-review/releases/download/v1.1.0/plan-review-v1.1.0.zip) and compare its SHA-256 with [SHA256SUMS.txt](https://github.com/BenIskander/plan-review/releases/download/v1.1.0/SHA256SUMS.txt) from the same release, then extract the whole folder. Double-click **Start.cmd** for portable use. Keep the console open and stop the server with Ctrl+C. The launcher normally uses `http://127.0.0.1:48737/`.
 
 For a dedicated installation, run **Install.cmd** from the extracted folder. The installer copies the complete application into a version directory and creates **Start-Plan-Review.cmd** at the installation root. It needs no administrator access. Node remains a separate prerequisite. See [installation and upgrades](OFFLINE.md#install-a-standard-copy) for locations, custom directories and other systems.
 

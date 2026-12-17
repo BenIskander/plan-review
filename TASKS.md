@@ -189,7 +189,7 @@ Published v1.0.0 after all [eight production criteria](TESTING.md#phase-12-accep
 | Lead | src/main.ts, web/index.html, web/workspace.css, scripts/build.mjs, scripts/guide.mjs and release records | Integrate visible version and offline field guide, audit prior phase requirements, run validation, direct independent review and publish. | Implemented. Full verification and publication passed. |
 | Independent production reviewer | Read only | Review installation, guide rendering, build and Help for correctness and preservation of private files. | PR-82 independently corrected and rechecked. No further blocker found. |
 
-## Local addendum summaries · v1.1.0 candidate
+## Local addendum summaries · v1.1.0 released
 
 | Owner | Files and responsibilities |
 | --- | --- |
@@ -199,4 +199,4 @@ Published v1.0.0 after all [eight production criteria](TESTING.md#phase-12-accep
 | Lead | Verified model manager, Settings, fictional Mill Creek fixture, integration and release decision. |
 | Independent reviewers | Rehearse installer and field acceptance, inspect privacy and sources, verify public deliverables before release closure. |
 
-The lead integrated the candidate. Independent reviewers verified both transfer recovery fixes, keyboard focus, source citations, packaged installation, model reuse and offline-edition inference on the development PC. The remaining prepublication assignment is clean Windows acceptance with verified network disconnection. Follow the [current handoff](PROGRESS.md#frozen-v110-application-candidate).
+All release assignments are complete. Independent reviewers verified transfer recovery, keyboard interaction, source citations, four clean Windows installation paths, preservation of a v1.0.0 project and cross-version model reuse. The lead verified the deployment, public packages and launchers. See the [release record](PROGRESS.md#v110-release-verification).

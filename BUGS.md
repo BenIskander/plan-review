@@ -92,7 +92,7 @@ Critical and high defects block release. A correction remains open until an inde
 
 Static PDF extraction can preserve shared resources. It is unsuitable for redaction. OCR findings require review and alignment cannot compensate for scan warping. See the [user guide](README.md) for limitations.
 
-## Local addendum summary candidate
+## Local addendum summaries
 
 - A single model catalogue could strand an earlier application's verified GGUF after a newer version installed different weights. Each digest now has its own catalogue. An independent downgrade test passed, including later removal by the new version.
 - A held same-revision row originally cited only its incoming page. Its revision statement now includes the matched original source. The sheet remains on hold for visual comparison.
@@ -102,3 +102,6 @@ Static PDF extraction can preserve shared resources. It is unsuitable for redact
 - Interruption while creating the model transfer record could prevent every subsequent setup attempt. An interruption after verification but before catalogue publication could also strand a complete model. Transfer records are published atomically. Retry preserves malformed records without following their contents and can register already verified bytes without space for a second download. Both failure points have independent regression evidence.
 - Windows PowerShell could fail to verify a packaged runtime if a parent process supplied an unrelated module path. The launcher uses the Windows system modules. Both editions passed installation under a modified parent environment.
 - A previously cached v1.0.0 comparison module could prevent startup during an update. The new summary loads on demand when its comparison dependencies are available. An earlier verified module now passes the drawing and comparison regression.
+
+- Resolved in v1.1.0. Windows Setup could display a model download when a verified copy was already available after opting out. Setup and Settings now distinguish local reuse from a transfer. If the cached file disappears during selection, both require a new choice.
+- Open · Low. In the PDF meeting brief, a visual-change entry can repeat its alignment warning in adjacent lines. The tested source references and region count agree.
