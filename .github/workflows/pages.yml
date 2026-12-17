@@ -1,7 +1,7 @@
 name: Test and publish Plan Review
 on:
   push:
-    branches: [main]
+    branches: [main, development/local-addendum-summaries]
   pull_request:
   workflow_dispatch:
 
@@ -28,6 +28,7 @@ jobs:
         run: python -B -m unittest -v test_check_set
       - run: npm ci --ignore-scripts
       - run: npm run lint
+      - run: npm run test:model-cache
       - run: npm run typecheck
       - run: npm run build
       - run: npm run fixtures

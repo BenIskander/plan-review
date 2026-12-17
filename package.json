@@ -1,6 +1,6 @@
 {
   "name": "plan-review",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Review PDF drawing sets and compare incoming construction revisions locally.",
   "license": "MIT",
   "private": true,
@@ -15,7 +15,8 @@
     "start": "node dist/serve.mjs",
     "test": "playwright test",
     "test:engines": "playwright test --config=playwright.engines.mjs",
-    "fixtures": "python -B tests/fixtures.py"
+    "fixtures": "python -B tests/fixtures.py",
+    "test:model-cache": "node --test tests/model-cache.cases.mjs tests/windows-qa-model.cases.mjs"
   },
   "dependencies": {
     "@tesseract.js-data/eng": "1.0.0",

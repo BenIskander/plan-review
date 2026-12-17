@@ -1,10 +1,25 @@
 # Run Plan Review offline
 
-Install Node.js 24.15 or later separately. Download the complete release ZIP and **SHA256SUMS.txt** from the same release. Compare the ZIP's SHA-256 before extracting it into its own folder. The package contains the application and its resources. Node is a separate prerequisite.
+For Windows x64, choose **Windows Setup** for the optional one-time model download. Choose **Full Offline** when the field computer has no internet. Both Windows editions include the application and its runtimes. Choose **Standard** for the cross-platform viewer and install Node.js 24.15 or later separately. Download the ZIP and **SHA256SUMS.txt** from the same release, compare the checksum, then extract the entire ZIP into a dedicated folder.
 
 For portable use on Windows, double-click **Start.cmd**. Keep the console open and stop the server with Ctrl+C when finished. The launcher normally uses `http://127.0.0.1:48737/`. If the browser does not open, copy the printed URL into a current Chrome or Edge window. On other systems, run `node serve.mjs` from the extracted folder. Its default port is 4173.
 
 Press **?** in the viewer to check the application version and Ben Iskander maintainer credit in **Drawing controls**. Choose **Open field guide** to read the [practice exercises](FIELD-GUIDE.md) in the browser without a network connection.
+
+## Windows editions with local AI
+
+Extract the entire Windows x64 ZIP to a dedicated folder. Open **Install.cmd** inside **Plan Review**. Setup includes Node and the CPU inference runtime. The default installed launcher is **Start-Plan-Review-Windows.cmd** under `%LOCALAPPDATA%\PlanReview-Windows`. For portable use, run **Start.cmd** from the extracted folder. Both use the same local address as Standard. Keep using the same browser profile to recover projects.
+
+| Setup choice | What happens |
+| --- | --- |
+| Install local AI now | Windows Setup downloads the pinned Qwen3-1.7B Q8_0 model from Hugging Face. Full Offline uses its included model. The installer displays free space, required space, and progress. |
+| Use an existing model file | Choose the supported GGUF on your computer or a USB drive. Setup verifies its bytes before storing a managed copy. |
+| Skip for now | Press Enter at the choice prompt to start with the standard evidence report. Open **Workspace settings → Local AI** later to install or enable the model. |
+
+Use **Local AI** to check readiness, retry setup, cancel a transfer, choose a file, disable AI or remove the managed copy. Managed models are stored under `%LOCALAPPDATA%\PlanReviewModels\models` outside the viewer. Source files stay where you selected them. The portable Full Offline edition reads its bundled GGUF directly. An installed offline copy can run after the extracted folder is moved. Keep the supplied model with a portable copy.
+
+Windows AI editions require a 64-bit Windows system and an x64 processor with AVX2, FMA and F16C. Model verification checks the GGUF v3 header, exactly 1,834,426,016 bytes and SHA-256 `061b54daade076b5d3362dac252678d17da8c68f07560be70818cace6590cb1a`. A failed check leaves drawing review available. Retry explicitly after fixing storage or network access. A new transfer restarts from the beginning. Only installation with the online option needs access to the model host.
+
 
 ## Install a copy
 

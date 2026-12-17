@@ -23,7 +23,7 @@ const settings = (): Settings => ({
   clouds: input("clouds").checked,
 });
 
-function describe(tab: Tab, index: number, batch: boolean) {
+export function describeComparison(tab: Tab, index: number, batch: boolean) {
   const r = tab.result.list[index],
     d = tab.decisions.get(index),
     pair = selectedBase(r, d);
@@ -59,14 +59,14 @@ function describe(tab: Tab, index: number, batch: boolean) {
     r.status === "DUPLICATE" ||
     (id &&
       tab.result.list.some(
-        (row, j) =>
-          j !== index && (tab.decisions.get(j)?.id || row.id).toUpperCase() === id.toUpperCase(),
+        (row, j) => j !== index && (tab.decisions.get(j)?.id || row.id).toUpperCase() === id.toUpperCase(),
       ));
   const newer =
     original?.rev &&
     /^\d+$/.test(rev) &&
     (rev.length > original.rev.length || (rev.length === original.rev.length && rev > original.rev));
   let skip = "";
+  let geometryMismatch = false;
   if (!base) skip = "Pair with an original in Review";
   else if (batch && held) skip = d!.action;
   else if (batch && duplicate) skip = "Duplicate sheet";
@@ -82,15 +82,25 @@ function describe(tab: Tab, index: number, batch: boolean) {
       (!manual && r.status !== "CANDIDATE_REVISION"))
   )
     skip = "Verify identity and revision";
-  else if (!fit && !aligned(base, next)) skip = "Different page geometry · Align before comparing";
+  else if (!fit && !aligned(base, next)) {
+    geometryMismatch = true;
+    skip = "Different page geometry · Align before comparing";
+  }
   const source = manual ? "Manual pair" : corrected ? "Verify pair" : "Label match";
   const warning = tab.result.issues.length ? "Verify base/register · " : "";
   const review = (held ? d!.action + " · " : "") + source + " · " + r.status;
   page.status = (skip ? "Skipped · " + skip : warning + review) + change;
   if (skip) page.alignment = "Unchecked";
-  return { page, base, next, fit, skip };
+  return {
+    page,
+    base,
+    next,
+    fit,
+    skip,
+    identityChecked: !!base && (!skip || geometryMismatch),
+  };
 }
-type Description = ReturnType<typeof describe>;
+type Description = ReturnType<typeof describeComparison>;
 function bytes(c: HTMLCanvasElement) {
   return c.getContext("2d")!.getImageData(0, 0, c.width, c.height).data;
 }
@@ -102,7 +112,14 @@ async function pairRaster(
 ): Promise<RasterPair> {
   const frame = frameFor(base, next, fit?.transform ?? { a: 1, b: 0, x: 0, y: 0 }, 0);
   const scale = Math.min(2600 / Math.max(frame.w, frame.h), Math.sqrt(2400000 / (frame.w * frame.h)));
-  const area = { angle: 0, x: 0, y: 0, scale, w: frame.w * scale, h: frame.h * scale };
+  const area = {
+    angle: 0,
+    x: 0,
+    y: 0,
+    scale,
+    w: frame.w * scale,
+    h: frame.h * scale,
+  };
   const first = await raster(base, area, signal, frame.original);
   const second = await raster(next, area, signal, frame.incoming);
   const { width, height } = first;
@@ -128,7 +145,9 @@ async function pairRaster(
 
 async function analyzePair(pair: RasterPair, config: Settings, signal: AbortSignal) {
   signal.throwIfAborted();
-  const worker = new Worker(new URL("./change-worker.js", import.meta.url), { type: "module" });
+  const worker = new Worker(new URL("./change-worker.js", import.meta.url), {
+    type: "module",
+  });
   let cancel: () => void = () => {};
   try {
     return await new Promise<Analysis>((resolve, reject) => {
@@ -167,6 +186,24 @@ function evidence(page: ComparisonPage, pair: RasterPair, r: Analysis): Comparis
     removed: r.removed,
     regions: r.regions,
     truncated: r.truncated,
+  };
+}
+
+// The sheet register and addendum brief share the same eligibility, pixels and filters.
+export async function summaryRaster(
+  description: Description,
+  config: Settings,
+  signal: AbortSignal,
+  includeOverlay = false,
+) {
+  const { page, base, next, fit, skip } = description;
+  if (!base || skip) return { page };
+  const pair = await pairRaster(base, next, fit, signal);
+  const result = await analyzePair(pair, config, signal);
+  signal.throwIfAborted();
+  return {
+    page: evidence(page, pair, result),
+    overlay: includeOverlay ? paint(pair, result, true) : undefined,
   };
 }
 
@@ -251,7 +288,7 @@ export function openComparison(tab: Tab, initial: number, align: (index: number)
     const index = sheet.selectedIndex;
     if (cache?.index !== index || hidden()) paper.replaceChildren();
     buttons();
-    const { page, base, next, fit, skip } = describe(tab, index, false);
+    const { page, base, next, fit, skip } = describeComparison(tab, index, false);
     btn("compareAlign").disabled = !base;
     const config = settings();
     for (const key of ["opacity", "threshold", "minPixels"])
@@ -322,7 +359,7 @@ export function openComparison(tab: Tab, initial: number, align: (index: number)
     try {
       for (const i of indices) {
         signal.throwIfAborted();
-        const { page, base, next, fit, skip } = describe(tab, i, batch);
+        const { page, base, next, fit, skip } = describeComparison(tab, i, batch);
         reportStatus.textContent = "Preparing " + (pages.length + 1) + " / " + indices.length;
         if (skip || !base) {
           pages.push(page);
@@ -343,7 +380,9 @@ export function openComparison(tab: Tab, initial: number, align: (index: number)
       signal.throwIfAborted();
       const file = pdf
         ? await reportPDF(pages, config, signal)
-        : new Blob([reportCSV(pages, config)], { type: "text/csv;charset=utf-8" });
+        : new Blob([reportCSV(pages, config)], {
+            type: "text/csv;charset=utf-8",
+          });
       signal.throwIfAborted();
       offer(file, "plan-comparison." + (pdf ? "pdf" : "csv"));
       downloads.prepend(
@@ -359,7 +398,7 @@ export function openComparison(tab: Tab, initial: number, align: (index: number)
     } finally {
       if (dialog.open && job?.signal === signal && dialog.onclose === cleanup) {
         exporting = sheet.disabled = fieldset.disabled = input("batch").disabled = false;
-        btn("compareAlign").disabled = !describe(tab, sheet.selectedIndex, false).base;
+        btn("compareAlign").disabled = !describeComparison(tab, sheet.selectedIndex, false).base;
         btn("cancelExport").hidden = true;
         buttons();
       }

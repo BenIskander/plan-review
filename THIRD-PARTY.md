@@ -32,3 +32,9 @@ and in `vendor/notices/`.
 TypeScript, Biome, Playwright, the browser used for tests and pypdf are development
 or verification tools. They are installed separately and are absent from the
 static release. See package-lock.json and samples/requirements.txt in the source.
+
+## Windows local AI editions
+
+The Windows distributions include the unmodified OpenJS Node.js 24.24.0 x64 executable and a CPU-only build of llama.cpp b13399 compiled from the upstream source. The private Windows package manifest records each component, pinned revision and file digest. The extracted licenses folder contains Node and bundled dependency notices, the llama.cpp MIT license, and the LLVM and MinGW runtime notices. The browser distribution has its own asset manifest.
+
+The optional Qwen3-1.7B Q8_0 GGUF is published by the Qwen team under Apache License 2.0. The Full Offline edition carries the original bytes. Windows Setup can acquire the same pinned model after the user opts in. The Windows editions include the upstream Qwen license. See the [official pinned distribution](https://huggingface.co/Qwen/Qwen3-1.7B-GGUF/tree/61cf2fab285ddd4cad3dafa9c69dfef96426ee0b), [Node release](https://nodejs.org/dist/v24.24.0/) and [llama.cpp sources](https://github.com/ggml-org/llama.cpp/tree/f25664a24c273e2a8a5f9123f92f9c664798d2e7).

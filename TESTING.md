@@ -355,3 +355,12 @@ Count eight criteria. The prior 200 criteria remain required and their release e
 | P06 | Documentation | Verify installation, recovery, upgrade, troubleshooting, developer guidance, attribution, license and documented product limits. Include user documentation in the package. |
 | P07 | Publication | Verify the release, deployment, current version, installer download, checksums and anonymous installation. Keep earlier downloads available. |
 | P08 | Continuity | Record evidence, limits, versions and the next priority. Prepare a private release recap. Check user feedback after publication and resolve new defects in subsequent releases. |
+
+## Local addendum summary release acceptance
+
+1. Account for every Alder Court incoming page and check each source, crop, action and exported citation.
+2. Compare the fictional Mill Creek sets using the original PDF text and page order as the reference. Verify clear width, directive and negation, unchanged rotated sheet, duplicate labels, scan and partial coverage. Count omissions, false claims and invalid citations in Standard and Qwen output.
+3. Exercise invalid inference output, cancellation, source changes, model absence and busy status. Standard evidence remains available.
+4. Check the installer on clean Windows x64 without development tools. Test opt-in, Skip, local file, Settings, interruptions, space, reinstall, downgrade, rollback and shared model removal.
+5. Verify all binaries, model, licenses and manifests. Test CPU inference from the recommended installation with networking blocked and from both offline modes on a clean disconnected Windows machine. Measure package bytes, installed storage, cold start, timing and memory.
+6. Apply all existing release gates to the actual candidate. Verify public downloads anonymously before changing the repository description or topics.

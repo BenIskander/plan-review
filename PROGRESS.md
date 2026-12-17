@@ -298,3 +298,13 @@ The core phase roadmap is released through v1.0.0. Start on development/maintena
 The next highest-value improvement is a portable project backup and restore format. Browser recovery currently belongs to one profile and origin. Define a versioned archive that preserves source files, recorded issues, markups, takeoffs, comments and OCR, checks integrity and refuses unknown schemas without replacing current work. Import as a new project. Clearly distinguish included project data from separate room history and insight review files. Assign implementation and independent recovery/accuracy tests before editing. A later priority is an immutable application asset bundle for coherent upgrades. Keep the cached-template regression.
 
 This execution leaves no autonomous development running after the final report. Future work resumes from these records. Private LinkedIn drafts remain outside Git and have not been published.
+
+## In development · v1.1.0 local addendum summaries
+
+Branch development/local-addendum-summaries starts from the verified v1.0.0 records at 4cf4ead. The initial release audit found a clean checkout, no open issues or pull requests, successful CI, and the live viewer displaying v1.0.0. Candidate work uses the [local summary acceptance checks](TESTING.md#local-addendum-summary-release-acceptance) and [task ownership](TASKS.md). Preserve the backup/restore research for a later release.
+
+The first Windows opt-in download completed and matched the pinned 1,834,426,016 bytes. A separate installer rehearsal canceled a real transfer at 440,269,161 bytes and successfully retried. The reduced CPU build reproduced the same executable digest from a second compiler build. Final Windows packages use that CPU executable and the signed Node.js 24.24.0 runtime.
+
+Independent field review retained 11 of 11 incoming rows over Alder Court and Mill Creek. Every checked literal, file, page, role and rotation matched its PDF. The model selected six of 11 eligible evidence items. The register retained all pages. Regression tests cover grouped decisions, both original and incoming citations for a held revision, separate Qwen export records and startup with v1.0.0 cached modules. See [the test procedures](TESTING.md).
+
+The release decision still requires a clean supported Windows x64 installation, including actual disconnection for offline acceptance. Isolated application folders and blocked-request tests on the development host provide additional evidence. Verify the candidate on the fresh guest, record results, then complete remaining release gates. Until then the live deployment and latest release are v1.0.0.

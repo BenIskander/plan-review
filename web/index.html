@@ -29,7 +29,9 @@
     <link rel="stylesheet" href="./insights.css" />
     <link rel="stylesheet" href="./team.css" />
     <link rel="stylesheet" href="./team-board.css" />
+    <link rel="stylesheet" href="./summary.css" />
     <script type="module" src="./main.js"></script>
+    <script type="module" src="./local-settings.js"></script>
   </head>
   <body>
     <header>
@@ -1191,11 +1193,26 @@
         <button id="compareFit">Fit</button><button id="compareZoom">Actual pixels</button>
         <span class="stretch"></span>
         <label><input id="batch" type="checkbox" />All incoming pages</label>
+        <button id="summarizeChanges" hidden>Summarize changes</button>
         <button id="changesCSV">CSV report</button>
         <button id="changesPDF" class="primary">Comparison PDF</button>
         <button id="cancelExport" hidden>Stop</button>
       </div>
       <div id="compareDownloads" hidden></div>
+    </dialog>
+    <dialog id="addendumSummary" aria-labelledby="summaryTitle">
+      <div class="dialogTitle"><h2 id="summaryTitle">Addendum change summary</h2>
+        <button id="summaryClose" class="icon" data-icon="close" aria-label="Close summary"></button></div>
+      <div class="summaryBody">
+        <p id="summaryStatus" role="status"></p>
+        <section id="meetingBrief" aria-label="Meeting summary"></section>
+        <div id="summaryRows"></div>
+      </div>
+      <div id="summaryActions">
+        <button id="summaryStop">Cancel</button>
+        <button id="summaryCSV">Export CSV</button><button id="summaryPDF">Export PDF brief</button>
+        <a id="summaryDownload" hidden download>Download</a>
+      </div>
     </dialog>
     <dialog id="alignDialog" aria-labelledby="alignTitle">
       <div class="alignHeader">

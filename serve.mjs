@@ -19,7 +19,8 @@ const types = {
   ".wasm": "application/wasm",
   ".ttf": "font/ttf",
 };
-export function serve({ port = 4173, team, origin, open = false } = {}) {
+export function serve({ port = 4173, team, origin, ai, open = false } = {}) {
+  if (ai && (team || origin)) throw Error("Use the local viewer for AI.");
   // Apply the same allowlist to both launchers. Files saved alongside the
   // installation are private, even when their names use familiar extensions.
   const manifest = JSON.parse(readFileSync(new URL("./team-assets.json", root), "utf8"));
@@ -36,6 +37,10 @@ export function serve({ port = 4173, team, origin, open = false } = {}) {
       )
         return res.writeHead(403).end();
       res.setHeader("Content-Security-Policy", "frame-ancestors 'none'");
+      if (ai && (req.url === "/local-ai" || req.url === "/plan-review/local-ai")) {
+        await ai.handle(req, res, expected);
+        return;
+      }
       if (team) {
         if (req.url === "/team-room" || req.url === "/plan-review/team-room") {
           await team.handle(req, res, expected);
@@ -44,8 +49,7 @@ export function serve({ port = 4173, team, origin, open = false } = {}) {
       }
       if (!["GET", "HEAD"].includes(req.method)) throw Error();
       const path =
-        new URL(req.url, "http://127.0.0.1").pathname.replace(/^\/(?:plan-review\/)?/, "") ||
-        "index.html";
+        new URL(req.url, "http://127.0.0.1").pathname.replace(/^\/(?:plan-review\/)?/, "") || "index.html";
       if (
         !assets.has(path) ||
         !/^[a-zA-Z0-9_.-]+(?:\/[a-zA-Z0-9_.-]+)*$/.test(path) ||
@@ -59,6 +63,12 @@ export function serve({ port = 4173, team, origin, open = false } = {}) {
         "X-Content-Type-Options": "nosniff",
       });
       if (req.method === "HEAD") res.end();
+      else if (ai && path === "index.html" && req.headers.host === host.host)
+        res.end(
+          data
+            .toString("utf8")
+            .replace("</head>", '<meta name="plan-review-local-ai" content="' + ai.token + '"></head>'),
+        );
       else if (team && path === "index.html")
         res.end(
           data.toString("utf8").replace("</head>", '<meta name="plan-review-team" content="v1"></head>'),
@@ -68,6 +78,7 @@ export function serve({ port = 4173, team, origin, open = false } = {}) {
       res.writeHead(404).end();
     }
   });
+  if (ai) server.on("close", ai.close);
   server.on("error", () => {
     console.error("Cannot start Plan Review. Check the local port.");
     process.exitCode = 1;
@@ -83,9 +94,20 @@ export function serve({ port = 4173, team, origin, open = false } = {}) {
   });
   return server;
 }
+export async function serveWindows({ port = 48737, open = false } = {}) {
+  if (process.platform !== "win32") throw Error("Use the Windows x64 package for local AI.");
+  const appRoot = fileURLToPath(root);
+  const { createBridge } = await import("./windows/inference-bridge.mjs");
+  const { createModelManager } = await import("./windows/model-manager.mjs");
+  const ai = createBridge(appRoot, await createModelManager({ appRoot }));
+  return serve({ port, open, ai });
+}
 if (import.meta.main) {
   try {
-    serve({ port: Number(process.env.PORT || 4173), open: process.argv.includes("--open") });
+    serve({
+      port: Number(process.env.PORT || 4173),
+      open: process.argv.includes("--open"),
+    });
   } catch {
     console.error("Cannot start Plan Review. Extract the complete release and check the port.");
     process.exitCode = 1;

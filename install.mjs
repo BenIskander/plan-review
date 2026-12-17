@@ -8,6 +8,7 @@ import {
   readdir,
   realpath,
   rename,
+  statfs,
   writeFile,
 } from "node:fs/promises";
 import { constants, createReadStream } from "node:fs";
@@ -78,9 +79,7 @@ async function plainPath(path, file = false) {
     if (stat.isSymbolicLink() || (i < parts.length - 1 && !stat.isDirectory()))
       throw Error("Use a folder without symbolic links or junctions.");
     if (i === parts.length - 1 && (file ? !stat.isFile() : !stat.isDirectory()))
-      throw Error(
-        file ? "A packaged file is not a regular file." : "The installation path is not a folder.",
-      );
+      throw Error(file ? "A packaged file is not a regular file." : "The installation path is not a folder.");
   }
   return absolute;
 }
@@ -101,9 +100,7 @@ function fileName(path) {
       .split("/")
       .every(
         (p) =>
-          !p.startsWith(".") &&
-          !p.endsWith(".") &&
-          !/^(con|prn|aux|nul|com[1-9]|lpt[1-9])(?:\.|$)/i.test(p),
+          !p.startsWith(".") && !p.endsWith(".") && !/^(con|prn|aux|nul|com[1-9]|lpt[1-9])(?:\.|$)/i.test(p),
       )
   );
 }
@@ -130,8 +127,8 @@ async function readState(root) {
   }
   return { state, raw };
 }
-async function checkLaunchers(root) {
-  for (const [name, text] of launchers) {
+async function checkLaunchers(root, entries) {
+  for (const [name, text] of entries) {
     const path = join(root, name);
     if (await info(path)) {
       await plainPath(path, true);
@@ -140,14 +137,104 @@ async function checkLaunchers(root) {
     }
   }
 }
+const windowsLauncher = [
+  "@echo off",
+  "setlocal DisableDelayedExpansion",
+  'set "PLAN_REVIEW_INSTALL=%~dp0"',
+  'set "PSModulePath=%SystemRoot%\\System32\\WindowsPowerShell\\v1.0\\Modules"',
+  "\"%SystemRoot%\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" -NoProfile -NonInteractive -Command \"$ErrorActionPreference='Stop'; $root=$env:PLAN_REVIEW_INSTALL; $state=Get-Content -Raw -LiteralPath (Join-Path $root 'plan-review-install.json') | ConvertFrom-Json; if($state.application -cne 'BenIskander/plan-review' -or $state.current -notmatch '^\\d+\\.\\d+\\.\\d+(?:-[A-Za-z0-9.-]+)?$'){throw 'Invalid installation record'}; $entry=Join-Path $root ('versions/'+$state.current+'/Start.cmd'); & $entry; exit $LASTEXITCODE\"",
+  "",
+].join("\r\n");
+const windowsEntry = "Start-Plan-Review-Windows.cmd";
+const windowsManifest = "windows-package.json";
+const nativeFiles = ["runtime/node.exe", "runtime/llama/llama-completion.exe"];
+
+// Installation and portable launches consume the private distribution manifest.
+// Only team-assets.json controls which resources can be served over HTTP.
+export async function verifyWindowsPackage(root) {
+  const path = join(root, windowsManifest);
+  await plainPath(path, true);
+  const bytes = await readFile(path);
+  const record = JSON.parse(bytes.toString("utf8"));
+  if (
+    record.application !== application ||
+    record.format !== 1 ||
+    !Array.isArray(record.files) ||
+    record.files.length < 3 ||
+    record.files.length > 10000
+  )
+    throw Error("Invalid Windows package manifest.");
+  const hashes = new Map([[windowsManifest, createHash("sha256").update(bytes).digest("hex")]]);
+  const names = new Set([windowsManifest]);
+  let footprint = bytes.length;
+  for (const row of record.files) {
+    if (
+      !row ||
+      !fileName(row.path) ||
+      names.has(row.path.toLowerCase()) ||
+      !Number.isSafeInteger(row.bytes) ||
+      row.bytes <= 0 ||
+      !/^[a-f0-9]{64}$/.test(row.sha256) ||
+      /^models\//i.test(row.path) ||
+      /\.gguf$/i.test(row.path)
+    )
+      throw Error("Invalid Windows package entry.");
+    names.add(row.path.toLowerCase());
+    const file = join(root, row.path);
+    await plainPath(file, true);
+    if ((await lstat(file)).size !== row.bytes || (await digest(file)) !== row.sha256)
+      throw Error("Windows package verification failed: " + row.path);
+    hashes.set(row.path, row.sha256);
+    footprint += row.bytes;
+  }
+  for (const name of [
+    ...nativeFiles,
+    "team-assets.json",
+    "windows/Run.cmd",
+    "windows/launch.mjs",
+    "windows/setup.mjs",
+    "windows/model-manager.mjs",
+    "windows/inference-bridge.mjs",
+    "windows/inference.mjs",
+  ]) {
+    if (!hashes.has(name)) throw Error("Windows package is incomplete: " + name);
+  }
+  const assetsBytes = await readFile(join(root, "team-assets.json"));
+  const publicFiles = JSON.parse(assetsBytes);
+  if (
+    createHash("sha256").update(assetsBytes).digest("hex") !== hashes.get("team-assets.json") ||
+    !Array.isArray(publicFiles) ||
+    !publicFiles.includes("index.html") ||
+    publicFiles.some(
+      (name) =>
+        !fileName(name) ||
+        !hashes.has(name) ||
+        /^(?:runtime|models|windows|licenses)\//i.test(name) ||
+        /\.(?:dll|exe|gguf)$/i.test(name),
+    )
+  )
+    throw Error("Invalid public asset list in Windows package.");
+  if (hashes.get(nativeFiles[0]) !== "48d1892809ac34d21aed7b21b3fbf6d6a4273b34a6637215e02f2d8fcefcb38e")
+    throw Error("Unexpected Node runtime.");
+  if (hashes.get(nativeFiles[1]) !== "a85d68f6efc8355192d29f7db23a08cccdc978e223ac08f41c3aeb183845baa0")
+    throw Error("Unexpected CPU runtime.");
+  for (const file of await readdir(join(root, "runtime"), {
+    recursive: true,
+    withFileTypes: true,
+  })) {
+    const name = relative(root, join(file.parentPath, file.name)).split(sep).join("/");
+    if (file.isSymbolicLink() || (!file.isDirectory() && !nativeFiles.includes(name)))
+      throw Error("Unexpected file in the private runtime directory.");
+  }
+  return { hashes, footprint };
+}
 export function defaultDirectory() {
   if (windows) {
     if (!process.env.LOCALAPPDATA || !isAbsolute(process.env.LOCALAPPDATA))
       throw Error("Choose an installation folder with --directory.");
     return join(process.env.LOCALAPPDATA, "PlanReview");
   }
-  if (process.platform === "darwin")
-    return join(homedir(), "Library", "Application Support", "PlanReview");
+  if (process.platform === "darwin") return join(homedir(), "Library", "Application Support", "PlanReview");
   return join(
     process.env.XDG_DATA_HOME && isAbsolute(process.env.XDG_DATA_HOME)
       ? process.env.XDG_DATA_HOME
@@ -155,15 +242,19 @@ export function defaultDirectory() {
     "PlanReview",
   );
 }
-export async function install({
-  source = fileURLToPath(new URL(".", import.meta.url)),
-  directory = defaultDirectory(),
-} = {}) {
+export async function install({ source = fileURLToPath(new URL(".", import.meta.url)), directory } = {}) {
   supportedNode();
   source = await plainPath(source);
   if (!(await info(source))) throw Error("Extract the complete release before installing.");
   source = await realpath(source);
-  directory = await plainPath(directory);
+  const privatePackage = (await info(join(source, windowsManifest)))
+    ? await verifyWindowsPackage(source)
+    : null;
+  if (privatePackage && !windows) throw Error("Use Windows x64 for this edition.");
+  const entries = privatePackage ? new Map([[windowsEntry, windowsLauncher]]) : launchers;
+  directory = await plainPath(
+    directory || (privatePackage ? defaultDirectory() + "-Windows" : defaultDirectory()),
+  );
   if (
     directory === parse(directory).root ||
     directory === resolve(homedir()) ||
@@ -205,14 +296,21 @@ export async function install({
   }
   // Bind the file list to one snapshot. A later manifest read could describe
   // different files from those being copied into the selected version.
-  const hashes = new Map([
-    ["team-assets.json", createHash("sha256").update(manifestBytes).digest("hex")],
-  ]);
+  const hashes = new Map([["team-assets.json", createHash("sha256").update(manifestBytes).digest("hex")]]);
   for (const name of files) {
     const path = join(source, name);
     await plainPath(path, true);
     if (!(await info(path))) throw Error("Incomplete release. Extract the whole ZIP.");
     hashes.set(name, await digest(path));
+  }
+  if (privatePackage) {
+    for (const [name, hash] of hashes)
+      if (privatePackage.hashes.get(name) !== hash)
+        throw Error("The public release and Windows manifest differ.");
+    for (const name of files)
+      if (/^(?:windows|models|runtime|licenses)\//i.test(name) || /\.(?:dll|exe|gguf)$/i.test(name))
+        throw Error("Private file in web manifest.");
+    for (const [name, hash] of privatePackage.hashes) hashes.set(name, hash);
   }
   const indexBytes = await readFile(join(source, "index.html"));
   if (createHash("sha256").update(indexBytes).digest("hex") !== hashes.get("index.html"))
@@ -226,10 +324,11 @@ export async function install({
   const prior = await readState(directory);
   if (!prior && (await info(directory)) && (await readdir(directory)).length)
     throw Error("This folder already contains other files. Choose a new dedicated folder.");
-  await checkLaunchers(directory);
+  await checkLaunchers(directory, entries);
   const versions = join(directory, "versions");
   await plainPath(versions);
-  const destination = join(versions, version);
+  const versionKey = privatePackage ? version + "-windows-x64" : version;
+  const destination = join(versions, versionKey);
   await plainPath(destination);
   const existing = await info(destination);
   if (existing) {
@@ -238,6 +337,21 @@ export async function install({
       if (!(await info(join(destination, name))) || (await digest(join(destination, name))) !== hash)
         throw Error("This version's files differ. Preserve them and choose another installation folder.");
     }
+  }
+  if (privatePackage) {
+    let ancestor = directory;
+    while (!(await info(ancestor))) ancestor = dirname(ancestor);
+    const disk = await statfs(ancestor, { bigint: true });
+    const needed = (existing ? 0 : privatePackage.footprint) + 65536;
+    const free = disk.bavail * disk.bsize;
+    console.log(
+      "Application staging needs " +
+        needed.toLocaleString() +
+        " bytes. Available: " +
+        free.toLocaleString() +
+        " bytes.",
+    );
+    if (free < BigInt(needed)) throw Error("Insufficient space for Windows setup.");
   }
   await mkdir(directory, { recursive: true });
   // A null record permits a safe retry after a failed first installation.
@@ -248,7 +362,7 @@ export async function install({
       { flag: "wx" },
     );
   const initial = (await readState(directory)).raw;
-  for (const [name, text] of launchers) {
+  for (const [name, text] of entries) {
     const path = join(directory, name);
     if (!(await info(path))) await writeFile(path, text, { flag: "wx", mode: 0o755 });
   }
@@ -266,11 +380,12 @@ export async function install({
     await rename(staging, destination);
   }
   await plainPath(directory);
-  await checkLaunchers(directory);
+  await checkLaunchers(directory, entries);
+  if (privatePackage) await verifyWindowsPackage(destination);
   if ((await readState(directory)).raw !== initial)
     throw Error("Another installation changed the selected version. Retry after it finishes.");
   const pending = join(directory, ".plan-review-activation-" + crypto.randomUUID() + ".json");
-  await writeFile(pending, JSON.stringify({ schema: 1, application, current: version }) + "\n", {
+  await writeFile(pending, JSON.stringify({ schema: 1, application, current: versionKey }) + "\n", {
     flag: "wx",
   });
   await rename(pending, join(directory, stateFile));
@@ -278,19 +393,47 @@ export async function install({
     version,
     directory,
     app: destination,
-    launcher: join(directory, windows ? "Start-Plan-Review.cmd" : "start-plan-review.sh"),
+    launcher: join(
+      directory,
+      privatePackage ? windowsEntry : windows ? "Start-Plan-Review.cmd" : "start-plan-review.sh",
+    ),
     reused: !!existing,
+    windowsEdition: !!privatePackage,
   };
 }
 async function main() {
   const args = process.argv.slice(2);
-  if (args.length && (args.length !== 2 || args[0] !== "--directory" || !args[1]))
-    throw Error("Usage: node install.mjs [--directory <folder>]");
-  const result = await install({ directory: args.length ? args[1] : defaultDirectory() });
+  const options = new Map();
+  for (let i = 0; i < args.length; i += 2) {
+    if (!["--directory", "--ai", "--model-file"].includes(args[i]) || !args[i + 1] || options.has(args[i]))
+      throw Error(
+        "Usage: install.mjs [--directory <folder>] [--ai skip|download|bundled|file] [--model-file <GGUF>]",
+      );
+    options.set(args[i], args[i + 1]);
+  }
+  const mode = options.get("--ai");
+  const file = options.get("--model-file");
+  if ((mode && !["skip", "download", "bundled", "file"].includes(mode)) || (mode === "file") !== !!file)
+    throw Error("Choose a supported setup action. File setup requires --model-file.");
+  if (mode && !(await info(fileURLToPath(new URL(windowsManifest, import.meta.url)))))
+    throw Error("Select a Windows package for AI setup.");
+  const result = await install({ directory: options.get("--directory") });
   console.log(
     "Plan Review " + result.version + (result.reused ? " verified in " : " installed in ") + result.app,
   );
   console.log("Start with " + result.launcher);
+  if (result.windowsEdition) {
+    try {
+      const { configureAI } = await import(pathToFileURL(join(result.app, "windows", "setup.mjs")));
+      await configureAI(result.app, fileURLToPath(new URL(".", import.meta.url)), { mode, file });
+    } catch (error) {
+      console.error(
+        "Drawing review is installed. Local AI setup needs attention in Settings.",
+        error.message,
+      );
+      process.exitCode = 1;
+    }
+  }
   console.log(
     "Use the same browser profile at http://127.0.0.1:48737/ to recover projects. Wait for Saved before closing.",
   );

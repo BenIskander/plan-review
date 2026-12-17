@@ -188,3 +188,13 @@ Published v1.0.0 after all [eight production criteria](TESTING.md#phase-12-accep
 | Independent product QA | tests/production.spec.mjs, otherwise read only | Check the previous phase evidence and user requirements. Verify version, offline guide and installed field workflows independently. Report missing functionality and defects. | Earlier 200 criteria audited. Six focused checks passed across three engines. |
 | Lead | src/main.ts, web/index.html, web/workspace.css, scripts/build.mjs, scripts/guide.mjs and release records | Integrate visible version and offline field guide, audit prior phase requirements, run validation, direct independent review and publish. | Implemented. Full verification and publication passed. |
 | Independent production reviewer | Read only | Review installation, guide rendering, build and Help for correctness and preservation of private files. | PR-82 independently corrected and rechecked. No further blocker found. |
+
+## Local addendum summaries · v1.1.0 candidate
+
+| Owner | Files and responsibilities |
+| --- | --- |
+| Distribution engineer | Windows setup, version and edition launchers, CPU runtime build, private manifest, reproducible Windows packages and dependency notices. |
+| Inference engineer | Optional loopback bridge, managed CPU process, schema-constrained evidence selection, timing and memory measurement. |
+| Comparison engineer | Comparison eligibility, cited evidence, meeting brief, finding review, navigation and report exports. |
+| Lead | Verified model manager, Settings, fictional Mill Creek fixture, integration and release decision. |
+| Independent reviewers | Rehearse installer and field acceptance, inspect privacy and sources, verify public deliverables before release closure. |

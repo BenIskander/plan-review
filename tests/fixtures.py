@@ -6,11 +6,13 @@ from pypdf.annotations import Link
 from pypdf.generic import ArrayObject, DecodedStreamObject, DictionaryObject, NameObject, RectangleObject, TextStringObject
 
 from symbol_drawings import generate as generate_symbol_drawings
+from addendum_drawings import generate as generate_addendum
 from coordination_drawings import generate as generate_coordination
 
 OUT = Path(__file__).with_name("fixtures")
 OUT.mkdir(exist_ok=True)
 generate_coordination(OUT)
+generate_addendum(OUT)
 
 
 def page(doc, sheet, rev, wall=180, angle=0, crop=False, conflict=False, split=False):

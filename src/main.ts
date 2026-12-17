@@ -27,6 +27,7 @@ import { installMenus } from "./workspace-menu.js";
 import { icons } from "./icons.js";
 import { openTakeoff } from "./takeoff.js";
 import { openMarkups } from "./markups.js";
+import * as comparisonModule from "./comparison.js";
 import { openComparison } from "./comparison.js";
 import { startAlignment } from "./alignment.js";
 import type { Registration } from "./geometry.js";
@@ -847,6 +848,30 @@ btn("control").onclick = () => {
   );
 };
 btn("compare").onclick = () => compareAll(false);
+const summaryButton = document.getElementById("summarizeChanges");
+if (summaryButton && typeof comparisonModule.describeComparison === "function" &&
+    typeof comparisonModule.summaryRaster === "function") summaryButton.hidden = false;
+summaryButton?.addEventListener("click", async () => {
+  if (!data || loading) return;
+  const owner = data;
+  let summary: typeof import("./summary.js");
+  try {
+    summary = await import("./summary.js");
+  } catch {
+    note("Summary needs a refresh", "Save or export your work, then reload the viewer to finish updating.");
+    return;
+  }
+  if (data !== owner || !dialog("comparison").open) return;
+  summary.openSummary(owner, (original, index) => {
+    if (data !== owner) return;
+    dialog("comparison").close();
+    if (original) lastBase = index;
+    else lastIncoming = index;
+    showSet(original);
+    if (!original && activeMode() !== "incoming")
+      document.querySelector<HTMLButtonElement>('button[data-mode="incoming"]')!.click();
+  });
+});
 function compareAll(batch: boolean) {
   if (!data || loading || !data.original.length) return;
   openComparison(

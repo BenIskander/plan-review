@@ -1,5 +1,10 @@
 # Changelog
 
+## In development · 1.1.0
+
+- Compare original plans and one addendum, inspect cited linework or literal notes, record follow-up and export a meeting brief.
+- Add Windows Setup with a bundled CPU runtime, optional verified Qwen3-1.7B download and a Full Offline edition.
+
 ## [1.0.0](https://github.com/BenIskander/plan-review/releases/tag/v1.0.0) · Construction document review
 
 - Bring the phase-based construction drawing, comparison, markup, measurement, issue, document control, visual search, project and local intelligence workflows into the production release.

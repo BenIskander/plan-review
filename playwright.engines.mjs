@@ -6,6 +6,10 @@ import base from "./playwright.config.mjs";
 const workflows = [
   "Alder Court · exact CSV",
   "Production ·",
+  "Addendum brief ·",
+  "Mill Creek ·",
+  "Field brief ·",
+  "Viewer upgrade ·",
   "Install · launch the actual viewer",
   "A-101 · real pixel differences",
   "Alignment · cropped, rotated",

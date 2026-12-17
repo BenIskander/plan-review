@@ -2,6 +2,15 @@
 
 Work through two handoffs on the fictional Alder Court Learning Center. First, follow a revised door into an addendum. Then check a procurement question against the drawings and specifications. All files for these exercises come with the offline package.
 
+## Prepare an addendum meeting brief
+
+1. Open the original drawings and one incoming addendum, or use the fictional Alder Court set. Open **Compare → Summarize changes**.
+2. Check incoming page count, compared pages and skips. In Alder Court, A-101 revision 1 pairs with original page 5. E-201 appears new. Both C-101 sheets require an identity check. Incoming page 5 needs a manual sheet ID. Review the changed-linework crop against the original before naming a changed building element.
+3. Select a finding to inspect its source. Expand the register entry to read the exact note or clause, see original and incoming page numbers, or inspect a change region. A held sheet still appears in the report. An omitted original sheet in a partial issue does not establish a deletion.
+4. Record **Follow up**, **Source checked** or **Dismissed**. Export the **PDF brief** or **CSV**, then select the download link. Check the received file. Review choices in this summary last for the current drawing session. Keep the exported record if you need it after closing.
+5. The Windows AI edition can prioritize cited evidence from this report on the local CPU. Exact dimensions, negations, sheet references and coverage come from the evidence register. Inspect OCR and weak alignment before relying on an interpretation. PDF text never authorizes sending the brief, changing a drawing or assigning trade responsibility.
+
+
 ## Start with a clean set
 
 Extract the entire ZIP and install Node.js 24.15 or later separately. On Windows, double-click **Start.cmd** for portable use or **Install.cmd** to create a dedicated copy and launcher. On other systems, use `node install.mjs` or run `node serve.mjs` from the extracted folder. Keep the server console open. See [offline setup and private hosting](OFFLINE.md) for locations and launch options. Keep personal documents and downloads outside the application folders and use a trusted browser profile.

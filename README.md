@@ -10,6 +10,24 @@ Use **Workspace settings → Shortcuts** or press **?** to open **Drawing contro
 
 ![A-101 Changes view showing the previous partition in red and the revised partition in blue between Commons 102 and Storage 103](docs/a101-comparison.png)
 
+## Review one addendum
+
+In the v1.1.0 candidate, open the original set and one incoming issue, then choose **Compare → Summarize changes**. Select a finding to inspect its source, record a follow-up and export a PDF brief or a CSV. Every incoming page has a register entry. The Windows edition can use Qwen3 to select meeting highlights from the verified evidence.
+
+| Edition | Candidate ZIP / extracted bytes | Choose it for | Setup |
+| --- | ---: | --- | --- |
+| Windows Setup x64 · recommended | 51,769,657 / 121,404,659 | A Windows field or office PC with internet available during installation | Extract the ZIP and open **Install.cmd**. Choose **Install local AI now**, **Use an existing model file** or **Skip for now**. The recommended ZIP includes Node and the CPU runtime. The optional model download is 1,834,426,016 bytes. |
+| Full Offline for Windows x64 | 1,886,195,827 / 1,955,830,675 | A disconnected Windows field computer | The ZIP includes both runtimes and the actual verified model. Open **Start.cmd** for portable use, or **Install.cmd** to copy the application to the PC. |
+| Standard | 12,131,640 / 18,947,152 | Cross-platform review or browser use | Use the public viewer or download Standard with Node.js 24.15 or later. It generates the cited report locally. |
+
+![Local Qwen3 meeting highlights and the cited Alder Court sheet register](docs/addendum-summary.png)
+
+Windows install data use the extracted application footprint plus a small launcher and installation record. Enabling the managed model adds 1,834,426,016 model bytes plus a catalogue. Portable Full Offline reads its included model in place. The tested Windows host has a Ryzen AI MAX+ 395 CPU and 32 GiB nominal RAM. Two CPU generation runs took 3.66 and 2.75 seconds with an observed peak child working set of 2.40 GB. These timings use small controlled evidence batches.
+
+For example, the Alder Court report pairs A-101 revision 1 with original page 5. It flags E-201 as a possible addition, holds both C-101 copies and calls for a manual identity check on incoming page 5. Inspect the overlay before interpreting the changed linework. The model can prioritize those findings. Exact sheet numbers, dimensions and links are assembled from the evidence register.
+
+Summaries run on the local CPU in Windows AI editions. Setup contacts Hugging Face only when you choose a download. The browser sends bounded evidence to its own loopback server during local inference. Source PDFs, evidence and results stay on the device. See the [offline guide](OFFLINE.md) for installation, storage and removal.
+
 ## Try the Alder Court example
 
 The viewer starts on **A-101**, incoming page 2 of 5, paired with original page 5 of 12. Alder Court is a fictional learning center.

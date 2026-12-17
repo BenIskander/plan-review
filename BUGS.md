@@ -91,3 +91,9 @@ Critical and high defects block release. A correction remains open until an inde
 ## Scope limits
 
 Static PDF extraction can preserve shared resources. It is unsuitable for redaction. OCR findings require review and alignment cannot compensate for scan warping. See the [user guide](README.md) for limitations.
+
+## Local addendum summary candidate
+
+- A single model catalogue could strand an earlier application's verified GGUF after a newer version installed different weights. Each digest now has its own catalogue. An independent downgrade test passed, including later removal by the new version.
+- A held same-revision row originally cited only its incoming page. Its revision statement now includes the matched original source. The sheet remains on hold for visual comparison.
+- Grouped duplicate summaries originally inherited the first page's individual review decision. A group now has its own identifier. PDF and CSV also identify Qwen-selected highlights separately from the deterministic meeting brief.
