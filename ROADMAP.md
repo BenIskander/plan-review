@@ -19,7 +19,7 @@ Each minor version owns the full phase in its row. Fixes and refinements follow 
 | 0.9.0 | Workspace and performance. Customizable panels, properties, menus, tools, themes, controls, shortcuts, layouts, accessibility, touch, high DPI, recovery and large-set performance. Released. |
 | 0.10.0 | Collaboration. Local and shared projects, self-hosting options, permissions, synchronized markups, comments, conflicts, activity and revisions. Preserve offline operation. Released. |
 | 0.11.0 | Optional document intelligence. Search, specification links, coordination checks, draft RFIs, constructability, scope and schedule risks, costs, procurement, responsibilities, submittals and note extraction. Cite source locations and mark suggestions for review. Keep core work independent of paid services. Released. |
-| 0.12.0 | Integration, reliability, memory, accuracy, cross-browser checks, accessibility, security review and complete user and developer guides. |
+| 0.12.0 | Integration, reliability, memory, accuracy, cross-browser checks, accessibility, security review and complete user and developer guides. Released. |
 | 1.0.0 | Production readiness only after every phase passes. Verify the complete workflow, public demo, installer and documentation. |
 
 ## Acceptance

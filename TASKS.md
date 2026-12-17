@@ -164,7 +164,7 @@ The lead integrated the worker, literal references, tagged comparison, on-device
 
 ## Phase 11 · Comprehensive integration testing
 
-Active on development/integration-testing from v0.11.0. Preserve the prior matrices and use the [integration criteria](TESTING.md) to authorize a candidate.
+Published v0.12.0 after all 12 integration criteria and all 12 release gates passed. Preserve the prior matrices and use the [integration criteria](TESTING.md) to authorize a candidate.
 
 | Owner | Exclusive paths | Work and dependencies |
 | --- | --- | --- |
