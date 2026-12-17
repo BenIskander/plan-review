@@ -364,3 +364,5 @@ Count eight criteria. The prior 200 criteria remain required and their release e
 4. Check the installer on clean Windows x64 without development tools. Test opt-in, Skip, local file, Settings, interruptions, space, reinstall, downgrade, rollback and shared model removal.
 5. Verify all binaries, model, licenses and manifests. Test CPU inference from the recommended installation with networking blocked and from both offline modes on a clean disconnected Windows machine. Measure package bytes, installed storage, cold start, timing and memory.
 6. Apply all existing release gates to the actual candidate. Verify public downloads anonymously before changing the repository description or topics.
+
+Use the [clean Windows acceptance procedure](tests/clean-windows/README.md) to verify the signed-off archive on a fresh connected guest and a disconnected guest. Keep private screenshots, logs and downloaded assets outside version control.

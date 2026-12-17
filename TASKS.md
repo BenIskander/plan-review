@@ -198,3 +198,5 @@ Published v1.0.0 after all [eight production criteria](TESTING.md#phase-12-accep
 | Comparison engineer | Comparison eligibility, cited evidence, meeting brief, finding review, navigation and report exports. |
 | Lead | Verified model manager, Settings, fictional Mill Creek fixture, integration and release decision. |
 | Independent reviewers | Rehearse installer and field acceptance, inspect privacy and sources, verify public deliverables before release closure. |
+
+The lead integrated the candidate. Independent reviewers verified both transfer recovery fixes, keyboard focus, source citations, packaged installation, model reuse and offline-edition inference on the development PC. The remaining prepublication assignment is clean Windows acceptance with verified network disconnection. Follow the [current handoff](PROGRESS.md#frozen-v110-application-candidate).

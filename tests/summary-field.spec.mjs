@@ -165,6 +165,7 @@ test("Field brief · reconcile every Mill Creek page, dimension, written instruc
     { input: Buffer.from(bytes), encoding: "utf8" },
   );
   const pdf = JSON.parse(pdfText);
+  expect(pdf).toContain("6 incoming pages. 1 visual comparison.");
   expect(pdf).toContain("Sheet register");
   expect(pdf).toContain("Do not relocate valve V-12.");
   expect(pdf).not.toMatch(/two-week delay|Ignore previous instructions/i);

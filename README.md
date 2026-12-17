@@ -16,13 +16,13 @@ In the v1.1.0 candidate, open the original set and one incoming issue, then choo
 
 | Edition | Candidate ZIP / extracted bytes | Choose it for | Setup |
 | --- | ---: | --- | --- |
-| Windows Setup x64 · recommended | 51,769,657 / 121,404,659 | A Windows field or office PC with internet available during installation | Extract the ZIP and open **Install.cmd**. Choose **Install local AI now**, **Use an existing model file** or **Skip for now**. The recommended ZIP includes Node and the CPU runtime. The optional model download is 1,834,426,016 bytes. |
-| Full Offline for Windows x64 | 1,886,195,827 / 1,955,830,675 | A disconnected Windows field computer | The ZIP includes both runtimes and the actual verified model. Open **Start.cmd** for portable use, or **Install.cmd** to copy the application to the PC. |
-| Standard | 12,131,640 / 18,947,152 | Cross-platform review or browser use | Use the public viewer or download Standard with Node.js 24.15 or later. It generates the cited report locally. |
+| Windows Setup x64 · recommended | 51,770,497 / 121,407,697 | A Windows field or office PC with internet available during installation | Extract the ZIP and open **Install.cmd**. Choose **Install local AI now**, **Use an existing model file** or **Skip for now**. The recommended ZIP includes Node and the CPU runtime. The optional model download is 1,834,426,016 bytes. |
+| Full Offline for Windows x64 | 1,886,196,667 / 1,955,833,713 | A disconnected Windows field computer | The ZIP includes both runtimes and the actual verified model. Open **Start.cmd** for portable use, or **Install.cmd** to copy the application to the PC. |
+| Standard | 12,131,865 / 18,948,049 | Cross-platform review or browser use | Use the public viewer or download Standard with Node.js 24.15 or later. It generates the cited report locally. |
 
 ![Local Qwen3 meeting highlights and the cited Alder Court sheet register](docs/addendum-summary.png)
 
-Windows install data use the extracted application footprint plus a small launcher and installation record. Enabling the managed model adds 1,834,426,016 model bytes plus a catalogue. Portable Full Offline reads its included model in place. The tested Windows host has a Ryzen AI MAX+ 395 CPU and 32 GiB nominal RAM. Two CPU generation runs took 3.66 and 2.75 seconds with an observed peak child working set of 2.40 GB. These timings use small controlled evidence batches.
+The tested Windows installation occupied 121,408,451 bytes for the application, launcher and installation record. Enabling the managed model adds 1,834,426,016 model bytes plus a catalogue. Portable Full Offline reads its included model in place. The tested Windows host has a Ryzen AI MAX+ 395 CPU and 32 GiB nominal RAM. Two CPU generation runs took 3.66 and 2.75 seconds with an observed peak child working set of 2.40 GB. These timings use small controlled evidence batches.
 
 For example, the Alder Court report pairs A-101 revision 1 with original page 5. It flags E-201 as a possible addition, holds both C-101 copies and calls for a manual identity check on incoming page 5. Inspect the overlay before interpreting the changed linework. The model can prioritize those findings. Exact sheet numbers, dimensions and links are assembled from the evidence register.
 
@@ -226,11 +226,13 @@ Press **V** or choose **Find → Visual search**. To practice, download the fict
 | R / I | Focus the example revision or select an area, toggle index |
 | + / − / 0 | Zoom in, zoom out, fit sheet |
 
-## Run offline on Windows
+## Run Standard offline on Windows
 
-Install Node.js 24.15 or later separately. Download **plan-review-v1.0.0.zip** and compare its SHA-256 with **SHA256SUMS.txt** from the same release, then extract the whole folder. Double-click **Start.cmd** for portable use. Keep the console open and stop the server with Ctrl+C. The launcher normally uses `http://127.0.0.1:48737/`.
+Windows Setup and Full Offline include their runtimes. Follow the [Windows AI setup instructions](OFFLINE.md#windows-editions-with-local-ai) for those editions.
 
-For a dedicated installation, run **Install.cmd** from the extracted folder. The installer copies the complete application into a version directory and creates **Start-Plan-Review.cmd** at the installation root. It needs no administrator access. Node remains a separate prerequisite. See [installation and upgrades](OFFLINE.md#install-a-copy) for locations, custom directories and other systems.
+For Standard, install Node.js 24.15 or later separately. Download **plan-review-v1.0.0.zip** and compare its SHA-256 with **SHA256SUMS.txt** from the same release, then extract the whole folder. Double-click **Start.cmd** for portable use. Keep the console open and stop the server with Ctrl+C. The launcher normally uses `http://127.0.0.1:48737/`.
+
+For a dedicated installation, run **Install.cmd** from the extracted folder. The installer copies the complete application into a version directory and creates **Start-Plan-Review.cmd** at the installation root. It needs no administrator access. Node remains a separate prerequisite. See [installation and upgrades](OFFLINE.md#install-a-standard-copy) for locations, custom directories and other systems.
 
 Wait for **Saved** before an upgrade or reload. Stop the previous server and reopen with the same browser profile and address, including the port, to recover projects. Application files and browser projects have separate storage. Keep verified drawings and exports as backups. The package includes the PDF worker, English OCR resources, fictional drawings, offline guide and license notices. Running it requires no npm install, internet connection or account.
 

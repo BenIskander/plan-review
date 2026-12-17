@@ -249,7 +249,7 @@ export function openSummary(tab: Tab, navigate: (original: boolean, index: numbe
   }
   const coverage = () =>
     rows.length +
-    " incoming pages · " +
+    (rows.length === 1 ? " incoming page · " : " incoming pages · ") +
     rows.filter((r) => r.compared).length +
     " visually compared · " +
     rows.filter((r) => !r.compared).length +

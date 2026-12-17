@@ -182,9 +182,10 @@ export async function summaryPDF(
     }
   }
   await write("Meeting summary", true);
-  await write(
-    rows.length + " incoming pages. " + rows.filter((r) => r.compared).length + " visual comparisons.",
-  );
+  const compared = rows.filter((r) => r.compared).length;
+  const pages = rows.length === 1 ? "page" : "pages";
+  const comparisons = compared === 1 ? "comparison" : "comparisons";
+  await write(`${rows.length} incoming ${pages}. ${compared} visual ${comparisons}.`);
   for (const f of headline) await finding(f);
   if (highlights.length) {
     await write("Qwen3 meeting highlights", true);
