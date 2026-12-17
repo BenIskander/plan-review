@@ -86,6 +86,7 @@ Critical and high defects block release. A correction remains open until an inde
 | PR-80 | Low | A synchronous index write failure could produce a page error when the transaction rolled back. | Abort within the index callback. Independent tests observed zero partial projects, recent entries or page errors in three engines. Closed. |
 | PR-81 | Medium | In WebKit, closing the field guide and Help after a pointer click could leave focus on the hidden notice dialog. | Focus the Help invoker before opening its dialog. Independent pointer and keyboard checks passed on Chromium, Firefox and WebKit, including closing a guide popup. Closed. |
 | PR-82 | Medium | Changing the extracted source manifest during installation could activate a copy missing a newly listed file. | Parse and hash the same manifest bytes. The independent mutation probe now aborts before activation, preserving the prior pointer, note and all ten previous file hashes. Closed. |
+| PR-83 | Medium | Cached v0.12.0 HTML loading the new script could fail to open Help or ordinary notices because the new About elements were missing. | Create optional Help elements when absent and show save/export-before-reload guidance when version metadata is missing. The old installed candidate reproduced the failure. Corrected installed copies passed in Chromium, Firefox and WebKit with ordinary notices, repeated guides, quota warnings and preserved private review export. Closed. |
 
 ## Scope limits
 

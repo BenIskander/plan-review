@@ -225,3 +225,97 @@ print(json.dumps({"pages":len(doc.pages),"marks":marks,"private":private}))
     expect(request.postData()).toBeNull();
   }
 });
+
+test("Production · cached drawing HTML keeps Help and storage warnings usable during an upgrade", async ({
+  page: p,
+}) => {
+  const pageURL = p.url();
+  const response = await p.request.get(pageURL);
+  expect(response.status()).toBe(200);
+  const legacy = await p.evaluate(
+    (html) => {
+      const old = new DOMParser().parseFromString(html, "text/html");
+      old.querySelector('meta[name="application-version"]')?.remove();
+      old.querySelector("#about")?.remove();
+      return "<!doctype html>" + old.documentElement.outerHTML;
+    },
+    await response.text(),
+  );
+  // A fresh script with the prior release's page shape must preserve the
+  // running review. Route only the page, keeping actual modules and workers.
+  await p.route(pageURL, (route) => route.fulfill({ contentType: "text/html", body: legacy }));
+  await p.reload();
+  await ready(p);
+  await expect(p.locator("#about")).toHaveCount(0);
+  await expect(p.locator('meta[name="application-version"]')).toHaveCount(0);
+  await review(p);
+
+  await p.evaluate(() => {
+    document.documentElement.requestFullscreen = async () => {
+      throw new DOMException("Unavailable", "NotAllowedError");
+    };
+  });
+  await p.click("#full");
+  await expect(p.locator("#notice")).toBeVisible();
+  await expect(p.locator("#noticeTitle")).toHaveText("Full screen unavailable");
+  await expect(p.locator("#noticeText")).toContainText("browser");
+  await expect(p.locator("#fieldGuide:visible")).toHaveCount(0);
+  await p.keyboard.press("Escape");
+
+  for (let i = 0; i < 2; i++) {
+    await p.click("#help");
+    await expect(p.locator("#notice")).toBeVisible();
+    await expect(p.locator("#noticeTitle")).toHaveText("Drawing controls");
+    await expect(p.locator("#version")).toHaveText(
+      /unknown|unavailable|unverified|not verified|(?:reload|refresh).*verify|cannot verify/i,
+    );
+    await expect(p.locator("#version")).not.toContainText("v" + version);
+    await expect(p.locator("#about")).toContainText(/refresh|reload/i);
+    await expect(p.locator("#about")).toContainText(/save|export|preserve/i);
+    await expect(p.locator("#about")).toContainText("Ben Iskander");
+    for (const id of ["about", "version", "fieldGuide"]) await expect(p.locator("#" + id)).toHaveCount(1);
+    const [guide] = await Promise.all([p.waitForEvent("popup"), p.click("#fieldGuide")]);
+    await expect(guide.getByRole("heading", { level: 1 })).toHaveText("Plan Review field guide");
+    await expect(guide.locator("body")).not.toContainText(privateNote);
+    await guide.close();
+    await p.keyboard.press("Escape");
+  }
+  await expect(p.locator("#sheet")).toHaveText("A-101");
+  await p.click("#review");
+  await expect(p.locator("#note")).toHaveValue(privateNote);
+  await expect(p.locator("#action")).toHaveValue("Reviewed");
+  await p.getByRole("button", { name: "Save review", exact: true }).click();
+  await p.click("#projects");
+  await p.fill("#projectName", "Alder Court · Cached release handoff");
+  await p.click("#saveProject");
+  await expect(p.locator("#storageStatus")).toContainText("Project saved");
+  await expect(p.locator("#saveProject")).toBeEnabled();
+  await p.keyboard.press("Escape");
+  await p.evaluate(() => {
+    const transaction = IDBDatabase.prototype.transaction;
+    IDBDatabase.prototype.transaction = function (stores, mode, ...args) {
+      if (mode === "readwrite" && this.name === "plan-review-projects") {
+        IDBDatabase.prototype.transaction = transaction;
+        throw new DOMException("No room", "QuotaExceededError");
+      }
+      return transaction.call(this, stores, mode, ...args);
+    };
+  });
+  await p.click("#bookmark");
+  await expect(p.locator("#notice")).toBeVisible();
+  await expect(p.locator("#noticeTitle")).toHaveText("Save failed");
+  await expect(p.locator("#noticeText")).toContainText("Keep this tab open");
+  await expect(p.locator("#fieldGuide:visible")).toHaveCount(0);
+  await expect(p.locator("#wsSavedStatus")).toHaveText("Save failed");
+  await p.keyboard.press("Escape");
+  await p.click("#review");
+  await expect(p.locator("#note")).toHaveValue(privateNote);
+  await expect(p.locator("#action")).toHaveValue("Reviewed");
+  await p.getByRole("button", { name: "Save review", exact: true }).click();
+  const [exported] = await Promise.all([p.waitForEvent("download"), p.click("#export")]);
+  const input = await readFile(await exported.path());
+  const parse =
+    "import csv,io,json,sys\nprint(json.dumps(list(csv.DictReader(io.StringIO(sys.stdin.buffer.read().decode('utf-8-sig'))))))";
+  const rows = JSON.parse(execFileSync("python", ["-I", "-B", "-c", parse], { input, encoding: "utf8" }));
+  expect(rows[1]).toMatchObject({ sheet_id: "A-101", decision: "Reviewed", note: privateNote });
+});

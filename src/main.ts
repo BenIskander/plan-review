@@ -88,10 +88,30 @@ function status(r: Review) {
     )[r.status] ?? "Check page"
   );
 }
+// A cached earlier HTML page can load the current module during a deployment.
+// Build the optional help details without requiring the new template nodes.
+function aboutBox() {
+  let box = document.getElementById("about");
+  if (!box) {
+    box = document.createElement("div");
+    box.id = "about";
+    const version = document.createElement("p");
+    version.id = "version";
+    const link = document.createElement("a");
+    link.id = "fieldGuide";
+    link.href = "./guide.html";
+    link.target = "_blank";
+    link.rel = "noopener";
+    link.textContent = "Open field guide";
+    box.append(version, link);
+    dialog("notice").insertBefore(box, el("noticeText"));
+  }
+  return box;
+}
 function note(heading: string, text: string) {
   el("noticeTitle").textContent = heading;
   el("noticeText").textContent = text;
-  el("about").hidden = true;
+  aboutBox().hidden = true;
   dialog("notice").showModal();
 }
 const workspaceUI = installWorkspace();
@@ -112,12 +132,13 @@ btn("help").onclick = () => {
     "Drawing controls",
     "Drag to pan. Scroll or pinch to zoom. Double-click to enlarge or fit.\n\n← / →    Previous / next sheet\n+ / −    Zoom in / out\nF    Fit sheet\nW    Fit width\nT    Rotate clockwise\nA    Align a pair (two references plus one independent check)\nR    Zoom to revision or select area\nM    Mark up\nQ    Measure and estimate\nD    Document control\nV    Visual search\nN    Document insights\nJ    Review room\nI    Toggle index\nP    Sheet properties\nShift+W    Workspace settings\nShift+F10    Context menu\nCtrl/Cmd+S    Save project\nEsc    Close or fit\n\nAlign with widely spaced fixed landmarks. In either pane, click or press Enter at center, then use arrows to adjust by 0.1 pt (Shift for 1 pt).\n\nChanges compares pixels on aligned pages. Review each difference against the issued dimensions, notes and revision history.",
   );
-  const version = document.querySelector<HTMLMetaElement>('meta[name="application-version"]')!.content;
-  el("version").textContent =
-    "Plan Review v" +
-    version +
-    " · Maintained by Ben Iskander. MIT license. Includes AI-generated contributions.";
-  el("about").hidden = false;
+  const version = document.querySelector<HTMLMetaElement>('meta[name="application-version"]')?.content;
+  el("version").textContent = version
+    ? "Plan Review v" +
+      version +
+      " · Maintained by Ben Iskander. MIT license. Includes AI-generated contributions."
+    : "Save or export your work, then reload this page to verify the application version. Maintained by Ben Iskander. MIT license. Includes AI-generated contributions.";
+  aboutBox().hidden = false;
 };
 for (const button of document.querySelectorAll<HTMLElement>("[data-close]")) {
   button.onclick = () => {

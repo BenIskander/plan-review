@@ -277,7 +277,11 @@ The lead inspected the rendered Help and guides. An axe-core scan reported zero 
 
 ### Candidate verification
 
-The clean Windows installation passed five Python cases, lint, strict types, build, fixtures, both host checks, a production audit with no known vulnerabilities and 370 automated executions at root and prefix. First frame on the 248-page fixture took 414 and 449 ms. The independent Firefox and WebKit matrix passed all 72 checks. Private logs are retained outside Git. No phase is published until the distribution gates pass.
+The first candidate 0e7d5aa passed 370 clean Windows executions, 72 independent engine checks and all 185 package scenarios in each of Chromium, Chrome and Edge. It was withheld. An upgrade check using the actual v0.12.0 index against the new module failed to open ordinary notices and Help. The current Pages response advertised max-age=600.
+
+The correction creates optional About elements without requiring the new HTML template and does not claim a version when metadata is missing. Fresh pages retain the same interface. The portable regression removes only those new elements from a fetched page and checks warnings, Help, guide links and private export. Three independently installed browser checks and the lead's historical-template check passed with no page error. A code reviewer inspected the helper and confirmed no duplicate IDs or dynamic HTML injection. See PR-83.
+
+The corrected clean Windows build passed installation, five Python checks, lint, strict types, build, fixtures, both host scripts, the production audit and 372 automated executions at root and prefix. First frame on the 248-page fixture took 403 and 534 ms. The independent Firefox and WebKit matrix passed all 74 checks. The source and package validation will use the correction commit.
 
 ### Resume · distribution
 
