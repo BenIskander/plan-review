@@ -13,7 +13,7 @@ Start with [the architecture](ARCHITECTURE.md), [test procedures](TESTING.md) an
 
 Use the entire built directory when exercising installation. From a terminal in it, run `node install.mjs --directory <dedicated-test-directory>`. On Windows **Install.cmd** invokes the same installer. Rehearse portable use, installation, reinstall and upgrade with fictional files. Check the printed version and application version in **Drawing controls**. Choose **Open field guide** without network access. Confirm original sources, recorded versions, markups, quantities and issue data after saving and reopening.
 
-Keep installation and browser recovery checks separate in the test record. The installer copies known assets into a version directory and leaves earlier versions. Browser projects depend on the same profile, host and port. Check that a changed launcher or application file prevents overwrite. Verify downloaded packages against their release checksum and preserve third-party notices. The Node runtime is a prerequisite installed separately.
+Keep installation and browser recovery checks separate in the test record. The installer copies known assets into a version directory and leaves earlier versions. Browser projects depend on the same profile, host and port. Check that a changed launcher or application file prevents overwrite. Verify downloaded packages against their release checksum and preserve third-party notices. Install Node.js separately for development and the Standard ZIP. Test Windows Setup and Full Offline with their bundled runtimes.
 
 ## Change one workflow
 

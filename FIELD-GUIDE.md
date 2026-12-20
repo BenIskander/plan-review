@@ -13,7 +13,7 @@ Work through two handoffs on the fictional Alder Court Learning Center. First, f
 
 ## Start with a clean set
 
-Extract the entire ZIP and install Node.js 24.15 or later separately. On Windows, double-click **Start.cmd** for portable use or **Install.cmd** to create a dedicated copy and launcher. On other systems, use `node install.mjs` or run `node serve.mjs` from the extracted folder. Keep the server console open. See [offline setup and private hosting](OFFLINE.md) for locations and launch options. Keep personal documents and downloads outside the application folders and use a trusted browser profile.
+Extract the entire ZIP. **Windows Setup** and **Full Offline** include Node.js. Only **Standard** requires a separate installation of Node.js 24.15 or later. On Windows, double-click **Start.cmd** for portable use or **Install.cmd** to create a dedicated copy and launcher. On other systems, use `node install.mjs` or run `node serve.mjs` from the extracted folder. Keep the server console open. See [offline setup and private hosting](OFFLINE.md) for locations and launch options. Keep personal documents and downloads outside the application folders and use a trusted browser profile.
 
 Press **?** for **Drawing controls**. Check the displayed application version and maintainer before starting. **Open field guide** opens these exercises in the browser, including offline. Installed launchers default to port 48737. Portable `node serve.mjs` uses 4173 unless configured. Reopen saved work with its original browser profile and address, including the port.
 
@@ -76,7 +76,7 @@ A project opened with a newer viewer may save a newer format. Formats 1–6 are 
 
 | Symptom | Next action |
 | --- | --- |
-| Blank viewer or missing worker | Check Node.js 24.15 or later and extract the complete package again. Open the printed loopback URL. Opening index.html directly can block workers. |
+| Blank viewer or missing worker | Extract the complete package again. For Standard, check that Node.js 24.15 or later is installed. Open the printed loopback URL. Opening index.html directly can block workers. |
 | Misaligned sheets or uncertain quantity | Check the file, revision, crop, rotation and fixed landmarks. Verify a second known dimension. Escalate an unresolved mismatch before use. |
 | Missing project | Check the original browser profile, site and port. Browser cleanup can remove saved data. Formats 1–5 remain readable. Working tabs opened from a recorded issue use format 6, as do saves when a browser cannot store PDF files directly. Format 6 stores the file bytes and requires v0.12.0 or later and extra memory. |
 | Save failed or another tab changed the project | Keep the current tab open. Export work, check storage space and save a new named copy. Verify the new copy before closing. Avoid simultaneous edits to the same saved project. |

@@ -200,3 +200,7 @@ Published v1.0.0 after all [eight production criteria](TESTING.md#phase-12-accep
 | Independent reviewers | Rehearse installer and field acceptance, inspect privacy and sources, verify public deliverables before release closure. |
 
 All release assignments are complete. Independent reviewers verified transfer recovery, keyboard interaction, source citations, four clean Windows installation paths, preservation of a v1.0.0 project and cross-version model reuse. The lead verified the deployment, public packages and launchers. See the [release record](PROGRESS.md#v110-release-verification).
+
+## Release validation · v1.1.1 released
+
+The shared validator checks the selected Python environment, both viewer paths and the release artifacts. Independent Windows verification covers fresh installs, offline use and upgrades from v1.1.0. See the [release record](PROGRESS.md#v111-release-record) and [validation requirements](AGENTS.md#required-ci-and-publication-validation).

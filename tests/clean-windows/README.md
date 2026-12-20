@@ -2,7 +2,9 @@
 
 Run these cases on Windows x64 with stock Edge as a standard user. Start each installation case from a separate, fresh guest snapshot or a freshly provisioned test PC. The CPU must expose AVX2, FMA and F16C. Keep all existing release packages and original drawings. Use only the fictional fixtures.
 
-## Automated Windows Sandbox cases
+For **v1.1.1**, follow the [current acceptance checks](../../TESTING.md#local-addendum-summary-release-acceptance) and [Windows evidence requirements](../../scripts/windows-evidence.mjs). The Sandbox driver, probe and field checks below target **v1.1.0**. They check that version in code, so changing ZIP names alone will not validate a newer release.
+
+## Automated Windows Sandbox cases for v1.1.0
 
 On the host, obtain the expected archive checksums independently from the release lead. Verify the Windows ZIPs. Copy the unmodified Node executable from a verified candidate’s `Plan Review/runtime/node.exe` into a dedicated staging folder at `runtime/node.exe`. Compare that executable with the package record. This candidate uses SHA-256 `48d1892809ac34d21aed7b21b3fbf6d6a4273b34a6637215e02f2d8fcefcb38e`. Put the relevant ZIP, `SHA256SUMS.txt`, `run-edition.mjs`, `probe.mjs`, `field-check.mjs`, `mill-creek-original.pdf` and `mill-creek-addendum.pdf` in the staging root. Use copies of the approved files and record their hashes with the candidate commit.
 

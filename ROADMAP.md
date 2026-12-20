@@ -33,3 +33,7 @@ Prioritize verified fixes from user feedback. The next proposed feature is porta
 ## [v1.1.0](https://github.com/BenIskander/plan-review/releases/tag/v1.1.0) · Local addendum summaries · Released
 
 Compare one original drawing set with one incoming addendum. The meeting brief and sheet register link findings to their source pages. Windows Setup offers optional local Qwen3-1.7B highlights. Full Offline carries the model for disconnected work. Standard and the public viewer provide the evidence report. See [release acceptance](TESTING.md#local-addendum-summary-release-acceptance). Keep portable backups, immutable assets, multiple ordered addenda and trade reports in the backlog.
+
+## [v1.1.1](https://github.com/BenIskander/plan-review/releases/tag/v1.1.1) · Release validation · Released
+
+Local and hosted checks now use the same validation sequence. The release checks tie the ZIPs to the tested source and require independent Windows installation and upgrade evidence. Project formats 1–6 and the local model are unchanged. See the [release record](PROGRESS.md#v111-release-record).

@@ -12,9 +12,9 @@ Extract the entire Windows x64 ZIP to a dedicated folder. Open **Install.cmd** i
 
 | Setup choice | What happens |
 | --- | --- |
-| Install local AI now | Windows Setup downloads the pinned Qwen3-1.7B Q8_0 model from Hugging Face. Full Offline uses its included model. The installer displays free space, required space, and progress. |
+| Install local AI now | Setup first checks for a verified managed copy of Qwen3-1.7B Q8_0. If none is available, Full Offline uses the included model and Windows Setup downloads it from Hugging Face. Check the displayed source and free space before choosing this option. |
 | Use an existing model file | Choose the supported GGUF on your computer or a USB drive. Setup verifies its bytes before storing a managed copy. |
-| Skip for now | Press Enter at the choice prompt to start with the standard evidence report. Open **Workspace settings → Local AI** later to install or enable the model. |
+| Skip for now | Press Enter to disable local AI and use the standard evidence report. This keeps any managed model file for later reuse. Open **Workspace settings → Local AI** later to install or enable the model. |
 
 Use **Local AI** to check readiness, retry setup, cancel a transfer, choose a file, disable AI or remove the managed copy. Managed models are stored under `%LOCALAPPDATA%\PlanReviewModels\models` outside the viewer. Source files stay where you selected them. The portable Full Offline edition reads its bundled GGUF directly. An installed offline copy can run after the extracted folder is moved. Keep the supplied model with a portable copy.
 
@@ -113,11 +113,10 @@ documents. Image differences do not establish approval or design intent.
 
 For an offline exercise, open two windows of the normal application at the same address in the same profile. Press **J** in each. Create a room, save the owner code securely and use the editor code in the second window. This mode uses local browser storage. It offers no isolation from other people or scripts with access to that profile and origin. The browser retains room history separately from Projects. Clear it with **Access → End room for everyone**.
 
-To collaborate across separate browser profiles on a trusted machine, extract the whole release, open a terminal in its folder and run the separate command below. Keep the folder unmodified and store personal documents elsewhere.
+To collaborate across separate browser profiles on a trusted machine, extract the whole release. Keep personal documents outside the application folder. Start the host from the folder containing `team-server.mjs`.
 
-```sh
-node team-server.mjs
-```
+- **Windows Setup or Full Offline** — In PowerShell, run `.\runtime\node.exe .\team-server.mjs` using the bundled runtime.
+- **Standard** — Run `node team-server.mjs` using your installed Node.js.
 
 Open the displayed address in each profile, normally `http://127.0.0.1:4174/`. **Private host** should appear in Review room. The ordinary launcher and GitHub Pages stay in **This browser** mode. Open identical PDFs separately. The host receives a SHA-256 fingerprint of the PDF, page count, codes, names, room title, drawing geometry, discussion and activity. Avoid sensitive details and use a dedicated trusted origin. No drawings are uploaded. Allow up to 32 simultaneous rooms in memory. A new room needs an initial connection within 60 seconds. Shutdown or restart erases all rooms and their histories. Copy important marks into personal projects before stopping with Ctrl+C.
 

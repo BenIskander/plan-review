@@ -366,4 +366,4 @@ Count eight criteria. The prior 200 criteria remain required and their release e
 5. Verify all binaries, model, licenses and manifests. Test CPU inference from the recommended installation with networking blocked and from both offline modes on a clean disconnected Windows machine. Measure package bytes, installed storage, cold start, timing and memory.
 6. Apply all existing release gates to the actual candidate. Verify public downloads anonymously before changing the repository description or topics.
 
-Use the [clean Windows acceptance procedure](tests/clean-windows/README.md) to verify the signed-off archive on a fresh connected guest and a disconnected guest. Keep private screenshots, logs and downloaded assets outside version control.
+For v1.1.1, verify both Windows ZIPs on fresh connected and disconnected guests, including an upgrade from v1.1.0. Follow the [Windows validation requirements](AGENTS.md#required-ci-and-publication-validation) and [evidence checks](scripts/windows-evidence.mjs). The [older Sandbox driver and probe](tests/clean-windows/README.md) target v1.1.0. Keep private screenshots, logs and downloaded assets outside version control.

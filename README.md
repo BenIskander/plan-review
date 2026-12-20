@@ -6,7 +6,7 @@
 
 [Download Windows Setup](https://github.com/BenIskander/plan-review/releases/download/v1.1.1/Plan-Review-v1.1.1-Windows-Setup-x64.zip) · [Open the live viewer](https://beniskander.github.io/plan-review/) · [Offline instructions](OFFLINE.md) · [Field guide](FIELD-GUIDE.md)
 
-On Windows x64, choose **Windows Setup**. Open **Install.cmd** and choose whether to download the local Qwen3 model. For a field computer without internet, choose **Full Offline**.
+On Windows x64, choose **Windows Setup**. Open **Install.cmd** to enable local Qwen3 highlights, select an existing model file, or skip AI. Setup reuses a verified managed copy before offering a download. For a field computer without internet, choose **Full Offline**.
 
 Use **Workspace settings → Shortcuts** or press **?** to open **Drawing controls** for the application version, maintainer and **Open field guide**. The guide works offline from the downloaded package.
 
@@ -22,7 +22,7 @@ Open the original set and one incoming issue, then choose **Compare → Summariz
 
 | Edition | ZIP / extracted bytes | Choose it for | Setup |
 | --- | ---: | --- | --- |
-| [Windows Setup x64 · recommended](https://github.com/BenIskander/plan-review/releases/download/v1.1.1/Plan-Review-v1.1.1-Windows-Setup-x64.zip) | 51,770,710 / 121,408,511 | A Windows field or office PC with internet available during installation | Extract the ZIP and open **Install.cmd**. Choose **Install local AI now**, **Use an existing model file** or **Skip for now**. The recommended ZIP includes Node and the CPU runtime. The optional model download is 1,834,426,016 bytes. |
+| [Windows Setup x64 · recommended](https://github.com/BenIskander/plan-review/releases/download/v1.1.1/Plan-Review-v1.1.1-Windows-Setup-x64.zip) | 51,770,710 / 121,408,511 | A Windows PC with a local model or internet for the optional download | Extract the ZIP and open **Install.cmd**. Choose **Install local AI now**, **Use an existing model file** or **Skip for now**. The recommended ZIP includes Node and the CPU runtime. The optional model download is 1,834,426,016 bytes. |
 | [Full Offline for Windows x64](https://github.com/BenIskander/plan-review/releases/download/v1.1.1/Plan-Review-v1.1.1-Full-Offline-Windows-x64.zip) | 1,886,196,880 / 1,955,834,527 | A disconnected Windows field computer | The ZIP includes both runtimes and the actual verified model. Open **Start.cmd** for portable use, or **Install.cmd** to copy the application to the PC. |
 | [Standard](https://github.com/BenIskander/plan-review/releases/download/v1.1.1/plan-review-v1.1.1.zip) | 12,131,956 / 18,948,381 | Cross-platform review or browser use | Use the public viewer or download Standard with Node.js 24.15 or later. It generates the cited report locally. |
 
