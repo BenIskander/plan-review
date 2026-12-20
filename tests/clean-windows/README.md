@@ -101,3 +101,22 @@ Open a terminal in the verified **v1.1.0 Windows Setup** extraction. Run `.\Inst
 Install the earlier AI build into a dedicated root. Use **1 — Install local AI now**, seed **QA Model Upgrade**, and record the managed GGUF filename, size, SHA-256 and last-write time. Stop the viewer, disconnect the guest and install the second package to that same root. Select **1** to reuse the verified local copy. Launch the new installed version, confirm the version pointer advanced, recover **QA Model Upgrade** and run grounded inference. For a v1.1.0 destination run `Test-Edition offline-managed model-upgrade`; for a later release use its corresponding version-aware probe. Require the same single managed model, unchanged file data, evidence of offline operation and preserved older version files. Keep this evidence separate from the same-ZIP reinstall case.
 
 Record each result as pass, fail, or untested with its supporting file. The release lead must be able to match both archive hashes, actual clean-machine setup, disconnected-network evidence, real inference results and human checks. The optional `host-rehearsal` phase can check the tools on a developer machine; a passing rehearsal does not establish a clean installation or disconnected operation.
+
+## Real-console driver smoke test
+
+From the repository root, build the driver and run its smoke test in Windows PowerShell with Node on PATH.
+
+```powershell
+.\tests\clean-windows\build-native-console.ps1
+.\tests\clean-windows\test-native-console.ps1
+```
+
+The build writes the executable to the ignored `.verify/release-v1.1.1/native-console/native-console.exe` under the repository root. The smoke test uses a real Windows console for the installer prompt and checks reuse and skip selections, child exit codes, and timeout cleanup of the owned process tree while preserving an unrelated process.
+
+The driver accepts the following arguments.
+
+```text
+native-console.exe <Install.cmd> <installation-directory> <skip|reuse> <UTF8-transcript-file>
+```
+
+The smoke test uses a mock installer. Clean-guest release acceptance and the evidence described above remain separate checks. No executable needs to be committed.

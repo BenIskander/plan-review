@@ -1,14 +1,18 @@
 # Plan Review
 
+[![Version 1.1.1](docs/version.svg)](https://github.com/BenIskander/plan-review/releases/tag/v1.1.1)
+
 **Review construction PDFs from comparison through the issued set.** Open original and incoming drawings, verify alignment, add markups, calibrate takeoffs, track issues and prepare a checked drawing packet. Keep a record of every incoming page, including duplicates and scans that need a person to identify them.
 
-[Download Windows Setup](https://github.com/BenIskander/plan-review/releases/download/v1.1.0/Plan-Review-v1.1.0-Windows-Setup-x64.zip) · [Open the live viewer](https://beniskander.github.io/plan-review/) · [Offline instructions](OFFLINE.md) · [Field guide](FIELD-GUIDE.md)
+[Download Windows Setup](https://github.com/BenIskander/plan-review/releases/download/v1.1.1/Plan-Review-v1.1.1-Windows-Setup-x64.zip) · [Open the live viewer](https://beniskander.github.io/plan-review/) · [Offline instructions](OFFLINE.md) · [Field guide](FIELD-GUIDE.md)
 
 On Windows x64, choose **Windows Setup**. Open **Install.cmd** and choose whether to download the local Qwen3 model. For a field computer without internet, choose **Full Offline**.
 
 Use **Workspace settings → Shortcuts** or press **?** to open **Drawing controls** for the application version, maintainer and **Open field guide**. The guide works offline from the downloaded package.
 
 ![Application version and offline field guide in Drawing controls](docs/help.png)
+
+The patch retains compact drawing commands at narrow widths and the wider-font regression checks. [See the working 320px toolbar](docs/narrow-toolbar.png). Existing project formats and the pinned local model remain unchanged.
 
 ![A-101 Changes view showing the previous partition in red and the revised partition in blue between Commons 102 and Storage 103](docs/a101-comparison.png)
 
@@ -18,15 +22,15 @@ Open the original set and one incoming issue, then choose **Compare → Summariz
 
 | Edition | ZIP / extracted bytes | Choose it for | Setup |
 | --- | ---: | --- | --- |
-| [Windows Setup x64 · recommended](https://github.com/BenIskander/plan-review/releases/download/v1.1.0/Plan-Review-v1.1.0-Windows-Setup-x64.zip) | 51,770,753 / 121,408,643 | A Windows field or office PC with internet available during installation | Extract the ZIP and open **Install.cmd**. Choose **Install local AI now**, **Use an existing model file** or **Skip for now**. The recommended ZIP includes Node and the CPU runtime. The optional model download is 1,834,426,016 bytes. |
-| [Full Offline for Windows x64](https://github.com/BenIskander/plan-review/releases/download/v1.1.0/Plan-Review-v1.1.0-Full-Offline-Windows-x64.zip) | 1,886,196,923 / 1,955,834,659 | A disconnected Windows field computer | The ZIP includes both runtimes and the actual verified model. Open **Start.cmd** for portable use, or **Install.cmd** to copy the application to the PC. |
-| [Standard](https://github.com/BenIskander/plan-review/releases/download/v1.1.0/plan-review-v1.1.0.zip) | 12,131,988 / 18,948,513 | Cross-platform review or browser use | Use the public viewer or download Standard with Node.js 24.15 or later. It generates the cited report locally. |
+| [Windows Setup x64 · recommended](https://github.com/BenIskander/plan-review/releases/download/v1.1.1/Plan-Review-v1.1.1-Windows-Setup-x64.zip) | 51,770,710 / 121,408,511 | A Windows field or office PC with internet available during installation | Extract the ZIP and open **Install.cmd**. Choose **Install local AI now**, **Use an existing model file** or **Skip for now**. The recommended ZIP includes Node and the CPU runtime. The optional model download is 1,834,426,016 bytes. |
+| [Full Offline for Windows x64](https://github.com/BenIskander/plan-review/releases/download/v1.1.1/Plan-Review-v1.1.1-Full-Offline-Windows-x64.zip) | 1,886,196,880 / 1,955,834,527 | A disconnected Windows field computer | The ZIP includes both runtimes and the actual verified model. Open **Start.cmd** for portable use, or **Install.cmd** to copy the application to the PC. |
+| [Standard](https://github.com/BenIskander/plan-review/releases/download/v1.1.1/plan-review-v1.1.1.zip) | 12,131,956 / 18,948,381 | Cross-platform review or browser use | Use the public viewer or download Standard with Node.js 24.15 or later. It generates the cited report locally. |
 
-[Release notes](https://github.com/BenIskander/plan-review/releases/tag/v1.1.0) · [Download checksums](https://github.com/BenIskander/plan-review/releases/download/v1.1.0/SHA256SUMS.txt)
+[Release notes](https://github.com/BenIskander/plan-review/releases/tag/v1.1.1) · [Download checksums](https://github.com/BenIskander/plan-review/releases/download/v1.1.1/SHA256SUMS.txt)
 
 ![Local Qwen3 meeting highlights and the cited Alder Court sheet register](docs/addendum-summary.png)
 
-The tested Windows installation occupied 121,409,397 bytes for the application, launcher and installation record. Enabling the managed model adds 1,834,426,016 model bytes plus a catalogue. Portable Full Offline reads its included model in place. The tested Windows host has a Ryzen AI MAX+ 395 CPU and 32 GiB nominal RAM. Two CPU generation runs took 3.66 and 2.75 seconds with an observed peak child working set of 2.40 GB. These timings use small controlled evidence batches.
+During the previous v1.1.0 verification, the Windows installation occupied 121,409,397 bytes for the application, launcher and installation record. Enabling the managed model adds 1,834,426,016 model bytes plus a catalogue. Portable Full Offline reads its included model in place. That Windows host had a Ryzen AI MAX+ 395 CPU and 32 GiB nominal RAM. Two CPU generation runs took 3.66 and 2.75 seconds with an observed peak child working set of 2.40 GB. These historical timings use small controlled evidence batches and do not describe the v1.1.1 release rehearsal.
 
 For example, the Alder Court report pairs A-101 revision 1 with original page 5. It flags E-201 as a possible addition, holds both C-101 copies and calls for a manual identity check on incoming page 5. Inspect the overlay before interpreting the changed linework. The model can prioritize those findings. Exact sheet numbers, dimensions and links are assembled from the evidence register.
 
@@ -234,7 +238,7 @@ Press **V** or choose **Find → Visual search**. To practice, download the fict
 
 Windows Setup and Full Offline include their runtimes. Follow the [Windows AI setup instructions](OFFLINE.md#windows-editions-with-local-ai) for those editions.
 
-For Standard, install Node.js 24.15 or later separately. Download [Standard](https://github.com/BenIskander/plan-review/releases/download/v1.1.0/plan-review-v1.1.0.zip) and compare its SHA-256 with [SHA256SUMS.txt](https://github.com/BenIskander/plan-review/releases/download/v1.1.0/SHA256SUMS.txt) from the same release, then extract the whole folder. Double-click **Start.cmd** for portable use. Keep the console open and stop the server with Ctrl+C. The launcher normally uses `http://127.0.0.1:48737/`.
+For Standard, install Node.js 24.15 or later separately. Download [Standard](https://github.com/BenIskander/plan-review/releases/download/v1.1.1/plan-review-v1.1.1.zip) and compare its SHA-256 with [SHA256SUMS.txt](https://github.com/BenIskander/plan-review/releases/download/v1.1.1/SHA256SUMS.txt) from the same release, then extract the whole folder. Double-click **Start.cmd** for portable use. Keep the console open and stop the server with Ctrl+C. The launcher normally uses `http://127.0.0.1:48737/`.
 
 For a dedicated installation, run **Install.cmd** from the extracted folder. The installer copies the complete application into a version directory and creates **Start-Plan-Review.cmd** at the installation root. It needs no administrator access. Node remains a separate prerequisite. See [installation and upgrades](OFFLINE.md#install-a-standard-copy) for locations, custom directories and other systems.
 
@@ -277,14 +281,8 @@ Open the displayed local address and stop the server with Ctrl+C before starting
 
 ```powershell
 py -3.13 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r samples\requirements.txt
-Push-Location samples
-..\.venv\Scripts\python.exe -B -m unittest -v test_check_set
-Pop-Location
-.\.venv\Scripts\python.exe -B tests\fixtures.py
-$env:PATH = "$PWD\.venv\Scripts;$env:PATH"
-npx playwright install chromium --only-shell
-npm test
+$env:PYTHON = "$PWD\.venv\Scripts\python.exe"
+npm run validate -- --install-browsers
 ```
 
 The [five reference tests](samples/test_check_set.py) cover the supplied set and validation rules. The [browser tests](tests/review.spec.mjs) run at the server root and under `/plan-review/`. They check the exported fields, visible changes, a second synthetic package, manual pairing, blocked network access, bad imports, original file hashes and narrow screens. They also exercise a known transform, touch input, local OCR, session recovery, linked views and a generated 240-sheet set. The suite reopens generated PDFs with pypdf and the viewer. [Markup tests](tests/markup-session.spec.mjs) check placement, project recovery and PDF round trips. The [comparison tests](tests/comparison.spec.mjs) check classification, report totals, filters, cancellation and skipped pages. Reopened PDF image pixels must match the preview. [Takeoff tests](tests/takeoff-field.spec.mjs) verify pricing and parse the exported spreadsheet files independently. [Issue tests](tests/issues-session.spec.mjs) check project recovery, numbering, navigation and report cancellation. [Control tests](tests/control-pdf.spec.mjs) inspect reference destinations, stamps, labels, sheet isolation and revisions. [Visual search tests](tests/symbol-accuracy.spec.mjs) check known positions and lookalikes. [Workspace checks](tests/workspace-layout.spec.mjs) cover the layout, preferences and project recovery. Run `node scripts/check-team.mjs` and `node scripts/check-review.mjs` after building and installing Chromium to check local and privately hosted rooms. CI deploys the tested static output from main.

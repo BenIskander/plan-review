@@ -1,11 +1,25 @@
 // Pure checks are shared by the local validator, release gate and regression tests.
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
-import { readFileSync, readdirSync } from "node:fs";
+import { closeSync, openSync, readFileSync, readSync, readdirSync } from "node:fs";
 import { join, relative } from "node:path";
 
 export const hash = (bytes) => createHash("sha256").update(bytes).digest("hex");
-export const fileHash = (path) => hash(readFileSync(path));
+export function fileHash(path) {
+  const digest = createHash("sha256");
+  const descriptor = openSync(path, "r");
+  const buffer = Buffer.allocUnsafe(8 * 1024 * 1024);
+  try {
+    while (true) {
+      const bytes = readSync(descriptor, buffer, 0, buffer.length, null);
+      if (!bytes) break;
+      digest.update(buffer.subarray(0, bytes));
+    }
+    return digest.digest("hex");
+  } finally {
+    closeSync(descriptor);
+  }
+}
 
 export function sourceState(root) {
   const git = (...args) => execFileSync("git", args, { cwd: root, encoding: "utf8" }).trim();

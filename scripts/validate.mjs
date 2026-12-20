@@ -1,9 +1,10 @@
 // One executable sequence for CI, the pre-push hook and release preparation.
 import { spawnSync } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { basename, delimiter, dirname, isAbsolute, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { directoryHash, fileHash, requireReceipt, sourceState } from "./ci-gates.mjs";
+import { verifyWindowsEvidence } from "./windows-evidence.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const receiptPath = join(root, ".verify/validation/full.json");
@@ -65,17 +66,27 @@ export function pythonEnvironment(environment = process.env) {
 }
 
 async function main(args) {
-  const allowed = new Set(["--quick", "--ensure", "--install-browsers", "--artifact"]);
+  const values = new Set(["--artifact", "--windows-cache", "--windows-native-build", "--windows-evidence"]);
+  const allowed = new Set(["--quick", "--ensure", "--install-browsers", ...values]);
   const artifacts = [];
+  const windows = {};
   for (let i = 0; i < args.length; i++) {
     if (!allowed.has(args[i])) throw Error("Unknown validation argument " + args[i]);
-    if (args[i] === "--artifact") {
+    if (values.has(args[i])) {
       if (!args[i + 1] || args[i + 1].startsWith("--")) throw Error("Artifact path is required");
-      artifacts.push(resolve(args[++i]));
+      const option = args[i];
+      const value = resolve(args[++i]);
+      if (option === "--artifact") artifacts.push(value);
+      else windows[option] = value;
     }
   }
   const quick = args.includes("--quick");
-  if (quick && artifacts.length) throw Error("Quick checks cannot validate release artifacts");
+  if (quick && (artifacts.length || Object.keys(windows).length)) throw Error("Quick checks cannot validate release artifacts");
+  const windowsArtifacts = artifacts.filter((path) => /-Windows-Setup-x64\.zip$|-Full-Offline-Windows-x64\.zip$/.test(path));
+  if (windowsArtifacts.length && (windowsArtifacts.length !== 2 || values.size - 1 !== Object.keys(windows).length))
+    throw Error("Both Windows editions, pinned cache/native inputs and independent Windows evidence are required");
+  if (!windowsArtifacts.length && Object.keys(windows).length)
+    throw Error("Windows validation options require both Windows artifacts");
   if (quick && (args.includes("--ensure") || args.includes("--install-browsers")))
     throw Error("Quick checks cannot be combined with full validation options");
   if (process.env.APP_URL) throw Error("Unset APP_URL to test the local candidate at both paths");
@@ -84,12 +95,18 @@ async function main(args) {
     throw Error("Pre-push validation requires a clean committed source tree");
   if (args.includes("--ensure") && !quick && existsSync(receiptPath)) {
     try {
+      const previous = JSON.parse(readFileSync(receiptPath, "utf8"));
       requireReceipt(
-        JSON.parse(readFileSync(receiptPath, "utf8")),
+        previous,
         before,
         directoryHash(join(root, "dist")),
         artifacts.map((path) => ({ name: basename(path), sha256: fileHash(path) })),
       );
+      if (windowsArtifacts.length) {
+        if (previous.windowsEvidence?.sha256 !== fileHash(windows["--windows-evidence"]))
+          throw Error("Independent Windows evidence changed");
+        verifyWindowsEvidence(windows["--windows-evidence"], JSON.parse(readFileSync(join(root, "package.json"))).version, before, previous.artifacts);
+      }
       console.log("Full validation already passed for this exact clean revision and build");
       return;
     } catch {
@@ -121,7 +138,7 @@ async function main(args) {
       }),
     );
     step("Distribution artifact regression checks", () =>
-      run(python, ["-B", "-m", "unittest", "discover", "-s", "tests", "-p", "test_ci_artifacts.py", "-v"]),
+      run(python, ["-B", "-m", "unittest", "discover", "-s", "tests", "-p", "test_*artifacts.py", "-v"]),
     );
   }
   for (const name of ["lint", "test:model-cache", "test:ci-gates", "typecheck"])
@@ -142,18 +159,32 @@ async function main(args) {
     npm(["test", "--", "--workers=2", "--fully-parallel", "--forbid-only"]),
   );
   const verifiedArtifacts = [];
-  for (const path of artifacts) {
-    const extraction = join(root, ".verify/artifacts", fileHash(path));
-    step("Reopen distribution ZIP and compare every file with the tested build", () =>
-      run(python, ["scripts/check-artifact.py", path, join(root, "dist"), extraction]),
+  const windowsRoot = join(root, ".verify/artifacts/windows-candidate");
+  const windowsReport = join(root, ".verify/artifacts/windows-validation.json");
+  let windowsRows = [];
+  if (windowsArtifacts.length) {
+    step("Reconstruct tracked Windows packaging and verify exact pinned payloads", () =>
+      run(python, ["windows/check-package.py", "--cache", windows["--windows-cache"],
+        "--native-build", windows["--windows-native-build"], "--out", windowsRoot,
+        "--report", windowsReport, ...windowsArtifacts.flatMap((path) => ["--artifact", path])]),
     );
+    windowsRows = JSON.parse(readFileSync(windowsReport, "utf8"));
+  }
+  for (const path of artifacts) {
+    const checkedWindows = windowsRows.find((entry) => entry.name === basename(path));
+    const extraction = checkedWindows
+      ? join(windowsRoot, path.includes("-Full-Offline-") ? "offline" : "setup")
+      : join(root, ".verify/artifacts", fileHash(path));
+    if (!checkedWindows) step("Reopen distribution ZIP and compare every file with the tested build", () =>
+        run(python, ["scripts/check-artifact.py", path, join(root, "dist"), extraction]),
+      );
     step("Boot extracted artifact and verify private transport", () =>
       node(["scripts/check-team.mjs", extraction]),
     );
     step("Exercise extracted artifact in independent browser profiles", () =>
       node(["scripts/check-review.mjs", extraction]),
     );
-    verifiedArtifacts.push({ name: basename(path), sha256: fileHash(path) });
+    verifiedArtifacts.push(checkedWindows || { name: basename(path), sha256: fileHash(path), bytes: statSync(path).size });
   }
   const after = sourceState(root);
   if (before.head !== after.head || before.source !== after.source)
@@ -169,6 +200,9 @@ async function main(args) {
     finished: new Date().toISOString(),
     node: process.version,
     python: selected.version,
+    windowsEvidence: windowsArtifacts.length ? verifyWindowsEvidence(
+      windows["--windows-evidence"], JSON.parse(readFileSync(join(root, "package.json"))).version, after, verifiedArtifacts,
+    ) : undefined,
     commands,
   };
   mkdirSync(dirname(receiptPath), { recursive: true });

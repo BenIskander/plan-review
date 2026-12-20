@@ -2,6 +2,12 @@
 
 Read [AGENTS.md](AGENTS.md) before beginning a cycle. The sole authority for release status is the actual Git tag, public release and verified deployment. The [roadmap](ROADMAP.md) and [tasks](TASKS.md) track scope and ownership.
 
+## v1.1.1 release record
+
+This patch retains the drawing toolbar's narrow-width and wider-font behavior and adds shared validation, selected-Python consistency, source-bound artifact checks and independent Windows release evidence. Project formats 1–6, application functions, the pinned Node/CPU runtimes and Qwen3 model remain unchanged. The current downloads and badge identify v1.1.1; historical release records below remain intact.
+
+The [v1.1.1 release](https://github.com/BenIskander/plan-review/releases/tag/v1.1.1) carries the final tested commit, checksums, fresh clean-install and actual v1.1.0 upgrade results, configured model-choice and offline evidence, reports and deployed-site verification. Those results are recorded only after the checks complete. Prior production or CI passes do not certify these new release archives. Preparation preserves previous public downloads and local source/model caches.
+
 ## v1.1.0 release verification
 
 The [v1.1.0 release](https://github.com/BenIskander/plan-review/releases/tag/v1.1.0) ships source-linked summaries of one original plan set and one incoming addendum. The recommended Windows installer offers an optional download of Qwen3-1.7B. Full Offline includes the model. The [live viewer](https://beniskander.github.io/plan-review/) and Standard package generate the evidence register locally. Ben Iskander maintains this project.
