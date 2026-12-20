@@ -1,9 +1,10 @@
 // Manual release publication has the same tests as Pages, plus immutable assets.
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { basename, dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { directoryHash, fileHash, latestHostedRun, requireHostedRun, requireReceipt, sourceState } from "./ci-gates.mjs";
+import { verifyWindowsEvidence } from "./windows-evidence.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const repository = "BenIskander/plan-review";
@@ -12,17 +13,19 @@ function main(args) {
   const artifacts = [];
   let tag;
   let notes;
+  let windowsEvidence;
   let publish = false;
   for (let i = 0; i < args.length; i++) {
     if (args[i] === "--publish") publish = true;
     else if (args[i] === "--dry-run") continue;
-    else if (["--tag", "--notes-file", "--artifact"].includes(args[i])) {
+    else if (["--tag", "--notes-file", "--artifact", "--windows-evidence"].includes(args[i])) {
       const option = args[i];
       const value = args[++i];
       if (!value || value.startsWith("--")) throw Error("A value is required for " + option);
       if (option === "--tag") tag = value;
       if (option === "--notes-file") notes = resolve(value);
       if (option === "--artifact") artifacts.push(resolve(value));
+      if (option === "--windows-evidence") windowsEvidence = resolve(value);
     } else throw Error("Unknown release argument " + args[i]);
   }
   if (!artifacts.length) throw Error("At least one verified Standard ZIP is required");
@@ -35,6 +38,14 @@ function main(args) {
   const receipt = JSON.parse(readFileSync(join(root, ".verify/validation/full.json"), "utf8"));
   const checked = artifacts.map((path) => ({ name: basename(path), sha256: fileHash(path) }));
   requireReceipt(receipt, state, directoryHash(join(root, "dist")), checked);
+  if (artifacts.some((path) => /-Windows-Setup-x64\.zip$|-Full-Offline-Windows-x64\.zip$/.test(path))) {
+    if (!windowsEvidence || receipt.windowsEvidence?.sha256 !== fileHash(windowsEvidence))
+      throw Error("Matching independent Windows evidence is required for installer publication");
+    verifyWindowsEvidence(windowsEvidence, version, state, checked.map((entry, index) => ({
+      ...entry, bytes: statSync(artifacts[index]).size,
+      manifestSHA256: receipt.artifacts.find((item) => item.name === entry.name)?.manifestSHA256,
+    })));
+  } else if (windowsEvidence) throw Error("Windows evidence requires the verified Windows assets");
   const git = (...values) => execFileSync("git", values, { cwd: root, encoding: "utf8" }).trim();
   if (git("branch", "--show-current") !== "main") throw Error("Publish from the tested main branch");
   if (!/github\.com[:/]BenIskander\/plan-review(?:\.git)?$/i.test(git("remote", "get-url", "origin")))

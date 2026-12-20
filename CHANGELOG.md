@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.1.1](https://github.com/BenIskander/plan-review/releases/tag/v1.1.1) · Reliable release validation
+
+- Retain readable drawing commands through 320px, including the existing wider-font regression checks.
+- Run the same complete installation, Python, model, type, build and browser checks locally, before pushes and in CI. Keep the selected Python consistent in independent PDF readers.
+- Verify release assets against the tested build and exact source revision. Preserve earlier releases and require successful main checks and Pages deployment before publication.
+- Preserve project formats 1–6, existing drawings, model caches and application workflows.
+
+The GitHub Pages action remains pinned to its latest stable [v5.0.1](https://github.com/actions/deploy-pages/releases/tag/v5.0.1). Its dependency emits a non-blocking `punycode` deprecation warning. The warning remains visible.
+
 ## [1.1.0](https://github.com/BenIskander/plan-review/releases/tag/v1.1.0) · Source-linked addendum summaries
 
 - Compare original plans and one addendum, inspect cited linework or literal notes, record follow-up and export a meeting brief.
