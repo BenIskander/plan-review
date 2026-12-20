@@ -16,7 +16,11 @@
     "test": "playwright test",
     "test:engines": "playwright test --config=playwright.engines.mjs",
     "fixtures": "python -B tests/fixtures.py",
-    "test:model-cache": "node --test tests/model-cache.cases.mjs tests/windows-qa-model.cases.mjs tests/windows-setup-copy.cases.mjs"
+    "test:model-cache": "node --test tests/model-cache.cases.mjs tests/windows-qa-model.cases.mjs tests/windows-setup-copy.cases.mjs",
+    "test:ci-gates": "node --test tests/ci-gates.cases.mjs",
+    "validate": "node scripts/validate.mjs",
+    "validate:quick": "node scripts/validate.mjs --quick",
+    "release:check": "node scripts/publish-release.mjs"
   },
   "dependencies": {
     "@tesseract.js-data/eng": "1.0.0",
