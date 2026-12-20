@@ -1,11 +1,11 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { chmodSync, copyFileSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
 import { directoryHash, latestHostedRun, requireHostedRun, requireReceipt } from "../scripts/ci-gates.mjs";
-import { execute } from "../scripts/validate.mjs";
+import { execute, pythonEnvironment } from "../scripts/validate.mjs";
 
 const state = { head: "abc", source: "source", clean: true };
 const artifact = { name: "Plan-Review-Standard.zip", sha256: "zip" };
@@ -106,4 +106,40 @@ test("Actual publisher CLI parses artifact paths before checking the release ver
   ], { encoding: "utf8" });
   assert.equal(result.status, 1);
   assert.match(result.stderr, /release tag must match the application version/);
+});
+
+test("Selected Python reaches real child readers despite a failing python on PATH", () => {
+  const selected = pythonEnvironment();
+  const directory = mkdtempSync(join(tmpdir(), "plan-review-python-"));
+  try {
+    if (process.platform === "win32") copyFileSync(process.execPath, join(directory, "python.exe"));
+    else {
+      writeFileSync(join(directory, "python"), "#!/bin/sh\nexit 77\n");
+      chmodSync(join(directory, "python"), 0o755);
+    }
+    const poisoned = { ...process.env, PYTHON: selected.python };
+    for (const key of Object.keys(poisoned))
+      if (key.toUpperCase() === "PATH") delete poisoned[key];
+    poisoned.PATH = directory;
+    const bad = spawnSync("python", ["-c", "print('wrong interpreter')"], {
+      env: poisoned, encoding: "utf8", timeout: 15000,
+    });
+    assert.notEqual(bad.status, 0, "Fixture must put an unusable python first on PATH");
+    const child = pythonEnvironment(poisoned);
+    const result = spawnSync(process.execPath, ["-e",
+      "const {execFileSync}=require('node:child_process');process.stdout.write(execFileSync('python',['-c',\"import json,sys,platform;print(json.dumps({'prefix':sys.prefix,'version':platform.python_version()}))\"],{encoding:'utf8'}))",
+    ], { env: child.env, encoding: "utf8", timeout: 15000 });
+    assert.equal(result.status, 0, result.stderr);
+    assert.deepEqual(JSON.parse(result.stdout), { prefix: selected.prefix, version: selected.version });
+    assert.equal(poisoned.PATH, directory, "The caller's environment must stay unchanged");
+  } finally {
+    rmSync(directory, { recursive: true, force: true });
+  }
+});
+
+test("An unusable selected interpreter fails before dependency installation", () => {
+  assert.throws(
+    () => pythonEnvironment({ ...process.env, PYTHON: process.execPath }),
+    /Python interpreter is unusable|did not identify itself/,
+  );
 });

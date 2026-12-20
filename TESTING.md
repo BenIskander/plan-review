@@ -8,12 +8,14 @@ From a clean checkout with Node.js 24.15 or later and Python 3.13, run these com
 
 ```powershell
 py -3.13 -m venv .venv
-$env:PATH = "$PWD\.venv\Scripts;$env:PATH"
+$env:PYTHON = "$PWD\.venv\Scripts\python.exe"
 npm run validate -- --install-browsers
 git config --local core.hooksPath .githooks
 ```
 
-The full validator installs locked npm and Python dependencies, runs the Python reference and ZIP checks, lint, model-management and release-gate regressions, strict types, build, generated fixtures, both private-host scripts and the complete root/prefix browser suite. The option shown also installs Chromium and its Linux system dependencies after npm installation. Later runs can use `npm run validate` with the already installed browser. Set `PYTHON` when the Python interpreter has another executable path. Set `NPM_CLI` to `npm-cli.js` when Node is available without npm on PATH.
+The full validator installs locked npm and Python dependencies, runs the Python reference and ZIP checks, lint, model-management and release-gate regressions, strict types, build, generated fixtures, both private-host scripts and the complete root/prefix browser suite. The option shown also installs Chromium and its Linux system dependencies after npm installation. Later runs can use `npm run validate` with the already installed browser. Set `PYTHON` to select another Python 3 console executable. The validator probes it before installation, prepends its resolved directory to each validation child's PATH and verifies that the independent readers' literal `python` command uses the same runtime. It leaves the calling shell unchanged. A missing or unusable interpreter fails immediately. Standard Python installations and virtual environments provide the required `python` command in that directory.
+
+Set `NPM_CLI` to `npm-cli.js` when Node is available without npm on PATH. Set `PLAYWRIGHT_BROWSERS_PATH` when reusing a preinstalled Playwright cache that matches the lockfile. Otherwise `--install-browsers` installs the locked Chromium runtime in its default cache.
 
 For a quick edit cycle use `npm run validate:quick`. It does not create a release receipt. The pre-push hook uses `node scripts/validate.mjs --ensure` to reuse only a successful full run covering the exact clean HEAD, source fingerprint and built assets. Commit first, then perform full validation for publication. Unset `APP_URL` for local candidate validation. Keep raw logs and receipts under ignored `.verify/`.
 
