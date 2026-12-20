@@ -4,25 +4,22 @@ Use fictional drawings only. Record the commit, OS, browser, test counts, failur
 
 ## Repeat the checks
 
-From a clean checkout with Node.js 24.15 or later and Python 3.13, run these commands in PowerShell. Leave port 4173 free for Playwright. Stop on the first failed command.
+From a clean checkout with Node.js 24.15 or later and Python 3.13, run these commands in PowerShell. Leave port 4173 free for Playwright. Stop on the first failed command. The shared validator executes the same complete sequence in CI and before pushes.
 
 ```powershell
 py -3.13 -m venv .venv
-$env:PATH = "$PWD\.venv\Scripts;$env:PATH"
-python -m pip install -r samples\requirements.txt
-npm ci --ignore-scripts
-npm run lint
-npm run typecheck
-npm run build
-Push-Location samples
-python -B -m unittest -v test_check_set
-Pop-Location
-npm run fixtures
-npx playwright install chromium --only-shell
-node scripts/check-team.mjs
-node scripts/check-review.mjs
-npm test -- --reporter=list
+$env:PYTHON = "$PWD\.venv\Scripts\python.exe"
+npm run validate -- --install-browsers
+git config --local core.hooksPath .githooks
 ```
+
+The full validator installs locked npm and Python dependencies, runs the Python reference and ZIP checks, lint, model-management and release-gate regressions, strict types, build, generated fixtures, both private-host scripts and the complete root/prefix browser suite. The option shown also installs Chromium and its Linux system dependencies after npm installation. Later runs can use `npm run validate` with the already installed browser. Set `PYTHON` to select another Python 3 console executable. The validator probes it before installation, prepends its resolved directory to each validation child's PATH and verifies that the independent readers' literal `python` command uses the same runtime. It leaves the calling shell unchanged. A missing or unusable interpreter fails immediately. Standard Python installations and virtual environments provide the required `python` command in that directory.
+
+Set `NPM_CLI` to `npm-cli.js` when Node is available without npm on PATH. Set `PLAYWRIGHT_BROWSERS_PATH` when reusing a preinstalled Playwright cache that matches the lockfile. Otherwise `--install-browsers` installs the locked Chromium runtime in its default cache.
+
+For a quick edit cycle use `npm run validate:quick`. It does not create a release receipt. The pre-push hook uses `node scripts/validate.mjs --ensure` to reuse only a successful full run covering the exact clean HEAD, source fingerprint and built assets. Commit first, then perform full validation for publication. Unset `APP_URL` for local candidate validation. Keep raw logs and receipts under ignored `.verify/`.
+
+For a Standard ZIP, run `npm run validate -- --artifact <candidate.zip>`. It reopens the archive, verifies CRCs, rejects unexpected or stale files, compares every distributed byte with the current build and exercises the extracted application with both host scripts. A hash alone cannot establish which source produced an artifact. Windows editions keep the separate installation, native-model and upgrade checks in the release checklist. The [audit](docs/CI-CD-AUDIT.md) records the historical failure and recurrence controls.
 
 The [browser suite](tests/review.spec.mjs) runs each case at the server root and at `/plan-review/`. The [fixtures](tests/fixtures.py) generate test documents locally. For a focused rerun, use `npm test -- --project=prefix --grep "Alignment"`. After deployment, repeat all cases against the public site in a clean browser context.
 
