@@ -4,9 +4,11 @@ Use fictional drawings only. Record the commit, OS, browser, test counts, failur
 
 ## Run the unit tests
 
-With Node.js 24.15 or later, run `npm ci --ignore-scripts` followed by `npm run test:unit`. TypeScript compiles the application into ignored `.verify/unit/` before Jest runs the [unit tests](tests/unit). The tests exercise revision matching, markup movement, room permissions and takeoff arithmetic. Add cases as `tests/unit/*.unit.mjs`. Jest uses Node's experimental VM modules for native ES modules. The warning about this flag is expected. The Playwright suite keeps its own `npm test` command.
+With Node.js 24.15 or later, run `npm ci --ignore-scripts` followed by `npm run test:unit`. The command clears `.verify/unit/` and compiles the TypeScript source there before Jest runs the [16 unit tests](__tests__). They cover revision matching, markup movement, room permissions and takeoff arithmetic. Add cases as `__tests__/*.test.mjs`. Jest uses Node's experimental VM modules for native ES modules. The warning about this flag is expected. The Playwright suite keeps its own `npm test` command.
 
-The [developer workflow](.github/workflows/ci-cd.yml) runs `npm run validate:quick` after a locked install on every push and pull request. Both quick and full validation run Biome, ESLint, Prettier, Jest, the Node regression suites and strict TypeScript checks. Python is needed for the Node tests that check interpreter selection. The [Pages workflow](.github/workflows/pages.yml) runs full validation before deployment.
+The [developer workflow](.github/workflows/ci-cd.yml) installs locked dependencies, audits them and runs `npm run validate:quick` on every push and pull request. Both quick and full validation run Biome, ESLint, Prettier, Jest, the Node regression suites and strict TypeScript checks. Python is needed for the Node tests that check interpreter selection. The [Pages workflow](.github/workflows/pages.yml) runs full validation before deployment.
+
+To reproduce the dependency check, run `npm audit --include=dev --audit-level=low`. Full validation and the release helper each run a fresh audit. A reported vulnerability or a failed registry check blocks the operation. Local `validate:quick` skips the network audit.
 
 ## Repeat the checks
 

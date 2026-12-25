@@ -1,6 +1,6 @@
 import { expect, test } from "@jest/globals";
-import { movable } from "../../.verify/unit/mark-model.js";
-import { compare, parsePage } from "../../.verify/unit/review.js";
+import { movable } from "../.verify/unit/mark-model.js";
+import { compare, parsePage } from "../.verify/unit/review.js";
 
 function sheet(id, rev) {
   return parsePage([`SHEET ID ${id}`, `REVISION ${rev}`]);

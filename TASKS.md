@@ -214,3 +214,13 @@ The shared validator checks the selected Python environment, both viewer paths a
 | PDF test engineer | Jest tests for drawing review and markup rules | Use synthetic inputs and check both successful and rejected operations. |
 | Takeoff test engineer | Jest tests for estimate calculations | Check independent expected quantities and invalid inputs without browser state. |
 | Independent reviewer | Read-only review of CI and developer instructions | Identify integration risks before handoff. |
+
+### Onboarding follow-up
+
+| Owner | Scope | Acceptance |
+| --- | --- | --- |
+| Lead | README comparison, Jest layout, formatting, dependency checks and integration | Keep the existing 16 Jest cases and full browser suite. Verify the demo, MIT license and cumulative patch. |
+| Contributor guide editor | CONTRIBUTING.md | Explain the new test location, formatting, dependency checks and static deployment with practical promotion guidance. |
+| Workflow reviewer | Read-only audit review | Check that dependency findings and audit failures prevent publication. |
+| QA reviewer | Read-only test and configuration review | Confirm Jest isolation, Prettier coverage and preservation of existing checks. |
+| Documentation reviewer | Read-only feature review | Verify drawing, markup, comment and version workflows against the app. |

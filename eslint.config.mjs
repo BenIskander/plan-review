@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import js from "@eslint/js";
 import { defineConfig, globalIgnores } from "eslint/config";
+import prettierRecommended from "eslint-plugin-prettier/recommended";
 import globals from "globals";
 import tseslint from "typescript-eslint";
 
@@ -30,5 +31,10 @@ export default defineConfig(
     files: ["src/**/*.ts"],
     extends: [js.configs.recommended, tseslint.configs.recommended],
     rules,
+  },
+  // The recommended preset also turns off conflicting rules via eslint-config-prettier.
+  {
+    files: ["*.config.mjs", "__tests__/**/*.mjs"],
+    extends: [prettierRecommended],
   },
 );

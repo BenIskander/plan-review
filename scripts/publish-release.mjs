@@ -5,6 +5,7 @@ import { basename, dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { directoryHash, fileHash, latestHostedRun, requireHostedRun, requireReceipt, sourceState } from "./ci-gates.mjs";
 import { verifyWindowsEvidence } from "./windows-evidence.mjs";
+import { auditDependencies } from "./validate.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const repository = "BenIskander/plan-review";
@@ -85,6 +86,7 @@ function main(args) {
   if (target.type === "tag") target = gh("api", target.url).object;
   if (target.type !== "commit" || target.sha !== state.head)
     throw Error("The published tag must point to the exact tested main revision");
+  auditDependencies();
   const checksums = join(root, ".verify/artifacts/SHA256SUMS.txt");
   mkdirSync(dirname(checksums), { recursive: true });
   writeFileSync(checksums, checked.map((entry) => entry.sha256 + "  " + entry.name).join("\n") + "\n");

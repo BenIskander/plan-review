@@ -34,6 +34,11 @@ export function execute(command, args, options = {}) {
   if (result.status !== 0) throw Error("Validation command failed with exit code " + result.status);
 }
 
+// Recheck the registry at release time even when the local build receipt is current.
+export function auditDependencies() {
+  execute(process.execPath, [npmPath(), "audit", "--include=dev", "--audit-level=low"]);
+}
+
 export function pythonEnvironment(environment = process.env) {
   const command = environment.PYTHON || (process.platform === "win32" ? "python" : "python3");
   const probe = ["-c", "import json,sys,platform;print(json.dumps({'executable':sys.executable,'prefix':sys.prefix,'version':platform.python_version(),'major':sys.version_info.major}))"];
@@ -129,6 +134,7 @@ async function main(args) {
   };
   if (!quick) {
     step("Clean locked dependency installation", () => npm(["ci", "--ignore-scripts"]));
+    step("Audit runtime and development dependencies", auditDependencies);
     step("Python reference dependencies", () =>
       run(python, ["-m", "pip", "install", "-r", "samples/requirements.txt"]),
     );

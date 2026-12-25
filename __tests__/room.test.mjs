@@ -1,5 +1,5 @@
 import { expect, test } from "@jest/globals";
-import { transact } from "../../.verify/unit/team-model.js";
+import { transact } from "../.verify/unit/team-model.js";
 
 const hash = "a".repeat(64);
 

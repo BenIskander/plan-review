@@ -2,11 +2,11 @@
 
 [![Version 1.1.1](docs/version.svg)](https://github.com/BenIskander/plan-review/releases/tag/v1.1.1)
 
-Plan Review is an open-source browser app for reviewing construction PDFs locally. When an addendum arrives, match incoming sheets to the issued set, see what moved and flag missing or duplicate sheet numbers before issuing a revised set.
+Plan Review is an open-source alternative to Bluebeam Revu for reviewing construction PDFs in your browser. Compare an addendum with the issued set, mark up changes, discuss questions and measure quantities. Your drawings stay on your device.
 
 [Try the live demo](https://beniskander.github.io/plan-review/) · [Download Windows Setup](https://github.com/BenIskander/plan-review/releases/download/v1.1.1/Plan-Review-v1.1.1-Windows-Setup-x64.zip) · [All editions](#downloads) · [Run from source](#run-from-source) · [Field guide](FIELD-GUIDE.md)
 
-**Coming from Bluebeam Revu?** Plan Review offers an MIT-licensed alternative for comparing sheets, drawing revision clouds and measuring quantities. In [Bluebeam Studio Sessions](https://support.bluebeam.com/studio/how-to/tips-and-tricks/five-things-you-may-not-know-about-sessions.html), teams upload PDFs to a shared session. Plan Review keeps the PDF on each device. To [review together](#organize-projects-and-coordinate-a-drawing) across computers, run a private host, share identical copies of the drawing separately and invite reviewers with role codes.
+**Coming from Revu?** [Compare markup, commenting, version control and team review](#bluebeam-workflows-in-plan-review). Try the sample set without installing anything or creating an account.
 
 ## Try the Alder Court example
 
@@ -18,14 +18,18 @@ Plan Review is an open-source browser app for reviewing construction PDFs locall
 4. Review both copies of C-101. They remain on hold. E-201 appears new. The last page is an image, so the detected ID stays blank even though a person can read P-101.
 5. Select **Export CSV**. Without edits, the result matches the [reference review](samples/example-review.csv). Every incoming page gets a row.
 
-![A-101 Changes view showing the previous partition in red and the revised partition in blue between Commons 102 and Storage 103](docs/a101-comparison.png)
+[![A-101 Changes view showing the previous partition in red and the revised partition in blue between Commons 102 and Storage 103](docs/a101-comparison.png)](https://beniskander.github.io/plan-review/)
 
-## What you can do
+## Bluebeam workflows in Plan Review
 
-- [Compare revisions](#compare-and-report-a-revision) and [check drawings against specifications](#check-drawings-against-specifications) to draft questions with page references.
-- [Mark up sheets](#mark-up-a-drawing) and [track punch items](#track-issues-and-punch-work) through resolution.
-- [Calibrate a scale and estimate quantities](#measure-and-estimate) or [count repeated symbols](#find-and-count-repeated-symbols).
-- [Issue revised drawings](#issue-revised-drawings) and keep a separate archive of superseded sheets.
+| Task | In Bluebeam Revu | In Plan Review |
+| --- | --- | --- |
+| Markup | Draw a cloud or text box and reuse it from the [Tool Chest](https://support.bluebeam.com/revu/how-to/create-and-save-custom-markups-in-tool-chest.html). | Press **M**, choose **Cloud + note** and drag around the change. [Export a copy](#mark-up-a-drawing) with editable stamps or flattened marks. |
+| Commenting | Track a markup's status in the [Markups List](https://support.bluebeam.com/revu/how-to/save-and-share-custom-statuses-in-markups-list.html). | In [Mark up → Issues](#track-issues-and-punch-work), edit a row to add a comment, assign responsibility and update its status. Discussions stay out of the exported drawing PDF. |
+| Version control | [Studio Projects](https://support.bluebeam.com/studio/how-to/studio-projects-guide-for-revu.html) can show or restore an earlier file revision. | After previewing a set, choose [Record version → History](#issue-revised-drawings). Open a copy or start the next revision from it. Save the project in your browser and download backups. |
+| Team review | Upload a PDF to [Studio Sessions](https://support.bluebeam.com/studio/how-to/tips-and-tricks/five-things-you-may-not-know-about-sessions.html) for shared review. | Open [Projects → Review room](#organize-projects-and-coordinate-a-drawing) to share markups and replies. Across devices, use a private host, distribute identical PDFs separately and invite reviewers with role codes. |
+
+You can also [compare revisions](#compare-and-report-a-revision), [check drawings against specifications](#check-drawings-against-specifications), [calibrate a scale for takeoffs](#measure-and-estimate) and [count repeated symbols](#find-and-count-repeated-symbols).
 
 ## Run from source
 
@@ -97,7 +101,7 @@ Choose **Open PDFs → Use coordination example → Open set**. This opens two o
 
 **Projects → Move** assigns a saved workspace to a job. Pick an existing job, enter a new one or clear the field to unassign. Use the job filter and search to find related drawing sets. This index stays in your browser. Moving a project leaves its drawing files untouched.
 
-![Alder Court A-101 with a shared revision cloud and a discussion about the revised door](docs/review-room.png)
+[![Alder Court A-101 with a shared revision cloud and a discussion about the revised door](docs/review-room.png)](https://beniskander.github.io/plan-review/)
 
 1. Open **Incoming** or **Original**. Check the file and page. Press **J** or choose **Projects → Review room**. Changes and Swipe target the incoming PDF. A room reviews one file across all its pages. Each person must obtain an identical copy separately.
 2. Enter a display name and a room title, then **Create room**. **This browser** uses the same profile and site, including offline. Try a second window with the same PDF. For separate users, run the [optional private host](OFFLINE.md#private-review-host). GitHub Pages has no shared server.
@@ -166,7 +170,7 @@ The first seven CSV columns preserve the detected findings. Manual edits add sep
 
 Press **M** or choose **Mark up** below the sheet list. The page picker stays within one source PDF. Original mode edits the original file’s review layer. Changes and Swipe start on the incoming PDF. Comparisons exclude markups, so finishing an edit from either comparison mode reveals Incoming.
 
-![Alder Court review cloud with a wall coordination note and an arrow](docs/markups.png)
+[![Alder Court review cloud with a wall coordination note and an arrow](docs/markups.png)](https://beniskander.github.io/plan-review/)
 
 1. Choose a tool. Drag across the sheet for shapes, highlights, freehand strokes and arrows. Click vertices for a polyline or polygon and double-click or press Enter to finish. Hold Shift while drawing with **Ellipse** for a circle. **Snap** uses nearby markup geometry and visible-page coordinates of straight PDF stroke endpoints and midpoints. Check each target. **Ortho** or Shift constrains lines and movement.
 2. Set properties before drawing or select a mark to restyle it. Use text, sticky notes, callouts or **Cloud + note** to explain a coordination issue. Drag a callout from the leader tip toward its label. For a custom stamp, set the stamp text, size, style and color. **Image** accepts local PNG and JPEG files up to 16 MiB. Inserted copies are re-encoded as PNG up to 1,600 pixels per side. On narrow screens close Properties to draw.

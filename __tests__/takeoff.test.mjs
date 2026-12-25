@@ -1,5 +1,5 @@
 import { expect, test } from "@jest/globals";
-import { priceRow, summarize } from "../../.verify/unit/takeoff-cost.js";
+import { priceRow, summarize } from "../.verify/unit/takeoff-cost.js";
 
 function trim(metres, overrides = {}) {
   const item = { name: "Baseboard", price: 2.335, formula: "", material: "", ...overrides };

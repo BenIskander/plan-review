@@ -8,7 +8,9 @@ The [onboarding work](TASKS.md) adds an illustrated first run, source setup, con
 
 Windows development checks passed with Node 24.24 and Python 3.13. A locked install and npm audit reported zero known vulnerabilities. The lock uses overrides for Jest's transitive glob and minimatch dependencies. Recheck those pins on Jest upgrades. Quick validation passed lint, formatting, 16 Jest cases, 22 model tests, 20 CI and evidence tests and strict TypeScript. A browser run against `npm run dev` opened A-101, exercised all four viewing modes and matched the reference CSV.
 
-The full local check for a committed candidate is recorded in `.verify/validation/full.json` on success. Before integration, check that the receipt covers the candidate and review both hosted workflows on the proposed change. These local checks do not establish a hosted deployment or a new release.
+Full validation of the initial onboarding commit `910c2a8` also passed 19 Python tests, the build, both private host checks and 390 Chromium executions across the two URL paths. The follow-up compares four Bluebeam workflows, moves the same 16 Jest cases to [the Jest directory](__tests__), integrates Prettier with ESLint and requires a fresh dependency audit for CI and release verification. Quick checks passed with 22 model tests and 21 CI and evidence tests, including simulated audit failures.
+
+Check the full validation receipt for the final commit before integration. Verify both [hosted workflows](https://github.com/BenIskander/plan-review/actions) for the exact main commit and compare the published viewer with the tested build. Onboarding does not change the download version.
 
 ## v1.1.1 release record
 

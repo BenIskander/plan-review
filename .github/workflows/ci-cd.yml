@@ -21,5 +21,7 @@ jobs:
           python-version: "3.13"
       - name: Install locked dependencies
         run: npm ci --ignore-scripts
+      - name: Block known vulnerabilities in runtime and development dependencies
+        run: npm audit --include=dev --audit-level=low
       - name: Run Biome, ESLint, Prettier, Jest, Node tests and TypeScript
         run: npm run validate:quick

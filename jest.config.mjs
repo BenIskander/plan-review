@@ -1,6 +1,6 @@
 export default {
-  roots: ["<rootDir>/tests/unit"],
-  testMatch: ["**/*.unit.mjs"],
+  roots: ["<rootDir>/__tests__"],
+  testMatch: ["**/*.test.mjs"],
   testEnvironment: "node",
   transform: {},
 };

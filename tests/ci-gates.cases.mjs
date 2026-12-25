@@ -96,6 +96,28 @@ test("A failed validation process propagates the failure", () => {
   assert.throws(() => execute(process.execPath, ["-e", "process.exit(9)"]));
 });
 
+test("Dependency checks include development tools and stop on findings or registry errors", () => {
+  const directory = mkdtempSync(join(tmpdir(), "plan-review-audit-"));
+  try {
+    const cli = join(directory, "npm-cli.mjs");
+    writeFileSync(cli, [
+      'import assert from "node:assert/strict";',
+      'assert.deepEqual(process.argv.slice(2), ["audit", "--include=dev", "--audit-level=low"]);',
+      'process.exitCode = Number(process.env.AUDIT_RESULT);',
+    ].join("\n"));
+    for (const code of [0, 1, 2]) {
+      const result = spawnSync(process.execPath, [
+        "--input-type=module", "-e",
+        'import { auditDependencies } from "./scripts/validate.mjs"; auditDependencies();',
+      ], { env: { ...process.env, NPM_CLI: cli, AUDIT_RESULT: String(code) }, encoding: "utf8" });
+      assert.equal(result.status, code === 0 ? 0 : 1, result.stderr);
+      if (code) assert.match(result.stderr, new RegExp("failed with exit code " + code));
+    }
+  } finally {
+    rmSync(directory, { recursive: true, force: true });
+  }
+});
+
 test("Remote APP_URL cannot produce a local validation receipt", () => {
   const result = spawnSync(process.execPath, ["scripts/validate.mjs", "--quick"], {
     env: { ...process.env, APP_URL: "https://example.invalid/" }, encoding: "utf8",

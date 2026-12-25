@@ -28,13 +28,15 @@ Keep modules focused on one task. Document units, coordinate conventions and unu
 
 | Command | When to use it |
 | --- | --- |
-| `npm run lint` | Check code with Biome and ESLint. The flat config reads shared rules from `.eslintrc`. |
+| `npm run lint` | Run Biome and ESLint. ESLint uses `eslint-plugin-prettier` and `eslint-config-prettier` for root `*.config.mjs` files and `__tests__/`. |
 | `npm run format:check` | Check Prettier formatting in unit tests, root module configs, the package and TypeScript manifests and the developer workflow. Use `npm run format` to apply it. Keep unrelated formatting out of a patch. |
-| `npm run test:unit` | Run Jest for drawing review, markups, room access and estimating. No browser, Python or private server is needed. |
-| `npm run validate:quick` | Run all of the above checks, Node regression tests and strict TypeScript checks. The interpreter tests need Python. |
+| `npm run test:unit` | Run all 16 Jest tests without a browser or Python. Add cases under `__tests__/*.test.mjs` at the repository root. |
+| `npm run validate:quick` | Run lint, formatting checks, Jest, Node regression tests and strict TypeScript checks. The interpreter tests need Python. |
 | `npm run validate` | Reinstall locked dependencies, rebuild, check reference data and private hosts, then run Chromium at both supported URL paths. |
 
 Use Python 3.13 for validation. Follow [Repeat the checks](TESTING.md#repeat-the-checks) to set up a virtual environment, install Chromium and enable the pre-push hook. On Linux and macOS, run `python3.13 -m venv .venv` and `source .venv/bin/activate` before the npm validation commands. Commit the intended changes and run full validation before pushing.
+
+For Playwright, run `npm run build`, `npm run fixtures`, then `npm test` to exercise Chromium at `/` and `/plan-review/`. To rerun one group, use `npm test -- --project=prefix --grep "Alignment"`.
 
 ## Check the release package
 
@@ -69,8 +71,16 @@ Ask someone independent of the implementation to verify the result. The lead han
 
 ## Deploy and share
 
-The [Pages workflow](.github/workflows/pages.yml) publishes the validated `dist/` directory from the upstream `main` branch. The [developer checks](.github/workflows/ci-cd.yml) run on every push and pull request with read-only access.
+The [Pages workflow](.github/workflows/pages.yml) publishes the validated `dist/` directory from the upstream `main` branch. The [developer checks](.github/workflows/ci-cd.yml) run with read-only access on every push and pull request. Both CI and release verification require `npm audit --include=dev --audit-level=low` to pass.
 
-For a separate static preview on Netlify, Vercel or Render, use Node.js 24.15 or later, install with `npm ci --ignore-scripts`, build with `npm run build` and publish only `dist/`. Serve the complete output over HTTPS, including PDF workers, OCR resources, samples and license notices. Check that A-101 loads and the CSV matches the [expected review](samples/example-review.csv). A static site supports local review. Cross-device rooms require a [private review host](OFFLINE.md#private-review-host).
+### Deploy a static preview on Netlify, Vercel or Render
 
-For a release announcement, show one useful task with fictional data. For example, share a short A-101 before-and-after clip, link the demo and release notes, and ask reviewers how they handle duplicate sheets. A follow-up blog post can walk through the steps and explain the limits. Collect reproducible feedback in GitHub Issues.
+1. Connect your fork and select the preview branch. Use Node.js 24.15 or later.
+2. Install with `npm ci --ignore-scripts`, build with `npm run build` and publish only the complete `dist/` directory over HTTPS.
+3. Open the preview in a fresh browser profile. Confirm A-101 loads and compare the exported CSV with the [expected review](samples/example-review.csv).
+
+Static previews support local review. Cross-device rooms require a [private review host](OFFLINE.md#private-review-host).
+
+### Share the demo
+
+Share the [live demo](https://beniskander.github.io/plan-review/) on social media and in open-source communities that welcome project posts. Show a short before-and-after clip using only fictional A-101 drawings, link the [release notes](https://github.com/BenIskander/plan-review/releases) and invite feedback on duplicate sheets in [GitHub Issues](https://github.com/BenIskander/plan-review/issues).

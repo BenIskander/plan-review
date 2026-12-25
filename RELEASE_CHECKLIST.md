@@ -1,5 +1,7 @@
 # Release gates
 
+Full validation and the release helper must each pass a fresh `npm audit --include=dev --audit-level=low`. Resolve any reported vulnerabilities or registry errors before proceeding. A previous validation receipt cannot substitute for the release audit.
+
 The lead records evidence in [progress](PROGRESS.md). Count each gate once. All 12 must pass before moving to the next phase. Feature acceptance is scored separately in [testing](TESTING.md).
 
 1. Cover every requirement in the current [phase](ROADMAP.md). Assign independent verification.
