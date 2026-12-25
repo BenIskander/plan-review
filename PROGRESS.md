@@ -2,6 +2,14 @@
 
 Read [AGENTS.md](AGENTS.md) before beginning a cycle. The sole authority for release status is the actual Git tag, public release and verified deployment. The [roadmap](ROADMAP.md) and [tasks](TASKS.md) track scope and ownership.
 
+## Open-source onboarding · local development
+
+The [onboarding work](TASKS.md) adds an illustrated first run, source setup, contributor and static preview guidance, Jest coverage, ESLint, scoped Prettier checks and a read-only workflow for every push and pull request. Documentation, review and takeoff test authors worked independently. Final review identified stale compiled tests and incomplete hosted workflow checks. The unit command now clears its own output and the release helper checks both workflows for the same main commit. The MIT license and existing release downloads are unchanged.
+
+Windows development checks passed with Node 24.24 and Python 3.13. A locked install and npm audit reported zero known vulnerabilities. The lock uses overrides for Jest's transitive glob and minimatch dependencies. Recheck those pins on Jest upgrades. Quick validation passed lint, formatting, 16 Jest cases, 22 model tests, 20 CI and evidence tests and strict TypeScript. A browser run against `npm run dev` opened A-101, exercised all four viewing modes and matched the reference CSV.
+
+The full local check for a committed candidate is recorded in `.verify/validation/full.json` on success. Before integration, check that the receipt covers the candidate and review both hosted workflows on the proposed change. These local checks do not establish a hosted deployment or a new release.
+
 ## v1.1.1 release record
 
 This patch retains the drawing toolbar's narrow-width and wider-font behavior and adds shared validation, selected-Python consistency, source-bound artifact checks and independent Windows release evidence. Project formats 1–6, application functions, the pinned Node/CPU runtimes and Qwen3 model remain unchanged. The current downloads and badge identify v1.1.1; historical release records below remain intact.

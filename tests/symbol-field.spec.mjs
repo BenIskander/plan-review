@@ -112,7 +112,7 @@ test("Visual search · review a lookalike, export decisions, undo both counts an
   await expect(p.locator(`${markers}[data-state="rejected"]`)).toHaveCount(1);
   await p.selectOption("#symFilter", "pending");
   await expect(p.locator("#symList button")).toHaveCount(correct.length);
-  for (const _ of correct) await p.click("#symYes");
+  for (let i = 0; i < correct.length; i++) await p.click("#symYes");
   await expect(p.locator("#symTotals")).toHaveText("3 accepted · 1 rejected · 0 counted");
   await p.fill("#symName", name);
   await p.selectOption("#symDestination", "both");

@@ -204,3 +204,13 @@ All release assignments are complete. Independent reviewers verified transfer re
 ## Release validation · v1.1.1 released
 
 The shared validator checks the selected Python environment, both viewer paths and the release artifacts. Independent Windows verification covers fresh installs, offline use and upgrades from v1.1.0. See the [release record](PROGRESS.md#v111-release-record) and [validation requirements](AGENTS.md#required-ci-and-publication-validation).
+
+## Open-source onboarding and unit checks · development
+
+| Owner | Scope | Prerequisites and acceptance |
+| --- | --- | --- |
+| Lead | Tooling, dependency lock, workflows and integration | Preserve MIT, the existing release gates and browser matrix. Verify a clean installation, lint, formatting and focused tests. |
+| Documentation reviewer | README first run and comparison | Match the live viewer and supported local workflows. Preserve release downloads and reference sections. |
+| PDF test engineer | Jest tests for drawing review and markup rules | Use synthetic inputs and check both successful and rejected operations. |
+| Takeoff test engineer | Jest tests for estimate calculations | Check independent expected quantities and invalid inputs without browser state. |
+| Independent reviewer | Read-only review of CI and developer instructions | Identify integration risks before handoff. |

@@ -206,7 +206,7 @@ export function organize(books: Book[], active: Book, current: number) {
       at = indices[0],
       marked = new Set(indices);
     let next = rows.slice(),
-      selection: number[] = [];
+      selection: number[];
     if (action === "undoPlan") {
       rows = history.pop()!;
       draw([0]);

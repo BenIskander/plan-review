@@ -78,18 +78,19 @@ export function requireReceipt(receipt, state, dist, artifacts = []) {
   }
 }
 
-export function requireHostedRun(run, head) {
+export function requireHostedRun(run, head, workflow = "pages.yml") {
+  const jobs = workflow === "ci-cd.yml" ? ["checks"] : ["check", "publish"];
   if (
     run.headSha !== head ||
     run.headBranch !== "main" ||
     !["push", "workflow_dispatch"].includes(run.event) ||
     run.status !== "completed" ||
     run.conclusion !== "success" ||
-    !["check", "publish"].every((name) =>
+    !jobs.every((name) =>
       run.jobs?.some((job) => job.name === name && job.conclusion === "success"),
     )
   )
-    throw Error("The exact main revision must pass both hosted checks and Pages deployment");
+    throw Error("The exact main revision must pass " + workflow + " jobs " + jobs.join(", "));
 }
 
 export function latestHostedRun(runs, head) {

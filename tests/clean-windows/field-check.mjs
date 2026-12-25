@@ -334,7 +334,9 @@ try {
       await access(file);
       exe = file;
       break;
-    } catch {}
+    } catch {
+      // Edge can be installed in any of the candidate directories.
+    }
   }
   assert(exe, "Stock Microsoft Edge was not found. Set --edge to its installed executable.");
   browser = spawn(

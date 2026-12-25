@@ -58,6 +58,19 @@ test("Hosted release proof requires exact main tests and successful Pages deploy
   ]) assert.throws(() => requireHostedRun({ ...run, ...change }, "abc"));
 });
 
+test("Developer checks must succeed for the same main commit and cannot replace Pages", () => {
+  const run = {
+    headSha: "abc", headBranch: "main", event: "push", status: "completed", conclusion: "success",
+    jobs: [{ name: "checks", conclusion: "success" }],
+  };
+  assert.doesNotThrow(() => requireHostedRun(run, "abc", "ci-cd.yml"));
+  assert.throws(() => requireHostedRun(run, "abc", "pages.yml"));
+  for (const change of [
+    { headSha: "old" }, { event: "pull_request" }, { status: "in_progress" },
+    { conclusion: "failure" }, { jobs: [] }, { jobs: [{ name: "checks", conclusion: "skipped" }] },
+  ]) assert.throws(() => requireHostedRun({ ...run, ...change }, "abc", "ci-cd.yml"));
+});
+
 test("A newer failed, queued or running exact-revision run overrides an older success", () => {
   const older = {
     databaseId: 10, createdAt: "2026-12-18T10:00:00Z", headSha: "abc", headBranch: "main",

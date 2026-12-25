@@ -1,13 +1,40 @@
-# Developing Plan Review
+# Contributing to Plan Review
 
-Start with [the architecture](ARCHITECTURE.md), [test procedures](TESTING.md) and [open work](TASKS.md). The viewer processes local construction documents. Develop against the fictional PDFs in samples and the locally generated fixtures. Keep real documents, browser data, room codes, review files and personal paths out of changes, issues, logs and screenshots.
+Bug reports, drawing examples, documentation fixes and code changes are welcome. Start with [open work](TASKS.md), [the architecture](ARCHITECTURE.md) and [test procedures](TESTING.md). Use the fictional PDFs in `samples/` or the generated fixtures. Keep real documents, browser data, room codes, review files and personal paths out of changes, issues, logs and screenshots.
+
+## Report a problem or propose a feature
+
+Search [GitHub Issues](https://github.com/BenIskander/plan-review/issues) first. For a bug, include the Plan Review version (press **?**), operating system, browser version, steps, expected result and actual result. For example, identify the incoming sheet, zoom level and comparison mode that show the problem. Attach a minimal fictional example if possible. For a feature, describe the review task, its current workaround and how you would tell the change worked.
 
 ## Build a working copy
 
-1. Install Node.js 24.15 or later. Use Python 3.13 for the independent checker and fixture generator. Follow [Repeat the checks](TESTING.md#repeat-the-checks) in a clean checkout. Use the lockfile and keep install scripts disabled.
-2. Run `npm run build` and then `npm start`. Open the printed URL. The viewer should show A-101, incoming page 2 paired with original page 5. Try the [field exercise](FIELD-GUIDE.md). Close the server with Ctrl+C before running Playwright.
-3. TypeScript in src compiles to native modules. Static UI files live in web. Rebuild after changes, including new vendor files or sample documents. The build replaces dist and creates the list of files the two local launchers accept. It also embeds the package version and renders the offline field guide. Never put personal files in dist.
-4. For Linux and macOS use a Python virtual environment with `python3.13 -m venv .venv` and `source .venv/bin/activate`. Use the same npm commands. Run the reference checks from samples. Install browser dependencies appropriate for the test machine. Local host checks use ephemeral loopback ports.
+Install Git and Node.js 24.15 or later. [Fork Plan Review](https://github.com/BenIskander/plan-review/fork), then replace `YOUR-USERNAME` with your GitHub handle and choose a descriptive branch name.
+
+```sh
+git clone https://github.com/YOUR-USERNAME/plan-review.git
+cd plan-review
+git switch -c fix/duplicate-sheet-label
+npm ci --ignore-scripts
+npm run dev
+```
+
+Open the printed URL. The viewer should show A-101, incoming page 2 paired with original page 5. Try the [field exercise](FIELD-GUIDE.md). Stop the server with Ctrl+C and run `npm run dev` again after edits. Leave port 4173 free for Playwright.
+
+TypeScript in `src/` compiles to native modules. Static UI files live in `web/`. Each build replaces `dist/`, generates the launchers' asset list, embeds the package version and renders the offline field guide. Never put personal files in `dist/`.
+
+## Code style and tests
+
+Keep modules focused on one task. Document units, coordinate conventions and unusual assumptions close to the code that relies on them. Update the field guide for changes to the user workflow. Add a regression test that fails before a bug fix and passes afterward.
+
+| Command | When to use it |
+| --- | --- |
+| `npm run lint` | Check code with Biome and ESLint. The flat config reads shared rules from `.eslintrc`. |
+| `npm run format:check` | Check Prettier formatting in unit tests, root module configs, the package and TypeScript manifests and the developer workflow. Use `npm run format` to apply it. Keep unrelated formatting out of a patch. |
+| `npm run test:unit` | Run Jest for drawing review, markups, room access and estimating. No browser, Python or private server is needed. |
+| `npm run validate:quick` | Run all of the above checks, Node regression tests and strict TypeScript checks. The interpreter tests need Python. |
+| `npm run validate` | Reinstall locked dependencies, rebuild, check reference data and private hosts, then run Chromium at both supported URL paths. |
+
+Use Python 3.13 for validation. Follow [Repeat the checks](TESTING.md#repeat-the-checks) to set up a virtual environment, install Chromium and enable the pre-push hook. On Linux and macOS, run `python3.13 -m venv .venv` and `source .venv/bin/activate` before the npm validation commands. Commit the intended changes and run full validation before pushing.
 
 ## Check the release package
 
@@ -34,6 +61,16 @@ Keep installation and browser recovery checks separate in the test record. The i
 | Slow index | Compare `node scripts/measure-viewer.mjs` on two extracted builds using the same browser, fixture and display. Record the distribution and resource counts. |
 | A browser disagrees | Run `npm run test:engines` after installing Firefox and WebKit as described in [testing](TESTING.md). Check delivered pointer coordinates, available APIs and storage errors. Keep expected quantities unchanged. |
 
-## Review and handoff
+## Submit a pull request
 
-Run lint, strict type checks, a clean build and relevant tests. Run the complete matrix for integration, including recovery, offline operation and both private host checks. Include focused evidence with any proposed change, plus limitations and verification by someone independent of the implementation. Identify AI-generated contributions. Update documentation and the [defect register](BUGS.md) when behavior changes. The lead verifies and publishes under the [release checklist](RELEASE_CHECKLIST.md). Preserve the MIT license and [third-party notices](THIRD-PARTY.md).
+Push your validated branch to your fork with `git push -u origin HEAD`. Open a pull request against `BenIskander/plan-review` on `main`. Explain the problem, link the issue, describe what changed and list the exact checks you ran, their results and any gaps. For visible changes, include before and after screenshots using fictional drawings. Identify AI-generated contributions. Update documentation and the [defect register](BUGS.md) when behavior changes.
+
+Ask someone independent of the implementation to verify the result. The lead handles publication under the [release checklist](RELEASE_CHECKLIST.md). Contributions use the [MIT license](LICENSE). Preserve [third-party notices](THIRD-PARTY.md).
+
+## Deploy and share
+
+The [Pages workflow](.github/workflows/pages.yml) publishes the validated `dist/` directory from the upstream `main` branch. The [developer checks](.github/workflows/ci-cd.yml) run on every push and pull request with read-only access.
+
+For a separate static preview on Netlify, Vercel or Render, use Node.js 24.15 or later, install with `npm ci --ignore-scripts`, build with `npm run build` and publish only `dist/`. Serve the complete output over HTTPS, including PDF workers, OCR resources, samples and license notices. Check that A-101 loads and the CSV matches the [expected review](samples/example-review.csv). A static site supports local review. Cross-device rooms require a [private review host](OFFLINE.md#private-review-host).
+
+For a release announcement, show one useful task with fictional data. For example, share a short A-101 before-and-after clip, link the demo and release notes, and ask reviewers how they handle duplicate sheets. A follow-up blog post can walk through the steps and explain the limits. Collect reproducible feedback in GitHub Issues.

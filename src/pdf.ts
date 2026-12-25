@@ -141,7 +141,7 @@ export function sheetTitle(lines: string[]) {
     .map((line) =>
       line
         .trim()
-        .match(/^(?:SHEET TITLE|DRAWING TITLE)\s*[:\-]?\s+(.+)/i)?.[1]
+        .match(/^(?:SHEET TITLE|DRAWING TITLE)\s*[:-]?\s+(.+)/i)?.[1]
         ?.trim(),
     )
     .filter(Boolean);

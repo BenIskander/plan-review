@@ -9,11 +9,16 @@
     "node": ">=24.15"
   },
   "scripts": {
-    "lint": "biome lint src scripts tests serve.mjs team-server.mjs playwright.config.mjs playwright.engines.mjs --diagnostic-level=error",
+    "dev": "node scripts/build.mjs && node dist/serve.mjs",
+    "lint": "biome lint src scripts tests serve.mjs team-server.mjs playwright.config.mjs playwright.engines.mjs --diagnostic-level=error && eslint .",
+    "format:check": "prettier --check \"*.config.mjs\" package.json tsconfig.json .github/workflows/ci-cd.yml tests/unit",
+    "format": "prettier --write \"*.config.mjs\" package.json tsconfig.json .github/workflows/ci-cd.yml tests/unit",
     "typecheck": "tsc --noEmit",
     "build": "node scripts/build.mjs",
     "start": "node dist/serve.mjs",
     "test": "playwright test",
+    "pretest:unit": "node -e \"require('node:fs').rmSync('.verify/unit', { recursive: true, force: true })\"",
+    "test:unit": "tsc --outDir .verify/unit && node --experimental-vm-modules ./node_modules/jest/bin/jest.js --runInBand",
     "test:engines": "playwright test --config=playwright.engines.mjs",
     "fixtures": "python -B tests/fixtures.py",
     "test:model-cache": "node --test tests/model-cache.cases.mjs tests/windows-qa-model.cases.mjs tests/windows-setup-copy.cases.mjs",
@@ -28,9 +33,22 @@
     "pdfjs-dist": "6.5.438",
     "tesseract.js": "7.0.0"
   },
+  "overrides": {
+    "glob": "14.0.9",
+    "test-exclude": {
+      "minimatch": "11.0.23"
+    }
+  },
   "devDependencies": {
     "@biomejs/biome": "2.6.11",
+    "@eslint/js": "10.0.1",
+    "@jest/globals": "30.5.2",
     "@playwright/test": "1.66.0",
-    "typescript": "5.9.3"
+    "eslint": "10.17.0",
+    "globals": "17.15.1",
+    "jest": "30.5.2",
+    "prettier": "3.10.3",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.77.0"
   }
 }

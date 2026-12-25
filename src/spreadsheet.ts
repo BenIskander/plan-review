@@ -5,7 +5,7 @@ export type Cell = string | number;
 // Keep each value on one physical line and remove characters invalid in XML.
 export function printable(s: string) {
   // biome-ignore lint/suspicious/noControlCharactersInRegex: spreadsheet exports exclude control characters.
-  return s.toWellFormed().replace(/[\x00-\x1f\ufffe\uffff]/g, " ");
+  return s.toWellFormed().replace(/[\x00-\x1f\ufffe\uffff]/g, " "); // eslint-disable-line no-control-regex -- Strip XML control bytes.
 }
 
 export function csvLine(cells: Cell[]) {

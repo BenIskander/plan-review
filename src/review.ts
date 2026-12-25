@@ -167,7 +167,7 @@ export function selectedBase(row: Review, decision?: Decision) {
 export function field(value: string) {
   // Guard leading control characters and operators even after whitespace.
   // biome-ignore lint/suspicious/noControlCharactersInRegex: CSV protection covers leading control bytes.
-  const safe = /^(?:[\t\r\n]|[\s\u0000-\u001f]*[=+\-@＝＋－＠])/.test(value) ? "'" + value : value;
+  const safe = /^(?:[\t\r\n]|[\s\u0000-\u001f]*[=+\-@＝＋－＠])/.test(value) ? "'" + value : value; // eslint-disable-line no-control-regex -- Detect control bytes before formulas.
   return /[",\r\n]/.test(safe) ? '"' + safe.replace(/"/g, '""') + '"' : safe;
 }
 

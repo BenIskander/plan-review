@@ -2,23 +2,49 @@
 
 [![Version 1.1.1](docs/version.svg)](https://github.com/BenIskander/plan-review/releases/tag/v1.1.1)
 
-**Review construction PDFs from comparison through the issued set.** Open original and incoming drawings, verify alignment, add markups, calibrate takeoffs, track issues and prepare a checked drawing packet. Keep a record of every incoming page, including duplicates and scans that need a person to identify them.
+Plan Review is an open-source browser app for reviewing construction PDFs locally. When an addendum arrives, match incoming sheets to the issued set, see what moved and flag missing or duplicate sheet numbers before issuing a revised set.
 
-[Download Windows Setup](https://github.com/BenIskander/plan-review/releases/download/v1.1.1/Plan-Review-v1.1.1-Windows-Setup-x64.zip) · [Open the live viewer](https://beniskander.github.io/plan-review/) · [Offline instructions](OFFLINE.md) · [Field guide](FIELD-GUIDE.md)
+[Try the live demo](https://beniskander.github.io/plan-review/) · [Download Windows Setup](https://github.com/BenIskander/plan-review/releases/download/v1.1.1/Plan-Review-v1.1.1-Windows-Setup-x64.zip) · [All editions](#downloads) · [Run from source](#run-from-source) · [Field guide](FIELD-GUIDE.md)
 
-On Windows x64, choose **Windows Setup**. Open **Install.cmd** to enable local Qwen3 highlights, select an existing model file, or skip AI. Setup reuses a verified managed copy before offering a download. For a field computer without internet, choose **Full Offline**.
+**Coming from Bluebeam Revu?** Plan Review offers an MIT-licensed alternative for comparing sheets, drawing revision clouds and measuring quantities. In [Bluebeam Studio Sessions](https://support.bluebeam.com/studio/how-to/tips-and-tricks/five-things-you-may-not-know-about-sessions.html), teams upload PDFs to a shared session. Plan Review keeps the PDF on each device. To [review together](#organize-projects-and-coordinate-a-drawing) across computers, run a private host, share identical copies of the drawing separately and invite reviewers with role codes.
 
-Use **Workspace settings → Shortcuts** or press **?** to open **Drawing controls** for the application version, maintainer and **Open field guide**. The guide works offline from the downloaded package.
+## Try the Alder Court example
 
-![Application version and offline field guide in Drawing controls](docs/help.png)
+[Open the live viewer](https://beniskander.github.io/plan-review/) to review the sample drawings for Alder Court, a fictional learning center. The viewer starts on **A-101**, incoming page 2 of 5, paired with original page 5 of 12.
 
-The patch retains compact drawing commands at narrow widths and the wider-font regression checks. [See the working 320px toolbar](docs/narrow-toolbar.png). Existing project formats and the pinned local model remain unchanged.
+1. Choose **Zoom to revision**. Look between Commons 102 and Storage 103.
+2. Switch between **Original** and **Incoming**. Select **Swipe** and drag the divider across the partition.
+3. In **Changes**, red marks removed ink, blue marks added ink and gray shows shared linework. Check the issued dimensions and notes before interpreting the overlay.
+4. Review both copies of C-101. They remain on hold. E-201 appears new. The last page is an image, so the detected ID stays blank even though a person can read P-101.
+5. Select **Export CSV**. Without edits, the result matches the [reference review](samples/example-review.csv). Every incoming page gets a row.
 
 ![A-101 Changes view showing the previous partition in red and the revised partition in blue between Commons 102 and Storage 103](docs/a101-comparison.png)
 
-## Review one addendum
+## What you can do
 
-Open the original set and one incoming issue, then choose **Compare → Summarize changes**. Select a finding to inspect its source, record a follow-up and export a PDF brief or a CSV. Every incoming page has a register entry. The Windows edition can use Qwen3 to select meeting highlights from the verified evidence.
+- [Compare revisions](#compare-and-report-a-revision) and [check drawings against specifications](#check-drawings-against-specifications) to draft questions with page references.
+- [Mark up sheets](#mark-up-a-drawing) and [track punch items](#track-issues-and-punch-work) through resolution.
+- [Calibrate a scale and estimate quantities](#measure-and-estimate) or [count repeated symbols](#find-and-count-repeated-symbols).
+- [Issue revised drawings](#issue-revised-drawings) and keep a separate archive of superseded sheets.
+
+## Run from source
+
+You’ll need Git and Node.js 24.15 or later. Run these commands in a terminal.
+
+```sh
+git clone https://github.com/BenIskander/plan-review.git
+cd plan-review
+npm ci --ignore-scripts
+npm run dev
+```
+
+Open the local address printed in the terminal. `npm run dev` builds the viewer once and starts the server. There is no hot reload. After editing source files, stop the server with Ctrl+C, run `npm run dev` again and refresh the page.
+
+[MIT license](LICENSE) · [Contribute](CONTRIBUTING.md) · [Report an issue](https://github.com/BenIskander/plan-review/issues) · [Build and verify](#build-and-verify) · [Deploy and share](CONTRIBUTING.md#deploy-and-share)
+
+## Downloads
+
+See the [offline instructions](OFFLINE.md) for installation and upgrades. Windows Setup reuses a verified managed model before offering a download.
 
 | Edition | ZIP / extracted bytes | Choose it for | Setup |
 | --- | ---: | --- | --- |
@@ -28,6 +54,12 @@ Open the original set and one incoming issue, then choose **Compare → Summariz
 
 [Release notes](https://github.com/BenIskander/plan-review/releases/tag/v1.1.1) · [Download checksums](https://github.com/BenIskander/plan-review/releases/download/v1.1.1/SHA256SUMS.txt)
 
+The patch retains compact drawing commands at narrow widths and the wider-font regression checks. [See the working 320px toolbar](docs/narrow-toolbar.png). Existing project formats and the pinned local model remain unchanged.
+
+## Review one addendum
+
+Open the original set and one incoming issue, then choose **Compare → Summarize changes**. Select a finding to inspect its source, record a follow-up and export a PDF brief or a CSV. Every incoming page has a register entry. The Windows edition can use Qwen3 to select meeting highlights from the verified evidence.
+
 ![Local Qwen3 meeting highlights and the cited Alder Court sheet register](docs/addendum-summary.png)
 
 During the previous v1.1.0 verification, the Windows installation occupied 121,409,397 bytes for the application, launcher and installation record. Enabling the managed model adds 1,834,426,016 model bytes plus a catalogue. Portable Full Offline reads its included model in place. That Windows host had a Ryzen AI MAX+ 395 CPU and 32 GiB nominal RAM. Two CPU generation runs took 3.66 and 2.75 seconds with an observed peak child working set of 2.40 GB. These historical timings use small controlled evidence batches and do not describe the v1.1.1 release rehearsal.
@@ -36,15 +68,9 @@ For example, the Alder Court report pairs A-101 revision 1 with original page 5.
 
 Summaries run on the local CPU in Windows AI editions. Setup contacts Hugging Face only when you choose a download. The browser sends bounded evidence to its own loopback server during local inference. Source PDFs, evidence and results stay on the device. See the [offline guide](OFFLINE.md) for installation, storage and removal.
 
-## Try the Alder Court example
+Use **Workspace settings → Shortcuts** or press **?** to open **Drawing controls** for the application version, maintainer and **Open field guide**. The guide works offline from the downloaded package.
 
-The viewer starts on **A-101**, incoming page 2 of 5, paired with original page 5 of 12. Alder Court is a fictional learning center.
-
-1. Choose **Zoom to revision**. Look between Commons 102 and Storage 103.
-2. Switch between **Original** and **Incoming**. Select **Swipe** and drag the divider across the partition.
-3. In **Changes**, red marks removed ink, blue marks added ink and gray shows shared linework. Check the issued dimensions and notes before interpreting the overlay.
-4. Review both copies of C-101. They remain on hold. E-201 appears new. The last page is an image, so the detected ID stays blank even though a person can read P-101.
-5. Select **Export CSV**. Without edits, the result matches the [reference review](samples/example-review.csv). Every incoming page gets a row.
+![Application version and offline field guide in Drawing controls](docs/help.png)
 
 ## Check drawings against specifications
 
@@ -272,6 +298,8 @@ Use Node.js 24.15 or later and Python 3.13. In a clean checkout, run the followi
 ```powershell
 npm ci --ignore-scripts
 npm run lint
+npm run format:check
+npm run test:unit
 npm run typecheck
 npm run build
 npm start

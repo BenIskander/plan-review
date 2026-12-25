@@ -62,16 +62,20 @@ function main(args) {
   if (repo.default_branch !== "main") throw Error("Review the gate after a default-branch change");
   const branch = gh("api", "repos/" + repository + "/branches/main");
   if (branch.commit.sha !== state.head) throw Error("Local HEAD must be the current hosted main revision");
-  const runs = gh(
-    "run", "list", "--repo", repository, "--workflow", "pages.yml", "--branch", "main",
-    "--commit", state.head, "--limit", "20", "--json", "databaseId,createdAt,event,headSha,headBranch,status,conclusion",
-  );
-  const latest = latestHostedRun(runs, state.head);
-  const run = gh(
-    "run", "view", String(latest.databaseId), "--repo", repository,
-    "--json", "headSha,headBranch,event,status,conclusion,jobs,url",
-  );
-  requireHostedRun(run, state.head);
+  const verified = [];
+  for (const workflow of ["ci-cd.yml", "pages.yml"]) {
+    const runs = gh(
+      "run", "list", "--repo", repository, "--workflow", workflow, "--branch", "main",
+      "--commit", state.head, "--limit", "20", "--json", "databaseId,createdAt,event,headSha,headBranch,status,conclusion",
+    );
+    const latest = latestHostedRun(runs, state.head);
+    const run = gh(
+      "run", "view", String(latest.databaseId), "--repo", repository,
+      "--json", "headSha,headBranch,event,status,conclusion,jobs,url",
+    );
+    requireHostedRun(run, state.head, workflow);
+    verified.push(run.url);
+  }
   const releases = gh("api", "repos/" + repository + "/releases?per_page=100");
   if (releases.some((release) => release.tag_name === tag))
     throw Error("This release already exists. Never replace or overwrite a published release");
@@ -84,7 +88,7 @@ function main(args) {
   const checksums = join(root, ".verify/artifacts/SHA256SUMS.txt");
   mkdirSync(dirname(checksums), { recursive: true });
   writeFileSync(checksums, checked.map((entry) => entry.sha256 + "  " + entry.name).join("\n") + "\n");
-  console.log("Release gates passed for " + tag + ". Hosted verification " + run.url);
+  console.log("Release gates passed for " + tag + ". Hosted verification " + verified.join(" "));
   if (!publish) {
     console.log("Dry run complete. No release was created");
     return;

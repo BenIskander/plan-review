@@ -142,7 +142,7 @@ test("Alder Court · 18 source lookups and two unrelated questions in the served
     ["How long will it take to get EF-7?", /12 weeks/],
     ["Who installs EF-7?", /mechanical contractor shall install/],
     ["Which submittals are required under Section 08 71 00?", /Submit/],
-    ["What detail is shown at 3\/M-401?", /EXHAUST FAN MOUNTING/],
+    ["What detail is shown at 3/M-401?", /EXHAUST FAN MOUNTING/],
     ["What is the lead time for EF-7?", /12 weeks/],
     ["What submittals are required for door hardware?", /Submit product data/],
     ["When should vibration isolators be ordered?", /after shop drawing approval/],

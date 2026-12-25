@@ -141,7 +141,7 @@ async function main(args) {
       run(python, ["-B", "-m", "unittest", "discover", "-s", "tests", "-p", "test_*artifacts.py", "-v"]),
     );
   }
-  for (const name of ["lint", "test:model-cache", "test:ci-gates", "typecheck"])
+  for (const name of ["lint", "format:check", "test:unit", "test:model-cache", "test:ci-gates", "typecheck"])
     step(name, () => npm(["run", name]));
   if (quick) {
     console.log("Quick checks passed. No release authorization was written");
